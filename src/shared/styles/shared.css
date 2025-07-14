@@ -1,0 +1,93 @@
+@media only screen and (max-width: 850px) {
+    .desktop {
+        display: none !important;
+    }
+}
+
+.mobile {
+    display: none !important;
+}
+
+@media only screen and (max-width: 850px) {
+    .mobile {
+        display: block !important;
+    }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.2s;
+}
+
+.fade-enter-from,
+.fade-enter,
+.fade-leave-to {
+    opacity: 0;
+}
+
+.closed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none !important;
+}
+
+.abs-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.abs-center-x {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.abs-center-y {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-container {
+    margin: 0 auto;
+    width: calc(100% - 14rem);
+    max-width: 1920px;
+}
+
+@media only screen and (max-width: 1300px) {
+    .inner-container {
+        width: calc(100% - 14rem);
+    }
+}
+
+@media only screen and (max-width: 850px) {
+    .inner-container {
+        width: 70%;
+    }
+}
+
+@media only screen and (max-width: 750px) {
+    .inner-container {
+        width: 75%;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .inner-container {
+        width: 90%;
+    }
+}
+
+@media only screen and (max-width: 450px) {
+    .inner-container {
+        width: 92%;
+    }
+}
