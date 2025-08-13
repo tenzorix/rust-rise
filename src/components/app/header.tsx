@@ -78,8 +78,8 @@ export default function Header() {
                                 <span className="navBtnText">Trade</span>
                             </Link>
                             <Link
-                                href="/baseBrowser"
-                                className={`navBtn ${isActive("/baseBrowser") ? "navBtnActive" : ""}`}
+                                href="/base-browser"
+                                className={`navBtn ${isActive("/base-browser") ? "navBtnActive" : ""}`}
                             >
                                 <BaseIcon />
                                 <span className="navBtnText">Base Browser</span>
