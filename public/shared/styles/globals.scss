@@ -1,0 +1,493 @@
+@custom-variant dark (&:is(.dark *));
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
+
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -ms-overflow-style: none;
+}
+
+@media only screen and (min-width: 850px) {
+    ::-webkit-scrollbar {
+        height: 5px;
+        width: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: #6d6b8d;
+        border-radius: 17px;
+    }
+
+    ::-webkit-scrollbar-track {
+    }
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+::selection {
+    color: #fff;
+    background-color: #6d6b8d;
+}
+
+html,
+body,
+.app,
+.layout,
+#app {
+    padding: 0;
+    margin: 0;
+    color: var(--color-white);
+    font-family: "Funnel display", sans-serif;
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2;
+    background-color: var(--color-black);
+
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100dvh;
+}
+
+body {
+    overflow-y: visible !important;
+    background: black;
+    color: white;
+}
+
+a,
+button {
+    outline: none;
+    border: none;
+    background-color: transparent;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: inherit;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.6rem;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+ul {
+    list-style: none;
+}
+
+input,
+textarea {
+    outline: none;
+    border: none;
+    background-color: transparent;
+    font-family: inherit;
+    color: inherit;
+    font-size: 1.6rem;
+}
+span {
+    display: block;
+}
+
+@media only screen and (max-width: 850px) {
+    input,
+    textarea {
+        font-size: 13px;
+    }
+}
+
+textarea {
+    resize: none;
+    overflow: hidden;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+img,
+picture,
+source,
+video,
+svg {
+    pointer-events: none !important;
+    -webkit-user-drag: none !important;
+    -moz-user-select: none !important;
+    -webkit-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+
+html {
+    font-size: clamp(0px, 0.75vw, 12px);
+}
+
+@font-face {
+    font-family: "Buyan";
+    src: url("/shared/fonts/BuyanRegular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Buyan";
+    src: url("/shared/fonts/BuyanBold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Buyan";
+    src: url("/shared/fonts/BuyanThin.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
+}
+
+$icons-accent: #ed335c;
+$mainGradient: linear-gradient(to right, #5515d4, #ed335c, #ff7997);
+$mainGradient-hover: linear-gradient(to right, #5515d4 0%, #ed335c 90%, #ff7997 100%);
+$frameBg-secondary: #181010;
+$frameBg-third: #281b1b;
+$frameBg-accent: linear-gradient(to bottom, rgba(237, 51, 92, 0.2), rgba(237, 51, 92, 0));
+$txt-primary: white;
+$txt-secondary: #989795;
+$H1: 178px;
+$txt-1: 18px;
+$txt-2: 16px;
+$strokeDiv: 1px solid #312121;
+$strokeDiv-light: 1px solid #523b3b;
+
+.headerContainer {
+    padding: 0 30px;
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+    transform: translateY(-100%);
+    transition: 0.1s;
+}
+
+.header {
+    width: 100%;
+    height: 60px;
+    background: $frameBg-secondary;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    position: relative;
+}
+.headerContent {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 70px;
+}
+.headerContentLeft {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 50px;
+}
+
+.subtractLeft {
+    position: absolute;
+    transform: translateX(-100%);
+    display: flex;
+}
+
+.subtractRight {
+    position: absolute;
+    right: 0;
+    transform: translateX(100%) scaleX(-1);
+    display: flex;
+}
+
+.logo {
+    width: 150px;
+    height: 30px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.navBtn {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 10px;
+    padding: 0 24px;
+    height: 100%;
+    font-size: $txt-1;
+    color: $txt-secondary;
+    transition: 0.3s;
+}
+.navIcon {
+    transition: 0.3s;
+}
+.navBtn:hover,
+.navBtnActive {
+    color: white;
+}
+
+.navBtn:hover .navIcon,
+.navBtnActive .navIcon {
+    fill: white;
+}
+.navBtnActive {
+    position: relative;
+    background: $frameBg-accent;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -5px;
+        width: calc(100% + 10px);
+        height: 4px;
+        background: $icons-accent;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+}
+.navWrapper {
+    position: relative;
+    height: 60px;
+}
+.navDropdown {
+    border-radius: 10px;
+    background: $frameBg-secondary;
+    position: absolute;
+    width: 231px;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 5px;
+    overflow: hidden;
+    box-shadow: 0 14px 54px rgba(0, 0, 0, 0.45);
+    transition: 0.3s;
+}
+.navDropdownBtn {
+    width: 100%;
+    padding: 12px 15px;
+    color: $txt-secondary;
+    border-bottom: $strokeDiv;
+    transition: 0.3s;
+    font-weight: 400;
+    font-size: $txt-2;
+    &:hover {
+        background: $frameBg-third;
+        color: $txt-primary;
+        border-bottom: $strokeDiv-light;
+    }
+}
+
+.logIn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 28px;
+    border-radius: 10px;
+    background: $mainGradient;
+    height: 40px;
+    font-weight: 600;
+    margin-right: 10px;
+    transition: 0.3s;
+    &:hover {
+        transition: 0.3s;
+        background: $mainGradient-hover;
+    }
+}
+
+.logInText {
+    color: $txt-primary;
+    font-size: $txt-1;
+}
+
+.preloader {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 35px;
+    transition: 0.1s;
+    z-index: 9;
+}
+.preloaderPercent {
+    font-family: "Buyan";
+    font-size: $H1;
+    font-weight: 700;
+    transition: 1s;
+}
+.preloaderProgress {
+    width: 911px;
+    height: 68px;
+    background: $frameBg-secondary;
+    border-radius: 20px;
+}
+.preloaderProgressFill {
+    height: 100%;
+    width: 5%;
+    border-radius: 20px;
+    background: $icons-accent;
+    transition: 0.3s;
+}
+
+.mainContainer {
+    width: 100vw;
+    height: 100vh;
+}
+
+.mainHeader {
+    font-family: "Buyan";
+    font-weight: 700;
+    font-size: $H1;
+    line-height: 92%;
+    text-shadow: 0 0 154px rgba(255, 255, 255, 0.35);
+}
+
+.mainText {
+    margin-top: 20px;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 100%;
+}
+
+.mainLinks {
+    margin-top: 50px;
+    display: flex;
+    gap: 10px;
+    height: 62px;
+}
+
+.mainContent {
+    padding-top: 152px;
+    padding-left: 160px;
+    transform: translateY(100vh);
+    transition: 0.1s;
+    position: relative;
+    z-index: 5;
+}
+
+.mainLinksBtn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+    padding: 0 50px;
+    font-weight: 600;
+    width: max-content;
+    background: $mainGradient;
+    &:hover {
+        background: $mainGradient-hover;
+    }
+}
+.mainLinksText {
+    width: max-content;
+}
+.mainLink {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: $frameBg-secondary;
+    &:hover {
+        background: mix(white, $frameBg-secondary, 13%);
+    }
+}
+
+.mainBackground {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.mainBack-tower {
+    position: absolute;
+    top: -42vh;
+    left: -83vw;
+    z-index: 2;
+    transform: translateY(100%);
+}
+.mainBack-rocket-1 {
+    position: absolute;
+    top: 5vh;
+    left: -13vw;
+    z-index: 1;
+    transform: translateY(1000%);
+}
+.mainBack-rocket-2 {
+    position: absolute;
+    top: 15vh;
+    right: -7vw;
+    z-index: 3;
+    transform: translateY(1000%);
+}
+.mainBack-rocket-3 {
+    position: absolute;
+    top: 3vh;
+    right: 1vw;
+    z-index: 1;
+    transform: translateY(1000%);
+}
+.mainBack-bird-1 {
+    position: absolute;
+    top: 9vh;
+    left: 5vw;
+    z-index: 1;
+    transform: translateY(1000%);
+}
+.mainBack-bird-2 {
+    position: absolute;
+    bottom: -20vh;
+    left: 30vw;
+    z-index: 1;
+    transform: translateY(1000%);
+}
+.mainBack-bird-3 {
+    position: absolute;
+    top: -2vh;
+    right: 7vw;
+    z-index: 3;
+    transform: translateY(1000%);
+}
+.mainBack-smoke-1 {
+    position: absolute;
+    top: -70vh;
+    left: 50%;
+    transform: translateX(-50%) translateY(-1000%);
+    z-index: 1;
+}
+.mainBack-smoke-2 {
+    position: absolute;
+    top: -20vh;
+    left: 50%;
+    transform: translateX(-50%) translateY(-1000%);
+    z-index: 1;
+}
+.mainBack-fire {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    transform: translateY(-100%);
+}

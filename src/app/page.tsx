@@ -7,6 +7,9 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import gsap from "gsap";
 import Lenis from "lenis";
 
+import Main from "@/components/app/main";
+import MainBackground from "@/components/app/main-background";
+
 import { useResize } from "@/hooks/useResize";
 
 export default function Home() {
@@ -88,8 +91,9 @@ export default function Home() {
     }, []);
 
     return (
-        <div className="">
-            <div className="animation-block"></div>
-        </div>
+        <>
+            <Main />
+            <MainBackground />
+        </>
     );
 }

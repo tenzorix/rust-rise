@@ -1,10 +1,10 @@
 import { ToastContainer } from "react-toastify";
 
+import Header from "@/components/app/header";
 import Preloader from "@/components/app/preloader";
 
-import "@/shared/styles/globals.css";
-import "@/shared/styles/shared.css";
-
+import "public/shared/styles/globals.scss";
+import "public/shared/styles/shared.css";
 import "react-toastify/dist/ReactToastify.css";
 
 const title = "";
@@ -37,8 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="en">
             <body>
+                <Header />
                 <ToastContainer />
-                {/* <Preloader /> */}
+                <Preloader />
                 {children}
             </body>
         </html>

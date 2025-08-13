@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 import { gsap } from "gsap";
 
+import { usePreloader } from "@/store/use-preloader";
+
 export default function Preloader() {
     const preloaderTimeline = gsap.timeline({});
 
@@ -12,28 +14,39 @@ export default function Preloader() {
     }, []);
 
     const [percent, setPercent] = useState(0);
+    const setLoaded = usePreloader((state) => state.setLoaded);
 
     useEffect(() => {
-        const readyCheckIntercal = setInterval(() => {
+        const readyCheckInterval = setInterval(() => {
             if (document.readyState === "complete") {
                 setPercent(100);
+                setLoaded(true);
 
                 preloaderTimeline
-                    .to(
-                        ".preloader",
-                        { duration: 0.4, autoAlpha: 0, ease: "linear", delay: 0.5 },
-                        0,
-                    )
-                    .to("html", { duration: 0, overflowY: "visible", delay: 0.9 }, 0);
+                    .to(".preloaderProgressFill", { width: "100%", duration: 0.3 })
+                    .to(".preloader", {
+                        y: "-100%",
+                        duration: 2.5,
+                        ease: "power2.inOut",
+                    })
+                    .to("html", { overflowY: "visible", duration: 0 }, "<");
 
-                clearInterval(readyCheckIntercal);
+                clearInterval(readyCheckInterval);
             } else setPercent((prev) => Math.min(prev + 1, 99));
         }, 50);
-    }, [percent]);
+
+        return () => clearInterval(readyCheckInterval);
+    }, [setLoaded]);
 
     return (
-        <div className="">
-            <div className="">{percent}</div>
+        <div className="preloader">
+            <div className="preloaderPercent">{percent}%</div>
+            <div className="preloaderProgress">
+                <div
+                    className="preloaderProgressFill"
+                    style={{ width: `${5 + (percent * 95) / 100}%` }}
+                ></div>
+            </div>
         </div>
     );
 }
