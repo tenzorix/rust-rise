@@ -163,9 +163,11 @@ $frameBg-accent: linear-gradient(to bottom, rgba(237, 51, 92, 0.2), rgba(237, 51
 $txt-primary: white;
 $txt-secondary: #989795;
 $H1: 14.833rem;
-$H3: 2.05479rem;
-$H4: 1.667rem;
 $system-H1: 4.7089rem;
+$system-H2: 3.08219rem;
+$system-H3: 2.05479rem;
+$system-H4: 1.667rem;
+$system-btn: 1.5411rem;
 $txt-1: 1.5rem;
 $txt-2: 1.333rem;
 $strokeDiv: 1px solid #312121;
@@ -510,7 +512,7 @@ $strokeDiv-light: 1px solid #523b3b;
 /////////////////
 
 .baseBrowserContainer {
-    padding: 0 8.333rem;
+    padding: 0 8.56rem;
 }
 .filterBrowserContainer {
     position: fixed;
@@ -551,7 +553,7 @@ $strokeDiv-light: 1px solid #523b3b;
     background: $frameBg-third;
 }
 .filterName {
-    font-size: $H4;
+    font-size: $system-H4;
     font-weight: 500;
 }
 .filterMaterial {
@@ -956,7 +958,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .baseType {
     font-weight: 500;
     line-height: normal;
-    font-size: $H4;
+    font-size: $system-H4;
 }
 .baseUserInfo {
     display: flex;
@@ -986,7 +988,7 @@ $strokeDiv-light: 1px solid #523b3b;
 ///////////////
 
 .basePage {
-    padding: 0 8.333rem;
+    padding: 0 8.56rem;
     padding-top: 7.71rem;
     width: 100%;
     height: 100vh;
@@ -1133,25 +1135,24 @@ $strokeDiv-light: 1px solid #523b3b;
     align-self: stretch;
     border-radius: 10.2px;
 }
-/* Основные стили */
 .baseSlider {
     width: 100%;
     height: 9.67466rem;
     display: flex;
     align-items: center;
     position: relative;
-} /* Контейнер слайда */
+}
 .swiper-slide {
     transition: all 0.3s ease;
     display: flex;
     justify-content: center;
     align-items: center;
-} /* Неактивный слайд */
+}
 .swiper-slide .slide-container {
     width: 13.69863rem;
     height: 8.30479rem;
     transition: all 0.3s ease;
-} /* Активный слайд */
+}
 // .swiper-slide.active-slide .slide-container {
 //     width: 15.92466rem;
 //     height: 9.67466rem;
@@ -1240,7 +1241,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .baseReviewsHeader {
     position: sticky;
     font-family: "Buyan";
-    font-size: $H3;
+    font-size: $system-H3;
     font-style: normal;
     font-weight: 700;
     display: flex;
@@ -1325,4 +1326,219 @@ $strokeDiv-light: 1px solid #523b3b;
     gap: 1.71233rem;
     align-self: stretch;
     flex-wrap: wrap;
+}
+
+///////////////////////////
+
+.serversPage {
+    padding: 0 8.56rem;
+    padding-top: 6.85rem;
+    width: 100%;
+    height: 100vh;
+}
+.serversContainer {
+    display: flex;
+    width: 147.26027rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 3.42rem;
+    gap: 1.71233rem;
+}
+.serversHeader {
+    font-family: "Buyan";
+    font-size: $system-H1;
+    font-weight: 700;
+    line-height: normal;
+}
+.serverContainer {
+    display: flex;
+    padding: 1.71233rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    align-self: stretch;
+    position: relative;
+    overflow: hidden;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+}
+.serverInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+}
+.serverInfoContainer {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+    position: relative;
+    z-index: 3;
+}
+.serverName {
+    font-family: Buyan;
+    font-size: $system-H2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.serverLive {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex: 1 0 0;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-size: $txt-2;
+}
+.serverText {
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: $txt-secondary;
+    font-size: $txt-2;
+    width: 46.23288rem;
+}
+.serverLink {
+    display: flex;
+    width: 13.69863rem;
+    height: 4.45205rem;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    background: $frameBg-secondary;
+    border-radius: 10.2px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-size: $system-btn;
+    &:hover {
+        background: mix(white, $frameBg-secondary, 13%);
+    }
+}
+.serverJoinContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.71233rem;
+    align-self: stretch;
+    position: relative;
+    z-index: 3;
+}
+.joinContainer {
+    position: relative;
+    display: flex;
+    min-width: 30rem;
+    padding: 1.7rem;
+    align-items: center;
+    gap: 1.28rem;
+    flex: 1 0 0;
+    background:
+        linear-gradient(270deg, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 33.26%), #281b1b;
+    border-radius: 10.2px;
+    overflow: hidden;
+}
+.joinContainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10.2px;
+    background: linear-gradient(to right, transparent 0%, transparent 70%, #ed335c 100%);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.joinContainer > * {
+    position: relative;
+    z-index: 1;
+}
+.joinImgContainer {
+    width: 3.08219rem;
+    height: 3.08219rem;
+}
+.joinImg {
+    width: 100%;
+    height: 100%;
+}
+.joinInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-size: $txt-1;
+}
+.joinWorkload {
+    border-radius: 8.2px;
+    background: #181010;
+    width: 16.69521rem;
+    height: 1.96918rem;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.joinWorkloadFill {
+    top: 0;
+    left: 0;
+    border-radius: 8.2px;
+    position: absolute;
+    width: 8.69521rem;
+    height: 1.96918rem;
+    flex-shrink: 0;
+    background: #0c0808;
+}
+.joinWorkloadText {
+    position: absolute;
+    left: 0.86rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-size: $txt-2;
+}
+.joinBtn {
+    display: flex;
+    width: 8.90411rem;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    border-radius: 10.2px;
+    background: $mainGradient;
+    &:hover {
+        background: $mainGradient-hover;
+    }
+}
+.serverImgWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 147.26027rem;
+    height: 21.66096rem;
+}
+.serverImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.serverImgGradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(24, 16, 16, 0.8) 0%, #181010 100%);
+    z-index: 2;
 }
