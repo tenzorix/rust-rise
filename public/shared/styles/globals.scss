@@ -163,6 +163,7 @@ $frameBg-accent: linear-gradient(to bottom, rgba(237, 51, 92, 0.2), rgba(237, 51
 $txt-primary: white;
 $txt-secondary: #989795;
 $H1: 14.833rem;
+$H3: 2.05479rem;
 $H4: 1.667rem;
 $system-H1: 4.7089rem;
 $txt-1: 1.5rem;
@@ -755,6 +756,14 @@ $strokeDiv-light: 1px solid #523b3b;
     margin: 0.86rem;
     opacity: 0;
 }
+.resultsSettingsFavoritePage {
+    display: flex;
+    height: 3.93836rem;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+}
 
 .favoriteIcon {
     color: #989795;
@@ -972,4 +981,334 @@ $strokeDiv-light: 1px solid #523b3b;
     border-radius: 100%;
     border: 1px solid #303030;
     overflow: hidden;
+}
+
+///////////////
+
+.basePage {
+    padding: 0 8.333rem;
+    padding-top: 7.71rem;
+    width: 100%;
+    height: 100vh;
+}
+.baseInfoContainer {
+    position: fixed;
+    right: 0;
+    margin-right: 8.333rem;
+    display: flex;
+    width: 72.77397rem;
+    padding: 2.48288rem 2.56849rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.14041rem;
+    border-radius: 10.2px;
+    background: $frameBg-secondary;
+}
+.baseInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.28425rem;
+    align-self: stretch;
+}
+.baseFirstInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+}
+.baseName {
+    font-size: $system-H1;
+    font-family: "Buyan";
+    font-weight: 700;
+    line-height: normal;
+}
+.baseEntities {
+    font-size: $txt-2;
+    color: $txt-secondary;
+    font-weight: 400;
+    line-height: normal;
+}
+.baseCopy {
+    display: flex;
+    padding: 1.0274rem;
+    align-items: center;
+    gap: 0.77055rem;
+    border: $strokeDiv;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-size: $txt-2;
+    color: $txt-secondary;
+    border-radius: 8.2px;
+    transition: 0.3s;
+    cursor: pointer;
+    &:hover {
+        border: $strokeDiv-light;
+    }
+}
+.baseFirstInfoMini {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    flex: 1 0 0;
+}
+.baseSecondInfo {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.56849rem;
+    align-self: stretch;
+}
+.baseDes {
+    font-size: $txt-2;
+    color: $txt-secondary;
+    font-weight: 400;
+    line-height: normal;
+    width: 46.23288rem;
+}
+.baseInfoLine {
+    height: 1px;
+    width: 100%;
+    background: #312121;
+}
+.baseInfoMaterials {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.14041rem;
+}
+.baseMaterialsContainer {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    align-self: stretch;
+}
+.baseMaterialsContainerMini {
+    display: flex;
+    flex-direction: column;
+    gap: 1.71233rem;
+    width: 100%;
+}
+.baseMaterialContent {
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 1.0274rem;
+    border-bottom: $strokeDiv;
+}
+.baseMaterialContentLeft {
+    display: flex;
+    gap: 0.833rem;
+    align-items: center;
+}
+
+//////////////////////////
+
+.baseImgAndReviews {
+    display: flex;
+    flex-direction: column;
+    gap: 1.71rem;
+    width: 68.77397rem;
+}
+.baseImgContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.36986rem;
+    width: 100%;
+}
+.baseMainImgContainer {
+    height: 44.34932rem;
+    width: 100%;
+}
+.baseMainImg {
+    width: 100%;
+    height: 100%;
+    align-self: stretch;
+    border-radius: 10.2px;
+}
+/* Основные стили */
+.baseSlider {
+    width: 100%;
+    height: 9.67466rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+} /* Контейнер слайда */
+.swiper-slide {
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} /* Неактивный слайд */
+.swiper-slide .slide-container {
+    width: 13.69863rem;
+    height: 8.30479rem;
+    transition: all 0.3s ease;
+} /* Активный слайд */
+// .swiper-slide.active-slide .slide-container {
+//     width: 15.92466rem;
+//     height: 9.67466rem;
+// }
+.slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10.2px;
+}
+.swiper-wrapper {
+    display: flex;
+    align-items: center;
+}
+.sliderBtn {
+    position: absolute;
+    width: 2.05479rem;
+    height: 2.05479rem;
+    right: 1.71rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+.sliderBtnLeft {
+    left: 1.71rem;
+    transform: scaleX(-1) translateY(-50%);
+    z-index: 3;
+}
+.sliderShadow {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    z-index: 2;
+    width: 20.11986rem;
+    height: 9.67466rem;
+    background: linear-gradient(90deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%);
+    pointer-events: none;
+}
+.sliderShadowRight {
+    position: absolute;
+    right: -1px;
+    background: linear-gradient(90deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%);
+    z-index: 2;
+    width: 20.11986rem;
+    height: 9.67466rem;
+    transform: scaleX(-1);
+    pointer-events: none;
+}
+
+///////////////////
+
+.baseReviewsContainer {
+    display: flex;
+    padding: 2.48288rem 2.56849rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.14041rem;
+    background: $frameBg-secondary;
+    border-radius: 10.2px;
+}
+.baseReviews {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.56849rem;
+    align-self: stretch;
+    height: 34.07rem;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    position: relative;
+    scrollbar-width: none;
+}
+.baseReviews::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.baseReviewsHeader {
+    position: sticky;
+    font-family: "Buyan";
+    font-size: $H3;
+    font-style: normal;
+    font-weight: 700;
+    display: flex;
+    gap: 0.3rem;
+    top: -1px;
+    width: 100%;
+    background: $frameBg-secondary;
+    .reviewsCount {
+        color: $txt-secondary;
+    }
+}
+.baseReview {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.baseReviewInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.baseReviewStars {
+    display: flex;
+    align-items: center;
+    gap: 0.59932rem;
+}
+.baseReviewText {
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    color: $txt-secondary;
+    line-height: normal;
+}
+.baseReviewsInput {
+    display: flex;
+    align-items: center;
+    gap: 1.28425rem;
+    align-self: stretch;
+    height: 4.45rem;
+}
+.reviewInput {
+    width: 100%;
+}
+.baseReviewsSend {
+    display: flex;
+    padding: 1.19863rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    border-radius: 10.2px;
+    background: $mainGradient;
+    &:hover {
+        background: $mainGradient-hover;
+    }
+}
+
+///////////////////////
+
+.baseSimilar {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    padding: 5.31rem 0 8.39rem;
+}
+.baseSimilarHeader {
+    font-family: "Buyan";
+    font-size: $system-H1;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.basesSimilarContainer {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+    flex-wrap: wrap;
 }
