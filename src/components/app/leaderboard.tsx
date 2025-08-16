@@ -14,6 +14,13 @@ export default function Leaderboard() {
     const [isFocused, setIsFocused] = useState(false);
 
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const playersPerPage = 12;
+
+    const totalPages = Math.ceil(players.length / playersPerPage);
+    const indexOfLastPlayer = currentPage * playersPerPage;
+    const indexOfFirstPlayer = indexOfLastPlayer - playersPerPage;
+    const currentPlayers = players.slice(indexOfFirstPlayer, indexOfLastPlayer);
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
@@ -31,6 +38,38 @@ export default function Leaderboard() {
         "GunGame",
         "Scrims",
     ];
+    function getPageNumbers(currentPage: number, totalPages: number) {
+        const delta = 2;
+        const range: (number | string)[] = [];
+        const rangeWithDots: (number | string)[] = [];
+        let l: number | undefined;
+
+        for (let i = 1; i <= totalPages; i++) {
+            if (
+                i === 1 ||
+                i === totalPages ||
+                (i >= currentPage - delta && i <= currentPage + delta)
+            ) {
+                range.push(i);
+            }
+        }
+
+        for (const i of range) {
+            if (l !== undefined) {
+                if (Number(i) - l === 2) {
+                    rangeWithDots.push(l + 1);
+                } else if (Number(i) - l !== 1) {
+                    rangeWithDots.push("...");
+                }
+            }
+            rangeWithDots.push(i);
+            l = Number(i);
+        }
+
+        return rangeWithDots;
+    }
+
+    const pageNumbers = getPageNumbers(currentPage, totalPages);
 
     return (
         <div className="leaderboardContainer">
@@ -141,27 +180,10 @@ export default function Leaderboard() {
                             </div>
                         </div>
 
-                        {players.map((player, place) => (
+                        {currentPlayers.map((player, place) => (
                             <div className="leaderboardResultsStatsContainer" key={player.id}>
-                                <div
-                                    className={`leaderboardResultsNum ${
-                                        place === 0 ? "leaderboardFirstPlaceNum" : ""
-                                    }`}
-                                >
-                                    {player.id}
-                                </div>
-
-                                <div
-                                    className={`leaderboardResultsStats ${
-                                        place === 0
-                                            ? "leaderboardFirstPlace"
-                                            : place === 1
-                                              ? "leaderboardSecondPlace"
-                                              : place === 2
-                                                ? "leaderboardThirdPlace"
-                                                : ""
-                                    }`}
-                                >
+                                <div className="leaderboardResultsNum">{player.id}</div>
+                                <div className="leaderboardResultsStats">
                                     <div className="leaderboardResultsPlayer">
                                         <div className="baseUser leaderboardUser">
                                             <div className="baseUserPhoto leaderboardUserImgContainer">
@@ -196,12 +218,26 @@ export default function Leaderboard() {
                         ))}
                     </div>
                     <div className="leaderboardSwitchPages">
-                        <div className="leaderboardSwitchPage leaderboardSwitchPageActive">1</div>
-                        <div className="leaderboardSwitchPage">2</div>
-                        <div className="leaderboardSwitchPage">3</div>
-                        <div className="leaderboardSwitchPage">4</div>
-                        <div className="leaderboardSwitchPage">...</div>
-                        <div className="leaderboardSwitchPage">234</div>
+                        {pageNumbers.map((page, i) =>
+                            page === "..." ? (
+                                <div
+                                    key={i}
+                                    className="leaderboardSwitchPage leaderboardSwitchPageDots"
+                                >
+                                    ...
+                                </div>
+                            ) : (
+                                <div
+                                    key={i}
+                                    className={`leaderboardSwitchPage ${
+                                        currentPage === page ? "leaderboardSwitchPageActive" : ""
+                                    }`}
+                                    onClick={() => setCurrentPage(Number(page))}
+                                >
+                                    {page}
+                                </div>
+                            ),
+                        )}
                     </div>
                 </div>
                 <div className="leaderboardPrime">
@@ -241,10 +277,10 @@ const primeOptions = [
     { src: "/assets/img/prime-options/option-1.png", name: "Lovesmith Pants", price: "250€" },
 ];
 
-const players = Array.from({ length: 12 }, (_, i) => ({
+const players = Array.from({ length: 220 }, (_, i) => ({
     id: i + 1,
     img: "/assets/img/base.png",
-    name: `Hanks342`,
+    name: `Hanks${i + 1}`,
     stats: ["--_--", 176, 178, "NaN", "--_--", 0, 0, "--_--", 60.659],
     isPrime: true,
 }));

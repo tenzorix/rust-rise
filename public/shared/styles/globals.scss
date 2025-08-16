@@ -2231,3 +2231,10 @@ $strokeDiv-light: 1px solid #523b3b;
         background: $icons-accent;
     }
 }
+.leaderboardSwitchPageDots {
+    &:hover {
+        background: transparent;
+        border: $strokeDiv;
+        cursor: not-allowed;
+    }
+}
