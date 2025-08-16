@@ -170,6 +170,7 @@ $system-H4: 1.667rem;
 $system-btn: 1.5411rem;
 $txt-1: 1.5rem;
 $txt-2: 1.333rem;
+$txt-3: 1.19863rem;
 $strokeDiv: 1px solid #312121;
 $strokeDiv-light: 1px solid #523b3b;
 
@@ -288,6 +289,7 @@ $strokeDiv-light: 1px solid #523b3b;
     overflow: hidden;
     box-shadow: 0 1.167rem 4.5rem rgba(0, 0, 0, 0.45);
     transition: 0.3s;
+    z-index: 10;
 }
 .navDropdownBtn {
     width: 100%;
@@ -1541,4 +1543,336 @@ $strokeDiv-light: 1px solid #523b3b;
     height: 100%;
     background: linear-gradient(180deg, rgba(24, 16, 16, 0.8) 0%, #181010 100%);
     z-index: 2;
+}
+
+/////////////////////
+
+.schedulePage {
+    padding: 0 8.56rem;
+    padding-top: 7.71rem;
+    width: 100%;
+    height: 100vh;
+}
+.scheduleHeader {
+    font-family: "Buyan";
+    font-size: $system-H1;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.schedule {
+    display: flex;
+    width: 147.26027rem;
+    height: 63.69863rem;
+    padding: 1.71233rem 0.85616rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    flex-shrink: 0;
+    margin-top: 1.54rem;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+    overflow-y: auto;
+    overflow-x: visible;
+    scrollbar-width: none;
+}
+.schedule::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.scheduleSettings {
+    display: flex;
+    padding: 0 51.45548rem 0 0.85616rem;
+    align-items: center;
+    gap: 37.41438rem;
+    align-self: stretch;
+}
+.scheduleGamemodes {
+    display: flex;
+    padding: 1.0274rem;
+    align-items: center;
+    gap: 0.77055rem;
+    align-self: stretch;
+    background: $frameBg-secondary;
+    border: $strokeDiv;
+    border-radius: 8.2px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-size: $txt-2;
+    &:hover {
+        border: $strokeDiv-light;
+    }
+}
+.scheduleBtnWrapper {
+    &::after {
+        height: 0px;
+    }
+}
+.scheduleGamemodes.navBtnActive.scheduleBtnWrapper {
+    background: #0c0808;
+    border: $strokeDiv-light;
+}
+.scheduleTime {
+    width: 42.63699rem;
+    height: 6.42123rem;
+    border-radius: 13.3px;
+    background: $frameBg-third;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.scheduleTimeBtn {
+    padding: 0 1.71rem;
+    display: flex;
+    align-items: center;
+    &:hover {
+        .sliderArrowActive {
+            fill: $icons-accent;
+        }
+    }
+}
+.scheduleBtnSpace {
+    opacity: 0;
+    pointer-events: none;
+}
+.scheduleTimeBtnLeft {
+    transform: scaleX(-1);
+}
+.scheduleTimeBtnRight {
+    position: absolute;
+    right: 0;
+}
+.scheduleTimeCards {
+    display: flex;
+    align-items: center;
+    width: 31.8rem;
+    overflow: auto;
+}
+.scheduleTimeCard {
+    display: flex;
+    width: 10.27397rem !important;
+    height: 4.96rem !important;
+    padding: 0.77055rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25685rem;
+    background: $frameBg-secondary;
+    border-radius: 8.2px;
+    z-index: 2;
+}
+.swiper-slide {
+    transform: none !important;
+}
+.scheduleTimeCardActive {
+    position: relative;
+    display: flex;
+    // transform: scaleX(1.25) scaleY(1.155);
+    z-index: 3;
+    padding: 0.77055rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(85, 21, 212, 0.3) 0%,
+            rgba(237, 51, 92, 0.3) 50%,
+            rgba(255, 121, 151, 0.3) 100%
+        ),
+        #181010;
+    gap: 0.25685rem;
+    // box-shadow: 0 4px 54px 0 #000;
+    border-radius: 8.2px;
+    overflow: hidden;
+}
+
+.scheduleTimeCardActive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.scheduleTimeCardDate {
+    text-align: center;
+    font-family: "Buyan";
+    font-size: 1.71233rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    opacity: 0.5;
+}
+.scheduleTimeCardDateActive {
+    font-size: $system-H3;
+    opacity: 1;
+}
+.scheduleTimeCardWeek {
+    color: $txt-secondary;
+    text-align: center;
+    font-size: 1.0274rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    opacity: 0.5;
+}
+.scheduleTimeCardWeekActive {
+    font-size: $txt-2;
+    opacity: 1;
+}
+
+//////////////////////////
+
+.scheduleDaysContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.59932rem;
+    align-self: stretch;
+}
+.scheduleDaysRowWeek {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+}
+.scheduleDaysRow {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+    height: 5.82rem;
+}
+.scheduleDaysTime {
+    display: flex;
+    width: 6.84932rem;
+    height: 1.5411rem;
+    justify-content: end;
+    align-items: center;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.scheduleDays {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 0.59932rem;
+    flex: 1 0 0;
+    width: 100%;
+    height: 100%;
+}
+.scheduleDaysWeek {
+    height: 3.93rem;
+}
+.scheduleDayOfWeek {
+    display: flex;
+    padding: 0.85616rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1.28425rem;
+    flex: 1 0 0;
+    background: #0c0808;
+    border-radius: 10.2px;
+    width: 100%;
+}
+.scheduleDayOfWeekActive {
+    background: $mainGradient;
+}
+.scheduleDay {
+    display: flex;
+    padding: 0.68493rem;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+    gap: 0.42808rem;
+    flex: 1 0 0;
+    align-self: stretch;
+    border: 1px solid transparent;
+    background: $frameBg-third;
+    border-radius: 10.2px;
+}
+.scheduleDayActive {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(85, 21, 212, 0.1) 0%,
+            rgba(237, 51, 92, 0.1) 50%,
+            rgba(255, 121, 151, 0.1) 100%
+        ),
+        #281b1b;
+}
+.scheduleDayContent {
+    border: $strokeDiv-light;
+}
+/* по умолчанию ::before */
+.scheduleDayActive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10.2px;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.scheduleDayActive:not(.scheduleDayContent)::before {
+    display: none;
+}
+//
+
+.scheduleDayInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.42808rem;
+    flex: 1 0 0;
+}
+.scheduleDayInfoHeader {
+    font-size: $txt-1;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.scheduleDayInfoText {
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-size: $txt-3;
+    color: $txt-secondary;
+}
+.scheduleFlag {
+    width: 2.05479rem;
+    height: 2.05479rem;
+}
+.scheduleDropdown {
+    width: 13.18rem;
 }

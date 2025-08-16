@@ -1,0 +1,290 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import Image from "next/image";
+import "swiper/css/navigation";
+import { Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+
+import ArrowDownIcon from "~/arrowDown";
+import SliderArrowIcon from "~/slider-arrow";
+
+import "swiper/css";
+
+export default function Schedule() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(1);
+    const nextElRef = useRef<HTMLButtonElement | null>(null);
+    const prevElRef = useRef<HTMLButtonElement | null>(null);
+
+    const toggleDropdown = () => {
+        setIsOpen((prev) => !prev);
+    };
+    const scheduleData = [
+        { date: "05.03 - 11.03", week: "WEEK 1" },
+        { date: "12.03 - 19.03", week: "WEEK 2" },
+        { date: "20.03 - 26.03", week: "WEEK 3" },
+        { date: "27.03 - 02.04", week: "WEEK 4" },
+        { date: "05.03 - 11.03", week: "WEEK 1" },
+        { date: "12.03 - 19.03", week: "WEEK 2" },
+        { date: "20.03 - 26.03", week: "WEEK 3" },
+        { date: "27.03 - 02.04", week: "WEEK 4" },
+    ];
+    const scheduleDays = document.querySelectorAll(".scheduleDay.scheduleDayActive");
+
+    useEffect(() => {
+        document.querySelectorAll(".scheduleDay.scheduleDayActive").forEach((day) => {
+            if (day.querySelector(".scheduleDayContent")) {
+                day.classList.add("hasContent");
+            }
+        });
+    }, []);
+
+    return (
+        <div className="scheduleContainer">
+            <h1 className="scheduleHeader">SCHEDULE</h1>
+            <div className="schedule">
+                <div className="scheduleSettings">
+                    <div className="navWrapper">
+                        <button
+                            className={`scheduleGamemodes ${isOpen ? "navBtnActive scheduleBtnWrapper" : ""}`}
+                            onClick={toggleDropdown}
+                        >
+                            <span>Gamemodes</span>
+                            <div
+                                style={{
+                                    transition: "0.3s",
+                                    width: "24px",
+                                    height: "24px",
+                                    transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                                    transformOrigin: "50% 50%",
+                                }}
+                            >
+                                <ArrowDownIcon />
+                            </div>
+                        </button>
+
+                        {isOpen && (
+                            <div className="navDropdown scheduleDropdown">
+                                <button className="navDropdownBtn" onClick={toggleDropdown}>
+                                    Gamemode 1
+                                </button>
+                                <button className="navDropdownBtn" onClick={toggleDropdown}>
+                                    Gamemode 2
+                                </button>
+                                <button className="navDropdownBtn" onClick={toggleDropdown}>
+                                    Gamemode 3
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                    <div className="scheduleTime">
+                        <button className="scheduleTimeBtn scheduleTimeBtnLeft" ref={prevElRef}>
+                            <SliderArrowIcon />
+                        </button>
+                        <button className="scheduleTimeBtn scheduleTimeBtnRight" ref={nextElRef}>
+                            <SliderArrowIcon />
+                        </button>
+                        <div className="scheduleTimeCards">
+                            <Swiper
+                                modules={[Navigation]}
+                                slidesPerView={3}
+                                spaceBetween={1}
+                                centeredSlides={true}
+                                loop={true}
+                                onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+                                onBeforeInit={(swiper) => {
+                                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                                    // @ts-ignore
+                                    swiper.params.navigation.prevEl = prevElRef.current;
+                                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                                    // @ts-ignore
+                                    swiper.params.navigation.nextEl = nextElRef.current;
+                                    swiper.navigation.init();
+                                    swiper.navigation.update();
+                                }}
+                            >
+                                {scheduleData.map((item, index) => (
+                                    <SwiperSlide key={index}>
+                                        <div
+                                            className={`scheduleTimeCard ${
+                                                index === activeIndex
+                                                    ? "scheduleTimeCardActive"
+                                                    : ""
+                                            }`}
+                                        >
+                                            <span
+                                                className={`scheduleTimeCardDate ${
+                                                    index === activeIndex
+                                                        ? "scheduleTimeCardDateActive"
+                                                        : ""
+                                                }`}
+                                            >
+                                                {item.date}
+                                            </span>
+                                            <span
+                                                className={`scheduleTimeCardWeek ${
+                                                    index === activeIndex
+                                                        ? "scheduleTimeCardWeekActive"
+                                                        : ""
+                                                }`}
+                                            >
+                                                {item.week}
+                                            </span>
+                                        </div>
+                                    </SwiperSlide>
+                                ))}
+                            </Swiper>
+                        </div>
+                        <div className="scheduleBtnSpace">
+                            <button className="scheduleTimeBtn" ref={nextElRef}>
+                                <SliderArrowIcon />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div className="scheduleDaysContainer">
+                    <div className="scheduleDaysRowWeek">
+                        <div className="scheduleDaysTime"></div>
+                        <div className="scheduleDays scheduleDaysWeek">
+                            <div className="scheduleDayOfWeek scheduleDayOfWeekActive">MONDAY</div>
+                            <div className="scheduleDayOfWeek">TUESDAY</div>
+                            <div className="scheduleDayOfWeek ">WEDNESDAY</div>
+                            <div className="scheduleDayOfWeek">THURSDAY</div>
+                            <div className="scheduleDayOfWeek">FRIDAY</div>
+                            <div className="scheduleDayOfWeek">SATURDAY</div>
+                            <div className="scheduleDayOfWeek">SUNDAY</div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div
+                                className={`scheduleDay scheduleDayActive ${
+                                    true ? "hasContent" : ""
+                                } scheduleDayContent`}
+                            >
+                                <div className="scheduleDayInfo">
+                                    <span className="scheduleDayInfoHeader">Daily Restart</span>
+                                    <span className="scheduleDayInfoText">
+                                        Every US servers Restart
+                                    </span>
+                                </div>
+                                <Image
+                                    src={"/assets/img/usa.png"}
+                                    className="scheduleFlag"
+                                    width={50}
+                                    height={50}
+                                    alt="flag"
+                                />
+                            </div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                    <div className="scheduleDaysRow">
+                        <div className="scheduleDaysTime">00:00 AM</div>
+                        <div className="scheduleDays">
+                            <div className="scheduleDay scheduleDayActive"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                            <div className="scheduleDay"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
