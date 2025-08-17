@@ -1,8 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import ArrowDownIcon from "~/arrowDown";
 import LogoIcon from "~/logo";
@@ -17,27 +19,50 @@ export default function Leaderboard() {
     const [currentPage, setCurrentPage] = useState(1);
     const playersPerPage = 12;
 
-    const totalPages = Math.ceil(players.length / playersPerPage);
-    const indexOfLastPlayer = currentPage * playersPerPage;
-    const indexOfFirstPlayer = indexOfLastPlayer - playersPerPage;
-    const currentPlayers = players.slice(indexOfFirstPlayer, indexOfLastPlayer);
+    const router = useRouter();
+    const searchParams = useSearchParams();
+
+    const handleTabChange = (tab: string) => {
+        setActiveBtn(tab);
+        const params = new URLSearchParams(window.location.search);
+        params.set("tab", tab);
+        router.replace(`?${params.toString()}`);
+    };
+
+    useEffect(() => {
+        const tab = searchParams.get("tab");
+        if (tab && tab !== activeBtn) {
+            setActiveBtn(tab);
+        }
+    }, [searchParams]);
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
     };
 
-    const buttons = [
-        "10X Players",
-        "Bedwars",
-        "EU RustFortress - Players",
-        "FFA AK 47",
-        "FFA  Large",
-        "FFA Primitive",
-        "FFA T2",
-        "FFA Walls",
-        "GunGame",
-        "Scrims",
-    ];
+    const playersMap: Record<string, Player[]> = {
+        "10X Players": tenXPlayers,
+        Bedwars: bedwarsPlayers,
+        "EU RustFortress - Players": euPlayers,
+        "FFA AK 47": FFAakPlayers,
+        "FFA Large": FFAlargePlayers,
+        "FFA Primitive": FFAprimitivePlayers,
+        "FFA T2": FFAt2Players,
+        "FFA Walls": FFAwallsPlayers,
+        GunGame: GunGamePlayers,
+        Scrims: ScrimsPlayers,
+    };
+    const selectedPlayers = playersMap[activeBtn] || [];
+
+    const totalPages = Math.ceil(selectedPlayers.length / playersPerPage);
+    const indexOfLastPlayer = currentPage * playersPerPage;
+    const indexOfFirstPlayer = indexOfLastPlayer - playersPerPage;
+    const currentPlayers = selectedPlayers.slice(indexOfFirstPlayer, indexOfLastPlayer);
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [activeBtn]);
+
     function getPageNumbers(currentPage: number, totalPages: number) {
         const delta = 2;
         const range: (number | string)[] = [];
@@ -75,15 +100,17 @@ export default function Leaderboard() {
         <div className="leaderboardContainer">
             <h1 className="leaderboardHeader">Leaderboard</h1>
             <div className="leaderboardMiniContainer">
-                <div className="leaderboard">
+                <div
+                    className={`leaderboard ${activeBtn === "Bedwars" || activeBtn === "EU RustFortress - Players" ? "leaderboardWidth" : ""}`}
+                >
                     <div className="leaderboardFilter">
                         <div className="leaderboardFilterUp">
                             <div className="resultsSettingsType">
-                                {buttons.map((btn) => (
+                                {Object.keys(playersMap).map((btn) => (
                                     <button
                                         key={btn}
                                         className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
-                                        onClick={() => setActiveBtn(btn)}
+                                        onClick={() => handleTabChange(btn)}
                                     >
                                         {btn}
                                     </button>
@@ -163,59 +190,22 @@ export default function Leaderboard() {
                         </div>
                     </div>
                     <div className="leaderboardResults">
-                        <div className="leaderboardResultsStatsContainer">
-                            <div className="leaderboardResultsNum">#</div>
-                            <div className="leaderboardResultsStatsNames">
-                                <div className="leaderboardResultsPlayer">PLAYER</div>
-                                <div className="leaderboardResultsPrime">PRIME</div>
-                                <div className="leaderboardResultsStat">PLAYTIME</div>
-                                <div className="leaderboardResultsStat">KILLS</div>
-                                <div className="leaderboardResultsStat">DEATHS</div>
-                                <div className="leaderboardResultsStat">KDR</div>
-                                <div className="leaderboardResultsStat">MAZEWON</div>
-                                <div className="leaderboardResultsStat">MAZEKILLS</div>
-                                <div className="leaderboardResultsStat">ROAMSWON</div>
-                                <div className="leaderboardResultsStat">ROAMSKILLS</div>
-                                <div className="leaderboardResultsStat">DAMAGE</div>
-                            </div>
-                        </div>
-
-                        {currentPlayers.map((player, place) => (
-                            <div className="leaderboardResultsStatsContainer" key={player.id}>
-                                <div className="leaderboardResultsNum">{player.id}</div>
-                                <div className="leaderboardResultsStats">
-                                    <div className="leaderboardResultsPlayer">
-                                        <div className="baseUser leaderboardUser">
-                                            <div className="baseUserPhoto leaderboardUserImgContainer">
-                                                <Image
-                                                    src={player.img}
-                                                    width={100}
-                                                    height={100}
-                                                    alt="user"
-                                                    className="leaderboardUserImg"
-                                                />
-                                            </div>
-                                            <span>{player.name}</span>
-                                        </div>
-                                    </div>
-
-                                    <div className="leaderboardResultsPrime">
-                                        {player.isPrime && (
-                                            <div className="leaderboardResultsPrimeCard">
-                                                <LogoIcon />
-                                                <span>PRIME</span>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    {player.stats.map((stat, index) => (
-                                        <div className="leaderboardResultsStat" key={index}>
-                                            {stat}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
+                        {activeBtn === "10X Players" && (
+                            <TenXPlayers currentPlayers={currentPlayers} />
+                        )}
+                        {activeBtn === "Bedwars" && <Bedwars currentPlayers={currentPlayers} />}
+                        {activeBtn === "EU RustFortress - Players" && (
+                            <EU currentPlayers={currentPlayers} />
+                        )}
+                        {activeBtn === "FFA AK 47" && <FFAak currentPlayers={currentPlayers} />}
+                        {activeBtn === "FFA Large" && <FFAlarge currentPlayers={currentPlayers} />}
+                        {activeBtn === "FFA Primitive" && (
+                            <FFAprimitive currentPlayers={currentPlayers} />
+                        )}
+                        {activeBtn === "FFA T2" && <FFAt2 currentPlayers={currentPlayers} />}
+                        {activeBtn === "FFA Walls" && <FFAwalls currentPlayers={currentPlayers} />}
+                        {activeBtn === "GunGame" && <GunGame currentPlayers={currentPlayers} />}
+                        {activeBtn === "Scrims" && <Scrims currentPlayers={currentPlayers} />}
                     </div>
                     <div className="leaderboardSwitchPages">
                         {pageNumbers.map((page, i) =>
@@ -240,30 +230,34 @@ export default function Leaderboard() {
                         )}
                     </div>
                 </div>
-                <div className="leaderboardPrime">
-                    <div className="leaderboardPrimeHead">
-                        <div className="leaderboardPrimePriceContainer">
-                            <h3 className="leaderboardPrimePriceHeader">ALLOCATION:</h3>
-                            <h3 className="leaderboardPrimePriceHeader leaderboardPrimePrice">
-                                250€
-                            </h3>
+                {activeBtn === "Bedwars" || activeBtn === "EU RustFortress - Players" ? (
+                    ""
+                ) : (
+                    <div className="leaderboardPrime">
+                        <div className="leaderboardPrimeHead">
+                            <div className="leaderboardPrimePriceContainer">
+                                <h3 className="leaderboardPrimePriceHeader">ALLOCATION:</h3>
+                                <h3 className="leaderboardPrimePriceHeader leaderboardPrimePrice">
+                                    250€
+                                </h3>
+                            </div>
+                            <button className="leaderboardPrimeHeadBtn">Become Prime</button>
                         </div>
-                        <button className="leaderboardPrimeHeadBtn">Become Prime</button>
+                        {primeOptions.map((option, index) => (
+                            <div className="leaderboardPrimeOption" key={index}>
+                                <Image
+                                    src={option.src}
+                                    width={50}
+                                    height={50}
+                                    alt="prime option"
+                                    className="leaderboardPrimeOptionImg"
+                                />
+                                <span className="leaderboardPrimeOptionName">{option.name}</span>
+                                <div className="leaderboardPrimeOptionPrice">{option.price}</div>
+                            </div>
+                        ))}
                     </div>
-                    {primeOptions.map((option, index) => (
-                        <div className="leaderboardPrimeOption" key={index}>
-                            <Image
-                                src={option.src}
-                                width={50}
-                                height={50}
-                                alt="prime option"
-                                className="leaderboardPrimeOptionImg"
-                            />
-                            <span className="leaderboardPrimeOptionName">{option.name}</span>
-                            <div className="leaderboardPrimeOptionPrice">{option.price}</div>
-                        </div>
-                    ))}
-                </div>
+                )}
             </div>
         </div>
     );
@@ -277,10 +271,671 @@ const primeOptions = [
     { src: "/assets/img/prime-options/option-1.png", name: "Lovesmith Pants", price: "250€" },
 ];
 
-const players = Array.from({ length: 220 }, (_, i) => ({
+const tenXPlayers = Array.from({ length: 100 }, (_, i) => ({
     id: i + 1,
     img: "/assets/img/base.png",
     name: `Hanks${i + 1}`,
     stats: ["--_--", 176, 178, "NaN", "--_--", 0, 0, "--_--", 60.659],
     isPrime: true,
 }));
+const bedwarsPlayers = Array.from({ length: 200 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, "NaN", "--_--", 0, 0, "--_--", 60.659, 60.659],
+    isPrime: true,
+}));
+const euPlayers = Array.from({ length: 150 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, 176, "NaN", 60.659],
+    isPrime: true,
+}));
+const FFAakPlayers = Array.from({ length: 150 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, "NaN", "--_--", 0, 0, "--_--"],
+    isPrime: true,
+}));
+const FFAlargePlayers = Array.from({ length: 150 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, "NaN", "--_--", 0, 0],
+    isPrime: true,
+}));
+const FFAprimitivePlayers = Array.from({ length: 150 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, 176, "NaN", 0, 0],
+    isPrime: true,
+}));
+const FFAt2Players = Array.from({ length: 150 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, 176, "--_--", "NaN", 0, 0],
+    isPrime: true,
+}));
+const FFAwallsPlayers = Array.from({ length: 20 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, "NaN", "--_--", 0, 0, "--_--"],
+    isPrime: true,
+}));
+const GunGamePlayers = Array.from({ length: 50 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, "NaN", "--_--", 0, 0, "--_--"],
+    isPrime: true,
+}));
+const ScrimsPlayers = Array.from({ length: 160 }, (_, i) => ({
+    id: i + 1,
+    img: "/assets/img/base.png",
+    name: `Hanks${i + 1}`,
+    stats: ["--_--", 176, 176, "NaN", "--_--", 0, 0, "--_--", 60.659, 60.659, 60.659],
+    isPrime: true,
+}));
+type Player = {
+    id: number;
+    img: string;
+    name: string;
+    stats: (string | number)[];
+    isPrime: boolean;
+};
+
+function TenXPlayers({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+                    <div className="leaderboardResultsStat">PLAYTIME</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">MAZEWON</div>
+                    <div className="leaderboardResultsStat">MAZEKILLS</div>
+                    <div className="leaderboardResultsStat">ROAMSWON</div>
+                    <div className="leaderboardResultsStat">ROAMSKILLS</div>
+                    <div className="leaderboardResultsStat">DAMAGE</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function Bedwars({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+                    <div className="leaderboardResultsStat">ELO</div>
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">WINS</div>
+                    <div className="leaderboardResultsStat">DEFEATS</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function EU({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+                    <div className="leaderboardResultsStat">PLAYTIME</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGE</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function FFAak({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">WINS</div>
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function FFAlarge({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function FFAprimitive({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function FFAt2({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">WINS</div>
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function FFAwalls({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">WINS</div>
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function GunGame({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">WINS</div>
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}
+
+function Scrims({ currentPlayers }: { currentPlayers: Player[] }) {
+    return (
+        <>
+            <div className="leaderboardResultsStatsContainer">
+                <div className="leaderboardResultsNum">#</div>
+                <div className="leaderboardResultsStatsNames">
+                    <div className="leaderboardResultsPlayer">PLAYER</div>
+                    <div className="leaderboardResultsPrime">PRIME</div>
+
+                    <div className="leaderboardResultsStat">ELO</div>
+                    <div className="leaderboardResultsStat">TIME PLAYED</div>
+                    <div className="leaderboardResultsStat">WINS</div>
+                    <div className="leaderboardResultsStat">DEFEATS</div>
+                    <div className="leaderboardResultsStat">KILLS</div>
+                    <div className="leaderboardResultsStat">DEATHS</div>
+                    <div className="leaderboardResultsStat">KDR</div>
+                    <div className="leaderboardResultsStat">ROUND WINS</div>
+                    <div className="leaderboardResultsStat">ROUND DEFEATS</div>
+                    <div className="leaderboardResultsStat">ASSISTS</div>
+                    <div className="leaderboardResultsStat">DAMAGES</div>
+                </div>
+            </div>
+
+            {currentPlayers.map((player) => (
+                <div className="leaderboardResultsStatsContainer" key={player.id}>
+                    <div className="leaderboardResultsNum">{player.id}</div>
+                    <div className="leaderboardResultsStats">
+                        <div className="leaderboardResultsPlayer">
+                            <div className="baseUser leaderboardUser">
+                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                                    <Image
+                                        src={player.img}
+                                        width={100}
+                                        height={100}
+                                        alt="user"
+                                        className="leaderboardUserImg"
+                                    />
+                                </div>
+                                <span>{player.name}</span>
+                            </div>
+                        </div>
+
+                        <div className="leaderboardResultsPrime">
+                            {player.isPrime && (
+                                <div className="leaderboardResultsPrimeCard">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {player.stats.map((stat, index) => (
+                            <div className="leaderboardResultsStat" key={index}>
+                                {stat}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
+    );
+}

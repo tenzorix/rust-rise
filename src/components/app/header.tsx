@@ -119,7 +119,10 @@ export default function Header() {
                                 </button>
 
                                 {openDropdown === "application" && (
-                                    <div className="navDropdown">
+                                    <div
+                                        className="navDropdown"
+                                        onClick={() => setOpenDropdown(null)}
+                                    >
                                         <Link
                                             href="/application/job"
                                             className={`navDropdownBtn ${
@@ -153,56 +156,68 @@ export default function Header() {
                                 </button>
 
                                 {openDropdown === "leaderboard" && (
-                                    <div className="navDropdown">
-                                        <Link href="/leaderboard/10x" className="navDropdownBtn">
+                                    <div
+                                        className="navDropdown"
+                                        onClick={() => setOpenDropdown(null)}
+                                    >
+                                        <Link
+                                            href="/leaderboard?tab=10X+Players"
+                                            className="navDropdownBtn"
+                                        >
                                             10X Player
                                         </Link>
                                         <Link
-                                            href="/leaderboard/bedwars"
+                                            href="/leaderboard?tab=Bedwars"
                                             className="navDropdownBtn"
                                         >
                                             Bedwars
                                         </Link>
                                         <Link
-                                            href="/leaderboard/eu-rust"
+                                            href="/leaderboard?tab=EU+RustFortress+-+Players"
                                             className="navDropdownBtn"
                                         >
                                             EU Rust Fortress - Players
                                         </Link>
                                         <Link
-                                            href="/leaderboard/ffa-ak47"
+                                            href="/leaderboard?tab=FFA+AK+47"
                                             className="navDropdownBtn"
                                         >
                                             FFA AK47
                                         </Link>
                                         <Link
-                                            href="/leaderboard/ffa-large"
+                                            href="/leaderboard?tab=FFA+Large"
                                             className="navDropdownBtn"
                                         >
                                             FFA Large
                                         </Link>
                                         <Link
-                                            href="/leaderboard/ffa-primitive"
+                                            href="/leaderboard?tab=FFA+Primitive"
                                             className="navDropdownBtn"
                                         >
                                             FFA Primitive
                                         </Link>
-                                        <Link href="/leaderboard/ffa-t2" className="navDropdownBtn">
+                                        <Link
+                                            href="/leaderboard?tab=FFA+T2"
+                                            className="navDropdownBtn"
+                                        >
                                             FFA T2
                                         </Link>
                                         <Link
-                                            href="/leaderboard/ffa-walls"
+                                            href="/leaderboard?tab=FFA+Walls"
                                             className="navDropdownBtn"
                                         >
                                             FFA Walls
                                         </Link>
                                         <Link
-                                            href="/leaderboard/gungame"
+                                            href="/leaderboard?tab=GunGame"
                                             className="navDropdownBtn"
                                         >
                                             GunGame
                                         </Link>
-                                        <Link href="/leaderboard/scrims" className="navDropdownBtn">
+                                        <Link
+                                            href="/leaderboard?tab=Scrims"
+                                            className="navDropdownBtn"
+                                        >
                                             Scrims
                                         </Link>
                                     </div>
