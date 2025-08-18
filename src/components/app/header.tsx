@@ -74,7 +74,7 @@ export default function Header() {
                                 href="/trade"
                                 className={`navBtn ${isActive("/trade") ? "navBtnActive" : ""}`}
                             >
-                                <SwapHorizIcon />
+                                <SwapHorizIcon className="navIcon" />
                                 <span className="navBtnText">Trade</span>
                             </Link>
                             <Link

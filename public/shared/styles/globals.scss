@@ -162,6 +162,7 @@ $frameBg-third: #281b1b;
 $frameBg-accent: linear-gradient(to bottom, rgba(237, 51, 92, 0.2), rgba(237, 51, 92, 0));
 $txt-primary: white;
 $txt-secondary: #989795;
+$txt-third: #646464;
 $H1: 14.833rem;
 $system-H1: 4.7089rem;
 $system-H2: 3.08219rem;
@@ -2241,4 +2242,488 @@ $strokeDiv-light: 1px solid #523b3b;
         border: $strokeDiv;
         cursor: not-allowed;
     }
+}
+
+//////////////////////////
+
+.tradePage {
+    padding: 0 8.56rem;
+    padding-top: 6.85rem;
+    width: 100%;
+    height: 100vh;
+}
+.tradeContainer {
+    display: flex;
+    gap: 1.71rem;
+    gap: 0.43rem;
+}
+.tradeFilterContainer {
+    display: flex;
+    width: 23.11644rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    margin-right: 1.28rem;
+}
+.tradeFilterHeader {
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-size: $system-H3;
+}
+.tradeTags {
+    width: 100%;
+}
+.tradeTagsActive {
+    height: 16.67rem;
+}
+.tradeFilterCheckboxContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.59932rem;
+    width: 100%;
+    align-self: stretch;
+    margin-top: 0.26rem;
+}
+.tradeFilterCheckbox {
+    display: flex;
+    height: 1.71233rem;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    cursor: pointer;
+    &:hover {
+        .tradeFilterCheckboxText {
+            color: $icons-accent;
+        }
+    }
+}
+
+.tradeFilterCheckboxInput {
+    display: none;
+}
+.tradeFilterCheckboxText {
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    user-select: none;
+    transition: 0.3s;
+}
+
+.tradeFilterCheckboxCustom {
+    display: flex;
+    width: 1.71233rem;
+    height: 1.71233rem;
+    justify-content: center;
+    align-items: center;
+    border: $strokeDiv;
+    border-radius: 4px;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tradeFilterCheckboxCustom svg {
+    width: 14px;
+    height: 14px;
+    fill: #fff;
+    display: none;
+}
+
+.tradeFilterCheckboxInput:checked + .tradeFilterCheckboxCustom svg {
+    display: block;
+}
+
+.tradeFilterCheckboxInput:checked + .tradeFilterCheckboxCustom {
+    background-color: $icons-accent;
+    border-color: $icons-accent;
+}
+.tradeMaterialContentContainer {
+    height: 2.05rem;
+    user-select: none;
+}
+
+////////////////////////
+
+.tradeInventories {
+    display: flex;
+    width: 85.61644rem;
+    height: 77.91096rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    flex-shrink: 0;
+    margin-bottom: 2.74rem;
+}
+.tradeInventoryContainer {
+    display: flex;
+    padding: 1.71233rem;
+    padding-bottom: 0;
+    height: 38.09rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    align-self: stretch;
+    border-radius: 16.4px 5.1px 5.1px 16.4px;
+    background: $frameBg-secondary;
+}
+.tradeInventoryContainerRise {
+    background: transparent;
+    border: $strokeDiv;
+}
+.tradeInventorySettings {
+    display: flex;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    height: 4.1rem;
+}
+.tradeInventoryInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    flex: 1 0 0;
+}
+.tradeInventoryInfoRise {
+    gap: 0.85616rem;
+}
+.tradeInventoryInfoImgContainer {
+    display: flex;
+    height: 3.76rem;
+    width: 3.76rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5137rem;
+    border: $strokeDiv;
+    border-radius: 10.2px;
+    overflow: hidden;
+}
+.tradeInventoryInfoImg {
+    width: 100%;
+    height: 100%;
+}
+.tradeInventoryInfoHeader {
+    font-family: "Buyan";
+    font-size: $system-H2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.sortPriceBtn {
+    display: flex;
+    padding: 1.0274rem;
+    align-items: center;
+    gap: 0.77055rem;
+    border: $strokeDiv;
+    border-radius: 8.2px;
+    height: 100%;
+    &:hover {
+        border: $strokeDiv-light;
+    }
+}
+.sortPriceBtnActive {
+    background: #0c0808;
+    border: $strokeDiv-light;
+}
+.sortPriceBtnIcon {
+    transform: rotate(180deg);
+}
+.sortPriceBtnIconReverse {
+    transform: rotate(0deg);
+}
+.tradeDropdown {
+    width: 15.55rem;
+}
+.tradeNavWrapper {
+    height: 4.1rem;
+}
+.tradeDropdownBtn {
+    display: flex;
+    padding: 1.0274rem 1.28425rem;
+    align-items: center;
+    gap: 1.0274rem;
+    align-self: stretch;
+}
+.inventoryUpdateBtn {
+    display: flex;
+    height: 3.59589rem;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    border-radius: 10.2px;
+    background: $frameBg-third;
+    &:hover {
+        background: mix(white, $frameBg-third, 13%);
+    }
+}
+
+/////////////////
+
+.inventoryItems {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.68493rem;
+    width: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.inventoryItems::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.inventoryItem {
+    position: relative;
+    display: flex;
+    min-width: 13.69863rem;
+    height: 13.78rem;
+    padding: 1.11301rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.17123rem;
+    cursor: pointer;
+    border-radius: 8.2px;
+    background: $frameBg-third;
+    overflow: hidden;
+}
+
+.inventoryItemImg {
+    width: 8rem;
+    height: 7.96rem;
+}
+.inventoryItemPrice {
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+.inventoryItemName {
+    color: $txt-secondary;
+    font-size: $txt-3;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+.inventoryItemBack {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+}
+.logoInventory {
+    width: 2.39726rem;
+    height: 2.85599rem;
+}
+
+////////////////////////
+
+.tradeChoices {
+    display: flex;
+    width: 36.38699rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    position: relative;
+}
+.tradeChoice {
+    display: flex;
+    height: 38.09932rem;
+    padding: 1.71233rem;
+    width: 36.38699rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+    background: $frameBg-secondary;
+    border-radius: 5.1px 16.4px 16.4px 5.1px;
+    position: relative;
+}
+.tradeChoiceActiveMy {
+    display: flex;
+    height: 38.09932rem;
+    padding: 1.71233rem;
+    padding-bottom: 0;
+    justify-content: start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    align-self: stretch;
+    background:
+        linear-gradient(to top, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 18%),
+        $frameBg-secondary;
+}
+.tradeChoiceActiveMy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10.2px;
+    background: linear-gradient(to bottom, transparent 0%, transparent 82%, #ed335c 100%);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.tradeChoiceRise {
+    border: $strokeDiv;
+    background: transparent;
+}
+.tradeChoiceActiveRise {
+    display: flex;
+    height: 38.09932rem;
+    padding: 1.71233rem;
+    padding-bottom: 0;
+    justify-content: start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    align-self: stretch;
+    background:
+        linear-gradient(to bottom, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 18%), transparent;
+}
+.tradeChoiceActiveRise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10.2px;
+    background: linear-gradient(to top, transparent 0%, transparent 82%, #ed335c 100%);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.tradeArrow {
+    width: 3.51027rem;
+    height: 3.51027rem;
+    flex-shrink: 0;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) translateX(-50%);
+}
+.tradeBtn {
+    display: flex;
+    width: 33.81rem;
+    height: 4.45205rem;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 36.72945rem;
+    z-index: 1;
+    background: $frameBg-secondary;
+    border: $strokeDiv;
+    border-radius: 10.2px;
+    box-sizing: border-box;
+    font-size: $system-btn;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    color: $txt-third;
+}
+.tradeChoiceContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.tradeChoiceContentHeader {
+    font-family: "Buyan";
+    font-size: $system-H2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.tradeChoiceContentText {
+    font-size: $txt-3;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    color: $txt-secondary;
+}
+.tradeBtnIcon {
+    fill: $txt-secondary;
+}
+.tradeBtnIcon {
+    fill: white;
+}
+.tradeBtnActive {
+    color: white;
+    background: $mainGradient;
+    &:hover {
+        background: $mainGradient-hover;
+    }
+}
+.tradeOfferInfo {
+    display: flex;
+    height: 3.76712rem;
+    align-items: center;
+    flex-shrink: 0;
+    align-self: stretch;
+}
+.tradeOfferInfoHeader {
+    font-family: "Buyan";
+    font-size: $system-H2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    flex: 1 0 0;
+}
+.tradeOfferInfoMini {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.25685rem;
+}
+.tradeOfferInfoMiniPrice {
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.tradeOfferInfoMiniCount {
+    font-size: $txt-3;
+    color: $txt-secondary;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.tradeOfferItems {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 32.96rem;
+    gap: 0.68493rem;
+    height: 30.56507rem;
+    align-content: start;
+    scrollbar-width: none;
+    overflow-y: auto;
+    padding-bottom: 1.71233rem;
+}
+
+.tradeOfferItems::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.inventoryItem.selected {
+    // border: 1px solid #35ff69;
 }

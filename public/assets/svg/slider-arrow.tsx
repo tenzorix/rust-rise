@@ -1,4 +1,4 @@
-export default function SliderArrowIcon() {
+export default function SliderArrowIcon({ className }: { className?: string }) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -6,6 +6,7 @@ export default function SliderArrowIcon() {
             height="24"
             viewBox="0 0 24 24"
             fill="none"
+            className={className}
         >
             <mask
                 id="mask0_308_32288"
