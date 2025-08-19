@@ -1,6 +1,12 @@
 import { useId } from "react";
 
-export default function ItemBack({ color = "#00BC72" }: { color?: string }) {
+export default function ItemBack({
+    color = "#00BC72",
+    className = "inventoryItemBack",
+}: {
+    color?: string;
+    className?: string;
+}) {
     const id = useId();
     return (
         <svg
@@ -9,8 +15,7 @@ export default function ItemBack({ color = "#00BC72" }: { color?: string }) {
             height="161"
             viewBox="0 0 186 161"
             fill="none"
-            style={{ width: "15.5rem", height: "13.4167rem" }}
-            className="inventoryItemBack"
+            className={className}
         >
             <rect
                 x="0.5"
