@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import DeleteIcon from "~/delete";
 import FavoriteIcon from "~/favorite";
 
 type Material = {
@@ -17,6 +18,7 @@ type BaseProps = {
     userPhoto: string;
     userName: string;
     timeAgo: string;
+    isMy?: boolean;
 };
 
 export default function Base({
@@ -28,6 +30,7 @@ export default function Base({
     userPhoto,
     userName,
     timeAgo,
+    isMy = false,
 }: BaseProps) {
     return (
         <Link href={href} className="baseContainer">
@@ -48,9 +51,15 @@ export default function Base({
                     ))}
                 </div>
 
-                <div className="resultsSettingsFavorite resultsSettingsFavoriteBase">
-                    <FavoriteIcon className={`favoriteIcon`} />
-                </div>
+                {isMy ? (
+                    <div className="resultsSettingsFavorite resultsSettingsFavoriteBase">
+                        <DeleteIcon />
+                    </div>
+                ) : (
+                    <div className="resultsSettingsFavorite resultsSettingsFavoriteBase">
+                        <FavoriteIcon className={`favoriteIcon`} />
+                    </div>
+                )}
             </div>
             <div className="baseDown">
                 <div className="baseTags">

@@ -3009,3 +3009,879 @@ $strokeDiv-light: 1px solid #523b3b;
     width: auto;
     height: 29.64rem;
 }
+
+///////////////////////
+
+.profilePage {
+    padding: 0 8.56rem;
+    padding-top: 6.85rem;
+    width: 100%;
+    height: 100vh;
+}
+.profile {
+    display: flex;
+    gap: 1.71rem;
+}
+.profileNav {
+    display: flex;
+    width: 35.53082rem;
+    height: 100%;
+    padding: 2.99658rem 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.14041rem;
+    background: $frameBg-secondary;
+    border-radius: 10.2px;
+    position: relative;
+}
+.profileNavInfoContainer {
+    display: flex;
+    padding: 0 2.99658rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 2.14rem;
+    align-self: stretch;
+    position: relative;
+}
+.profileNavInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.28425rem;
+    align-self: stretch;
+}
+.profileImgContainer {
+    width: 6.84932rem;
+    height: 6.84932rem;
+    border-radius: 100%;
+    border: 1px solid #303030;
+    flex-shrink: 0;
+}
+.profileImg {
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+}
+.profileNavContentContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.42808rem;
+}
+.profileNavContentName {
+    font-family: "Buyan";
+    font-size: $system-H2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    width: 10rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.profileNavContent {
+    display: flex;
+    align-items: center;
+    gap: 1.28425rem;
+}
+.profileId {
+    color: $txt-secondary;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.profileNavInfoBorder {
+    position: absolute;
+    height: 1px;
+    width: 29.52rem;
+    background: #312121;
+    bottom: 0;
+    left: 3rem;
+}
+.profileDownBtnsBorder {
+    top: 0;
+}
+.profileNavList {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.42808rem;
+    align-self: stretch;
+}
+.profileNavListItem {
+    display: flex;
+    height: 4.62329rem;
+    padding: 0 2.99658rem;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    color: $txt-secondary;
+    transition: 0.3s;
+    &:hover {
+        color: white;
+        & path {
+            fill: white;
+            transition: 0.3s;
+        }
+    }
+}
+.profileNavListItemActive {
+    position: relative;
+    background: linear-gradient(to right, rgba(237, 51, 92, 0.2), rgba(237, 51, 92, 0));
+    color: white;
+    &::after {
+        content: "";
+        position: absolute;
+        top: -0.417rem;
+        left: 0;
+        width: 0.333rem;
+        height: calc(100% + 0.833rem);
+        background: $icons-accent;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+}
+.profileNavListItemActive path {
+    fill: white;
+}
+.profileDownBtnsContainer {
+    display: flex;
+    padding: 0 2.99658rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 2.14rem;
+    align-self: stretch;
+    position: relative;
+}
+.profileDownBtns {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.94178rem;
+    align-self: stretch;
+}
+.profileDownVerificationBtn {
+    display: flex;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    border-radius: 10.2px;
+    background: $frameBg-third;
+    &:hover {
+        background: mix(white, $frameBg-third, 13%);
+    }
+}
+.profileDownLogOutBtn {
+    background: transparent;
+    color: #eb0e11;
+    &:hover {
+        background: mix(white, $frameBg-third, 13%);
+    }
+}
+
+//////////////////////////
+
+.tradeLinkContainer {
+    display: flex;
+    width: 110.01712rem;
+    height: 100%;
+    padding: 2.56849rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+}
+.profileHeader {
+    font-family: "Buyan";
+    font-size: $system-H2;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.tradeLinkInfo {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.resultsSearch.focusedTrade path {
+    fill: white;
+}
+.tradeShowLinkBtn {
+    display: flex;
+    width: 26.88356rem;
+    height: 4.10959rem;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    border-radius: 10.2px;
+    background: $frameBg-third;
+    font-size: $system-btn;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    &:hover {
+        background: mix(white, $frameBg-third, 13%);
+    }
+}
+.tradeLinkImgContainer {
+    width: 54.45205rem;
+    height: 27.91096rem;
+}
+.tradeLinkImg {
+    width: 100%;
+    height: 100%;
+}
+
+////////////////////////
+
+.notificationContainer {
+    display: flex;
+    width: 106rem;
+    height: 80.99315rem;
+    padding: 2.56849rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.71233rem;
+    flex-shrink: 0;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.notificationContainer::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.notifications {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.notificationsType {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.notificationsTypeUnreadLine {
+    flex: 1 0 0;
+    height: 1px;
+    background: $icons-accent;
+}
+.typeOldLine {
+    background: #312121;
+}
+.notificationMessageUnreadContainer {
+    display: flex;
+    padding: 2.56849rem;
+    align-items: center;
+    gap: 2.56849rem;
+    align-self: stretch;
+    position: relative;
+    background:
+        linear-gradient(
+            270deg,
+            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
+            rgba(237, 51, 92, 0) 33.26%
+        ),
+        $frameBg-third;
+    border-radius: 10.2px;
+}
+.notificationMessageUnreadContainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10.2px;
+    background: linear-gradient(to right, transparent 0%, transparent 70%, #ed335c 100%);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.notificationMessageOldContainer {
+    background: $frameBg-third;
+}
+.notificationMessageOldContainer::before {
+    background: transparent;
+    padding: 0px;
+}
+.notificationMessageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+}
+.notificationMessageMiniContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    color: $txt-secondary;
+    font-size: $txt-3;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.notificationMessageHeader {
+    color: $txt-primary;
+    font-size: $system-H4;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    flex: 1 0 0;
+}
+.notificationMessageText {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    align-self: stretch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+////////////////////////
+
+.transactionContainer {
+    display: flex;
+    width: 106rem;
+    height: 80.99315rem;
+    padding: 1.71233rem 0.85616rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.71233rem;
+    flex-shrink: 0;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.transactionContainer::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.transactionInfo {
+    display: flex;
+    padding: 0 1.71233rem;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+}
+.profileHeaderTransaction {
+    flex: 1 0 0;
+}
+.transactionNavWrapper {
+    height: 100%;
+}
+.transactionItem {
+    background: linear-gradient(90deg, rgba(255, 120, 105, 0.2) 0%, rgba(255, 120, 105, 0) 23.52%);
+    border-radius: 8.2px;
+}
+.transactionItemContainer {
+    display: flex;
+    align-items: center;
+    gap: 1.28425rem;
+    flex: 1 0 0;
+}
+.transactionItemContainer2 {
+    font-size: $txt-2;
+    color: $txt-secondary;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.transactionItemText {
+    font-size: $txt-1;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    flex: 1 0 0;
+}
+.transactionItemImgContainer {
+    width: 3.308219rem;
+    height: 3.08219rem;
+    position: relative;
+}
+.transactionItemImg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    filter: brightness(2);
+}
+.transactionItemImgBack {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    filter: blur(7px);
+}
+
+///////////////////////
+
+.purchaseItemImgContainer {
+    width: 3.08219rem;
+    height: 3.08219rem;
+    flex-shrink: 0;
+}
+.purchaseItem {
+    background: linear-gradient(90deg, rgba(255, 44, 94, 0.2) 0%, rgba(255, 44, 94, 0) 23.52%);
+    border-radius: 8.2px;
+}
+.purchaseResultsStat {
+    flex: 0 0 18.83562rem;
+}
+.purchaseGemImgContainer {
+    width: 1.36986rem;
+    height: 1.36986rem;
+}
+.purchaseItemContainer {
+    gap: 0.85616rem;
+}
+.purchaseItemImg {
+    filter: brightness(1);
+}
+
+////////////////////////
+
+.sessionContainer {
+    display: flex;
+    width: 106rem;
+    height: 71.91781rem;
+    padding: 1.71233rem 0.85616rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.28425rem;
+    flex-shrink: 0;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+    overflow-y: auto;
+}
+.currentSession {
+    padding-left: 3.68rem;
+    font-size: $txt-1;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.sessionItem {
+    border-bottom: 0;
+    border-radius: 10.2px;
+}
+.sessionItemCurrent {
+    position: relative;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 0.1) 0%,
+        rgba(237, 51, 92, 0.1) 50%,
+        rgba(255, 121, 151, 0.1) 100%
+    );
+}
+.sessionItemCurrent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.sessionTerminateAllBtn {
+    display: flex;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+    border-radius: 10.2px;
+    background: $frameBg-secondary;
+    font-size: $system-btn;
+    color: #eb0e11;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    &:hover {
+        background: mix(white, $frameBg-secondary, 13%);
+    }
+}
+.sessionTerminateBtn {
+    display: flex;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    border-radius: 10.2px;
+    background: $frameBg-third;
+    &:hover {
+        background: mix(white, $frameBg-third, 13%);
+    }
+}
+.sessionTerminateBtnEmpty {
+    display: flex;
+    padding: 1.19863rem 1.28425rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    opacity: 0;
+    pointer-events: none;
+}
+.sessionsResultsStatsNames {
+    padding-right: 7rem;
+}
+.sessionItemContentDevice {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.42808rem;
+    flex: 1 0 0;
+}
+.sessionItemDevice {
+    font-size: $txt-1;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.sessionItemIp {
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: $txt-secondary;
+}
+.sessionItemImgDevice {
+    width: 2.05479rem;
+    height: 2.05479rem;
+    position: relative;
+}
+
+///////////////////////
+
+.myBasesContainer {
+    display: flex;
+    width: 106rem;
+    height: 71.91781rem;
+    padding: 2.56849rem;
+    padding-bottom: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.28425rem;
+    flex-shrink: 0;
+    background: $frameBg-secondary;
+    border-radius: 16.4px;
+}
+.myBases {
+    grid-template-columns: repeat(3, 1fr);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.myBases::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+///////////////////////
+
+.submissionContainer {
+    display: flex;
+    width: 110.01712rem;
+    height: 80.99315rem;
+    padding: 1.71233rem 0.85616rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.28425rem;
+    flex-shrink: 0;
+}
+.submissionStatusRejected {
+    color: #eb0e11;
+}
+.submissionBtns {
+    padding-left: 1.71233rem;
+}
+.submissionLink {
+    &:hover path {
+        fill: $icons-accent;
+    }
+}
+
+/////////////////////
+
+.subscriptionContainer {
+    display: flex;
+    width: 106rem;
+    padding: 4.28082rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.56849rem;
+    position: relative;
+    margin-bottom: 0.86rem;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 0.1) 0%,
+        rgba(237, 51, 92, 0.1) 50%,
+        rgba(255, 121, 151, 0.1) 100%
+    );
+}
+.subscriptionContainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.subscriptionMainContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.28425rem;
+    align-self: stretch;
+}
+.subscriptionMainHeaderContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+}
+.subscriptionMainHeader {
+    font-family: "Buyan";
+    font-size: $system-H1;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    background: $mainGradient;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.subscriptionMainText {
+    width: 58.47603rem;
+    font-size: $txt-1;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+}
+.subscriptionAdvantagesContainer {
+    display: flex;
+    padding-top: 5.13699rem;
+    align-items: flex-start;
+    gap: 1.28425rem;
+    align-self: stretch;
+}
+.subscriptionAdvantageContainer {
+    display: flex;
+    padding: 2.05479rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+    background: linear-gradient(
+        0deg,
+        rgba(237, 51, 92, 0) 0%,
+        var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%
+    );
+    border-radius: 0 0 4.1px 4.1px;
+    position: relative;
+    height: 100%;
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -0.17123rem;
+        width: calc(100% + 0.342rem);
+        height: 0.333rem;
+        background: $icons-accent;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+}
+.subscriptionAdvantage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.subscriptionAdvantageHeader {
+    font-family: "Buyan";
+    font-size: $system-H3;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.subscriptionAdvantageText {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.subscriptionIconShadow {
+    width: 3.76712rem;
+    height: 0.5137rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0.68493rem;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 100%;
+}
+.subscriptionAdvantageIcon {
+    width: 5.65068rem;
+    height: 5.65068rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -4.36644rem;
+    z-index: 4;
+}
+.subscriptionConditionsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.71233rem;
+    align-self: stretch;
+}
+.subscriptionConditionsHeader {
+    font-family: "Buyan";
+    font-size: $system-H1;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.subscriptionConditionsMiniContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.subscriptionConditions {
+    display: flex;
+    align-items: flex-start;
+    gap: 3.42466rem;
+    align-self: stretch;
+}
+.subscriptionConditionContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+    height: 100%;
+}
+.subscriptionConditionNumber {
+    width: 2.05479rem;
+    font-family: "Buyan";
+    font-size: $system-H3;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: $txt-secondary;
+}
+.subscriptionCondition {
+    display: flex;
+    padding: 1.36986rem;
+    align-items: center;
+    gap: 1.28425rem;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 16.4px;
+    background: rgba(255, 255, 255, 0.1);
+}
+.subscriptionConditionDone {
+    border-radius: 16.4px;
+    border: 1px solid #35ff69;
+    background: rgba(53, 255, 105, 0.1);
+}
+.subscriptionConditionIcon {
+    width: 3.08219rem;
+    height: 3.08219rem;
+    aspect-ratio: 1/1;
+}
+.subscriptionConditionContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.17123rem;
+    flex: 1 0 0;
+}
+.subscriptionConditionContentHeader {
+    font-family: "Buyan";
+    font-size: $system-H3;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.subscriptionConditionContentText {
+    color: $txt-secondary;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.subscriptionConditionRightIcon {
+    width: 2.05479rem;
+    height: 2.05479rem;
+    aspect-ratio: 1/1;
+    &:hover path {
+        fill: $icons-accent;
+    }
+}
+.subscriptionConditionOneItem {
+    width: calc(50% - 1.8rem);
+    align-self: center;
+}
