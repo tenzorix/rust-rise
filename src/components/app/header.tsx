@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +15,7 @@ import ArrowDownIcon from "~/arrowDown";
 import BaseIcon from "~/base";
 import CalendarIcon from "~/calendar";
 import CaseIcon from "~/case";
+import CloseIcon from "~/close";
 import GiShopIcon from "~/giShop";
 import PlanetIcon from "~/planet";
 import SteamIcon from "~/steam";
@@ -25,6 +26,8 @@ export default function Header() {
     const pathname = usePathname();
 
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+    const [jobApplicationPopupOpen, setJobApplicationPopupOpen] = useState(false);
+    const [staffApplicationPopupOpen, setStaffApplicationPopupOpen] = useState(false);
     const isLoaded = usePreloader((state) => state.isLoaded);
 
     const headerRef = useRef<HTMLDivElement | null>(null);
@@ -123,22 +126,22 @@ export default function Header() {
                                         className="navDropdown"
                                         onClick={() => setOpenDropdown(null)}
                                     >
-                                        <Link
-                                            href="/application/job"
+                                        <button
                                             className={`navDropdownBtn ${
                                                 isActive("/application/job") ? "navBtnActive" : ""
                                             }`}
+                                            onClick={() => setJobApplicationPopupOpen(true)}
                                         >
                                             Job Application
-                                        </Link>
-                                        <Link
-                                            href="/application/staff"
+                                        </button>
+                                        <button
                                             className={`navDropdownBtn ${
                                                 isActive("/application/staff") ? "navBtnActive" : ""
                                             }`}
+                                            onClick={() => setStaffApplicationPopupOpen(true)}
                                         >
                                             Staff Application
-                                        </Link>
+                                        </button>
                                     </div>
                                 )}
                             </div>
@@ -232,6 +235,408 @@ export default function Header() {
                     </button>
                 </div>
             </header>
+            <JobApplicationPopup
+                popupOpen={jobApplicationPopupOpen}
+                onClose={() => setJobApplicationPopupOpen(false)}
+            />
+            <StaffApplicationPopup
+                popupOpen={staffApplicationPopupOpen}
+                onClose={() => setStaffApplicationPopupOpen(false)}
+            />
+        </div>
+    );
+}
+
+function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClose: () => void }) {
+    const fields = [
+        { label: "Steam Account", placeholder: "(Link)" },
+        { label: "Discord Name/ID", placeholder: "Discord Name/ID" },
+        { label: "Job position", placeholder: "" },
+        { label: "Experience/Portfolio", placeholder: "Write here" },
+        { label: "Availability (schedules)", placeholder: "Write here" },
+    ];
+    const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+    const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+    const [isOpen, setIsOpen] = useState(false);
+
+    const toggleDropdown = () => {
+        setIsOpen((prev) => !prev);
+    };
+
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="jobApplicationPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+                <div className="applicationPopupInfo">
+                    <span className="applicationPopupInfoHeader">Job Application</span>
+                    <span className="jobApplicationPopupInfoText">
+                        Including many custom gamemodes such as a variety of FFA&apos;s, Targets,
+                        Aimbots, Arenas and Scrims, this server have everything to improve your PvP
+                        gameplay. You will also be able to compete for prizes through our
+                        leaderboards each season
+                    </span>
+                </div>
+                {fields.map((field, index) => (
+                    <div key={index} className="applicationPopupContent">
+                        <span className="applicationPopupContentHeader">{field.label}</span>
+
+                        {index === 2 ? (
+                            <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect">
+                                <button
+                                    className={`scheduleGamemodes jobApplicationPopupSelect ${isOpen ? "navBtnActive scheduleBtnWrapper" : ""}`}
+                                    onClick={toggleDropdown}
+                                >
+                                    <span className="jobApplicationPopupSelectText">
+                                        Select option
+                                    </span>
+                                    <div
+                                        style={{
+                                            transition: "0.3s",
+                                            width: "24px",
+                                            height: "24px",
+                                            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                                            transformOrigin: "50% 50%",
+                                        }}
+                                    >
+                                        <ArrowDownIcon />
+                                    </div>
+                                </button>
+
+                                {isOpen && (
+                                    <div className="navDropdown scheduleDropdown jobApplicationPopupSelect">
+                                        <button className="navDropdownBtn" onClick={toggleDropdown}>
+                                            job 1
+                                        </button>
+                                        <button className="navDropdownBtn" onClick={toggleDropdown}>
+                                            job 2
+                                        </button>
+                                        <button className="navDropdownBtn" onClick={toggleDropdown}>
+                                            job 3
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <div
+                                className={`resultsSearch reviewInput ${
+                                    focusedIndex === index ? "focused focusedTrade" : ""
+                                }`}
+                                onClick={() => inputRefs.current[index]?.focus()}
+                            >
+                                <input
+                                    ref={(el) => (inputRefs.current[index] = el)}
+                                    className="resultsSearchInput"
+                                    placeholder={field.placeholder}
+                                    onFocus={() => setFocusedIndex(index)}
+                                    onBlur={() => setFocusedIndex(null)}
+                                />
+                                <button
+                                    className={`resultSearchClear ${
+                                        focusedIndex === index ? "active" : ""
+                                    }`}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        const input = inputRefs.current[index];
+                                        if (input) {
+                                            input.value = "";
+                                            input.blur();
+                                            setFocusedIndex(null);
+                                        }
+                                    }}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="8"
+                                        height="8"
+                                        viewBox="0 0 8 8"
+                                        fill="none"
+                                    >
+                                        <path
+                                            d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
+                    M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
+                                            className={`resultSearchClear ${
+                                                focusedIndex === index ? "active" : ""
+                                            }`}
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                ))}
+                <button className="applicationPopupBtn" onClick={onClose}>
+                    Join
+                </button>
+            </div>
+        </div>
+    );
+}
+
+function StaffApplicationPopup({
+    popupOpen,
+    onClose,
+}: {
+    popupOpen: boolean;
+    onClose: () => void;
+}) {
+    const fields = [
+        { label: "What's your Steam Account?", placeholder: "(Link)" },
+        { label: "Do you have any alt accounts? If so link them bellow", placeholder: "(Link)" },
+        { label: "What's your Discord Name/ID", placeholder: "Discord Name/ID" },
+        { label: "What's your Age?", placeholder: "" },
+        { label: "What's your Email?", placeholder: "Write here" },
+        { label: "Where are you from? (Country and Time Zone)", placeholder: "Write here" },
+        { label: "What can you bring to the team at RUSTRISE.GG?", placeholder: "Write here" },
+        { label: "What server would you like to be staff on?", placeholder: "" },
+        {
+            label: "Do you currently have a position at another rust server/ organization? If yes, please state them below with your role title.",
+            placeholder: "Write here",
+        },
+        {
+            label: "Do you have previous experience with moderating or administrating? If yes, explain...",
+            placeholder: "Write here",
+        },
+        { label: "Why do you want to join the team at RUSTRISE.GG?", placeholder: "Write here" },
+    ];
+
+    const dropdownOptions = ["Server 1", "Server 2", "Server 3"];
+    const textareaIndexes = new Set([6, 8, 9, 10]);
+
+    const fieldRefs = useRef<Array<HTMLInputElement | HTMLTextAreaElement | null>>([]);
+    const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+    const toggleDropdown = (e?: React.MouseEvent) => {
+        e?.stopPropagation();
+        setIsDropdownOpen((s) => !s);
+    };
+
+    const onClearField = useCallback((e: React.MouseEvent, idx: number) => {
+        e.stopPropagation();
+        const ref = fieldRefs.current[idx];
+        if (ref) {
+            ref.value = "";
+            ref.blur();
+        }
+        setFocusedIndex(null);
+    }, []);
+
+    const handleTextareaInput = useCallback((e: React.FormEvent<HTMLTextAreaElement>) => {
+        const t = e.currentTarget;
+        t.style.height = "auto";
+        t.style.height = `${t.scrollHeight}px`;
+    }, []);
+
+    const ClearIcon = ({ active }: { active?: boolean }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none">
+            <path
+                d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
+                className={`resultSearchClear ${active ? "active" : ""}`}
+            />
+        </svg>
+    );
+
+    const SelectField = ({
+        idx,
+        placeholder,
+        options,
+    }: {
+        idx: number;
+        placeholder?: string;
+        options: string[];
+    }) => {
+        const [open, setOpen] = useState(false);
+        const [value, setValue] = useState("");
+
+        const toggleDropdown = (e?: React.MouseEvent) => {
+            e?.stopPropagation();
+            setOpen((s) => !s);
+        };
+
+        return (
+            <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect">
+                <button
+                    className={`scheduleGamemodes jobApplicationPopupSelect ${
+                        open ? "navBtnActive scheduleBtnWrapper" : ""
+                    }`}
+                    onClick={toggleDropdown}
+                >
+                    <span className="jobApplicationPopupSelectText">{value || placeholder}</span>
+                    <div
+                        style={{
+                            transition: "0.3s",
+                            width: 24,
+                            height: 24,
+                            transform: open ? "rotate(180deg)" : "rotate(0deg)",
+                            transformOrigin: "50% 50%",
+                        }}
+                    >
+                        <ArrowDownIcon />
+                    </div>
+                </button>
+
+                {open && (
+                    <div className="navDropdown scheduleDropdown jobApplicationPopupSelect staffApplicationPopupSelect">
+                        {options.map((opt, i) => (
+                            <button
+                                key={i}
+                                className="navDropdownBtn"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setValue(opt);
+                                    const ref = fieldRefs.current[idx];
+                                    if (ref) (ref as HTMLInputElement).value = opt;
+                                    setOpen(false);
+                                }}
+                            >
+                                {opt}
+                            </button>
+                        ))}
+                    </div>
+                )}
+                <input ref={(el) => (fieldRefs.current[idx] = el)} style={{ display: "none" }} />
+            </div>
+        );
+    };
+    const days = Array.from({ length: 31 }, (_, i) => String(i + 1));
+    const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
+    const years = Array.from({ length: 80 }, (_, i) => String(2025 - i));
+    const servers = ["Training grounds", "Server 2", "Server 3", "Server 4", "Server 5"];
+
+    const renderField = (field: (typeof fields)[number], index: number) => {
+        const isTextarea = textareaIndexes.has(index);
+
+        if (index === 3) {
+            return (
+                <div className="applicationPopupContent" key={index}>
+                    <span className="applicationPopupContentHeader">{field.label}</span>
+                    <div className="staffApplicationPopupContent">
+                        <SelectField placeholder={"1"} options={days} idx={index} />
+                        <input
+                            ref={(el) => (fieldRefs.current[index] = el)}
+                            style={{ display: "none" }}
+                        />
+                        <SelectField placeholder={"January"} options={months} idx={index} />
+                        <input
+                            ref={(el) => (fieldRefs.current[index] = el)}
+                            style={{ display: "none" }}
+                        />
+                        <SelectField placeholder={"1980"} options={years} idx={index} />
+                        <input
+                            ref={(el) => (fieldRefs.current[index] = el)}
+                            style={{ display: "none" }}
+                        />
+                    </div>
+                </div>
+            );
+        }
+        if (index === 7) {
+            return (
+                <div className="applicationPopupContent" key={index}>
+                    <span className="applicationPopupContentHeader">{field.label}</span>
+                    <SelectField placeholder={"Select option"} options={servers} idx={index} />
+                    <input
+                        ref={(el) => (fieldRefs.current[index] = el)}
+                        style={{ display: "none" }}
+                    />
+                </div>
+            );
+        }
+
+        return (
+            <div className="applicationPopupContent" key={index}>
+                <span className="applicationPopupContentHeader">{field.label}</span>
+
+                {isTextarea ? (
+                    <div
+                        className={`resultsSearch publishInput2 ${focusedIndex === index ? "focused" : ""}`}
+                        onClick={() => fieldRefs.current[index]?.focus()}
+                    >
+                        <textarea
+                            ref={(el) => (fieldRefs.current[index] = el)}
+                            className="resultsSearchInput"
+                            placeholder={field.placeholder}
+                            onFocus={() => setFocusedIndex(index)}
+                            onBlur={() => setFocusedIndex(null)}
+                            rows={1}
+                            style={{ resize: "none", overflow: "hidden" }}
+                            onInput={handleTextareaInput}
+                        />
+                        <button
+                            className={`resultSearchClear ${focusedIndex === index ? "active" : ""}`}
+                            onClick={(e) => onClearField(e, index)}
+                        >
+                            <ClearIcon active={focusedIndex === index} />
+                        </button>
+                    </div>
+                ) : (
+                    <div
+                        className={`resultsSearch reviewInput ${focusedIndex === index ? "focused focusedTrade" : ""}`}
+                        onClick={() => fieldRefs.current[index]?.focus()}
+                    >
+                        <input
+                            ref={(el) => (fieldRefs.current[index] = el)}
+                            className="resultsSearchInput"
+                            placeholder={field.placeholder}
+                            onFocus={() => setFocusedIndex(index)}
+                            onBlur={() => setFocusedIndex(null)}
+                        />
+                        <button
+                            className={`resultSearchClear ${focusedIndex === index ? "active" : ""}`}
+                            onClick={(e) => onClearField(e, index)}
+                        >
+                            <ClearIcon active={focusedIndex === index} />
+                        </button>
+                    </div>
+                )}
+            </div>
+        );
+    };
+
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="staffApplicationPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+
+                <div className="applicationPopupInfo">
+                    <span className="applicationPopupInfoHeader">Staff Application</span>
+                    <span className="jobApplicationPopupInfoText">
+                        Including many custom gamemodes such as a variety of FFA&apos;s, Targets,
+                        Aimbots, Arenas and Scrims, this server have everything to improve your PvP
+                        gameplay. You will also be able to compete for prizes through our
+                        leaderboards each season
+                    </span>
+                </div>
+
+                {fields.map((f, i) => renderField(f, i))}
+
+                <button className="applicationPopupBtn" onClick={onClose}>
+                    Join
+                </button>
+            </div>
         </div>
     );
 }

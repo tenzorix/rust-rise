@@ -127,7 +127,7 @@ export default function BaseInfo() {
                             <input
                                 ref={searchInputRef}
                                 className="resultsSearchInput"
-                                placeholder="0"
+                                placeholder="Write a review"
                                 onFocus={() => setIsFocused(true)}
                                 onBlur={() => setIsFocused(false)}
                             />

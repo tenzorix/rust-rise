@@ -7,6 +7,7 @@ import Link from "next/link";
 
 import ArrowDownIcon from "~/arrowDown";
 import CheckIcon from "~/check";
+import CloseIcon from "~/close";
 import ItemBack from "~/itemBack";
 import SearchIcon from "~/search";
 import SliderArrowIcon from "~/slider-arrow";
@@ -14,7 +15,9 @@ import SortPriceIcon from "~/sortPrice";
 
 export default function ServerStore() {
     const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+    const [selectedCategory, setSelectedCategory] = useState<string | null>("Items");
+    const [buyPopupOpen, setBuyPopupOpen] = useState(false);
+    const [selectedItem, setSelectedItem] = useState<ItemProps | null>(null);
     const [isOpen, setIsOpen] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
@@ -162,21 +165,246 @@ export default function ServerStore() {
                 {selectedCategory === "Ranks" ? (
                     <div className="storeRanks">
                         {filteredDataRanks.map((item) => (
-                            <Rank key={item.id} {...item} />
+                            <Rank
+                                key={item.id}
+                                {...item}
+                                onClick={() => {
+                                    setSelectedItem(item);
+                                    setBuyPopupOpen(true);
+                                }}
+                            />
                         ))}
                     </div>
                 ) : (
                     <div className="storeItems">
                         {filteredDataItems.map((item) => (
-                            <Item key={item.id} {...item} />
+                            <Item
+                                key={item.id}
+                                {...item}
+                                onClick={() => {
+                                    setSelectedItem(item);
+                                    setBuyPopupOpen(true);
+                                }}
+                            />
                         ))}
                     </div>
                 )}
+            </div>
+            <BuyPopup
+                popupOpen={buyPopupOpen}
+                onClose={() => setBuyPopupOpen(false)}
+                item={selectedItem}
+            />
+        </div>
+    );
+}
+
+function BuyPopup({
+    popupOpen,
+    onClose,
+    item,
+}: {
+    popupOpen: boolean;
+    onClose: () => void;
+    item: ItemProps | null;
+}) {
+    if (!item) return null;
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="buyPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+                <div className="storeItem storeRank">
+                    <ItemBack color={item.color} className="storeRankBack" />
+                    <Image
+                        src={item.imageSrc}
+                        width={1000}
+                        height={1000}
+                        className="storeRankImg"
+                        alt={item.name}
+                    />
+                    <div className="inventoryItemInfo">
+                        <span className="storeRankName">{item.name}</span>
+                        <div className="storeItemPriceContainer">
+                            <div className="storeItemPriceIconContainer">
+                                <Image
+                                    src={"/assets/img/gems/gemBack.png"}
+                                    width={200}
+                                    height={200}
+                                    alt="gem"
+                                    className="storeItemPriceIconBack"
+                                />
+                                <Image
+                                    src={"/assets/img/gems/gem-1.png"}
+                                    width={200}
+                                    height={200}
+                                    alt="gem"
+                                    className="storeItemPriceIcon"
+                                />
+                            </div>
+                            <span className="storeItemPrice">{item.price}</span>
+                        </div>
+                    </div>
+                </div>
+                <div className="buyPopupInfoContainer">
+                    <div className="buyPopupInfo">
+                        <span className="buyPopupInfoContainerHeader">SERVERS</span>
+                        <p className="buyPopupInfoContainerText">
+                            This product is usable on the following gamemodes
+                        </p>
+                    </div>
+                    <div className="buyPopupServer">
+                        <div className="serverImgWrapper buyPopupServerImgWrapper">
+                            <Image
+                                src={"/assets/img/server-1.png"}
+                                width={1000}
+                                height={1000}
+                                className="serverImg"
+                                alt="serverImg"
+                            />
+                            <div className="serverImgGradient buyPopupGradient"></div>
+                        </div>
+                        <span className="buyPopupServerText">Trainings Grounds</span>
+                    </div>
+                </div>
+                <div className="buyPopupInfoContainer">
+                    <div className="buyPopupInfo">
+                        <span className="buyPopupInfoContainerHeader">DURATION</span>
+                        <p className="buyPopupInfoContainerText">
+                            Please select for how long you would like to own this product
+                        </p>
+                    </div>
+                    <label className="buyPopupSelect">
+                        <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
+                            <input
+                                type="radio"
+                                name="category"
+                                checked={true}
+                                // onChange={() => setSelectedCategory(cat)}
+                                className="tradeFilterCheckboxInput"
+                            />
+                            <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
+                                <CheckIcon />
+                            </span>
+                        </div>
+                        <div className="buyPopupInfo">
+                            <span className="buyPopupInfoContainerHeader">Lifetime</span>
+                            <p className="buyPopupInfoContainerText">Will never expire!</p>
+                        </div>
+                    </label>
+                </div>
+                <div className="buyPopupInfoContainer">
+                    <div className="buyPopupInfo">
+                        <span className="buyPopupInfoContainerHeader">BUY FOR</span>
+                    </div>
+                    <label className="buyPopupSelect">
+                        <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
+                            <input
+                                type="radio"
+                                name="category"
+                                checked={true}
+                                // onChange={() => setSelectedCategory(cat)}
+                                className="tradeFilterCheckboxInput"
+                            />
+                            <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
+                                <CheckIcon />
+                            </span>
+                        </div>
+                        <div className="buyPopupInfo">
+                            <span className="buyPopupInfoContainerHeader">Myself</span>
+                        </div>
+                    </label>
+                    <label className="buyPopupSelect">
+                        <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
+                            <input
+                                type="radio"
+                                name="category"
+                                checked={true}
+                                // onChange={() => setSelectedCategory(cat)}
+                                className="tradeFilterCheckboxInput"
+                            />
+                            <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
+                                <CheckIcon />
+                            </span>
+                        </div>
+                        <div className="buyPopupInfo">
+                            <span className="buyPopupInfoContainerHeader">Someone else</span>
+                        </div>
+                    </label>
+                </div>
+                <button className="buyPopupBtn" onClick={onClose}>
+                    Buy ({item.price} credits)
+                </button>
             </div>
         </div>
     );
 }
 
+function Item({ id, imageSrc, price, name, color = "#00BC72", onClick }: ItemProps) {
+    return (
+        <div className="storeItem" onClick={onClick}>
+            <ItemBack color={color} />
+            <Image src={imageSrc} width={200} height={200} className="storeItemImg" alt={name} />
+            <div className="inventoryItemInfo">
+                <span className="storeItemName">{name}</span>
+                <div className="storeItemPriceContainer">
+                    <div className="storeItemPriceIconContainer">
+                        <Image
+                            src={"/assets/img/gems/gemBack.png"}
+                            width={200}
+                            height={200}
+                            alt="gem"
+                            className="storeItemPriceIconBack"
+                        />
+                        <Image
+                            src={"/assets/img/gems/gem-1.png"}
+                            width={200}
+                            height={200}
+                            alt="gem"
+                            className="storeItemPriceIcon"
+                        />
+                    </div>
+                    <span className="storeItemPrice">{price}</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function Rank({ id, imageSrc, price, name, color = "#00BC72", onClick }: ItemProps) {
+    return (
+        <div className="storeItem storeRank" onClick={onClick}>
+            <ItemBack color={color} className="storeRankBack" />
+            <Image src={imageSrc} width={1000} height={1000} className="storeRankImg" alt={name} />
+            <div className="inventoryItemInfo">
+                <span className="storeRankName">{name}</span>
+                <div className="storeItemPriceContainer">
+                    <div className="storeItemPriceIconContainer">
+                        <Image
+                            src={"/assets/img/gems/gemBack.png"}
+                            width={200}
+                            height={200}
+                            alt="gem"
+                            className="storeItemPriceIconBack"
+                        />
+                        <Image
+                            src={"/assets/img/gems/gem-1.png"}
+                            width={200}
+                            height={200}
+                            alt="gem"
+                            className="storeItemPriceIcon"
+                        />
+                    </div>
+                    <span className="storeItemPrice">{price}</span>
+                </div>
+            </div>
+        </div>
+    );
+}
 function FilterBlock({
     title,
     options,
@@ -234,68 +462,6 @@ function FilterBlock({
     );
 }
 
-function Item({ id, imageSrc, price, name, color = "#00BC72" }: ItemProps) {
-    return (
-        <div className="storeItem">
-            <ItemBack color={color} />
-            <Image src={imageSrc} width={200} height={200} className="storeItemImg" alt={name} />
-            <div className="inventoryItemInfo">
-                <span className="storeItemName">{name}</span>
-                <div className="storeItemPriceContainer">
-                    <div className="storeItemPriceIconContainer">
-                        <Image
-                            src={"/assets/img/gems/gemBack.png"}
-                            width={200}
-                            height={200}
-                            alt="gem"
-                            className="storeItemPriceIconBack"
-                        />
-                        <Image
-                            src={"/assets/img/gems/gem-1.png"}
-                            width={200}
-                            height={200}
-                            alt="gem"
-                            className="storeItemPriceIcon"
-                        />
-                    </div>
-                    <span className="storeItemPrice">{price}</span>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function Rank({ id, imageSrc, price, name, color = "#00BC72" }: ItemProps) {
-    return (
-        <div className="storeItem storeRank">
-            <ItemBack color={color} className="storeRankBack" />
-            <Image src={imageSrc} width={1000} height={1000} className="storeRankImg" alt={name} />
-            <div className="inventoryItemInfo">
-                <span className="storeRankName">{name}</span>
-                <div className="storeItemPriceContainer">
-                    <div className="storeItemPriceIconContainer">
-                        <Image
-                            src={"/assets/img/gems/gemBack.png"}
-                            width={200}
-                            height={200}
-                            alt="gem"
-                            className="storeItemPriceIconBack"
-                        />
-                        <Image
-                            src={"/assets/img/gems/gem-1.png"}
-                            width={200}
-                            height={200}
-                            alt="gem"
-                            className="storeItemPriceIcon"
-                        />
-                    </div>
-                    <span className="storeItemPrice">{price}</span>
-                </div>
-            </div>
-        </div>
-    );
-}
-
 interface FilterBlockProps {
     title: string;
     options: string[];
@@ -310,6 +476,7 @@ type ItemProps = {
     price: string | number;
     name: string;
     color?: string;
+    onClick?: () => void;
 };
 
 const categories = ["Name colors", "Ranks", "Items", "Trails"];

@@ -19,6 +19,7 @@ type BaseProps = {
     userName: string;
     timeAgo: string;
     isMy?: boolean;
+    onDelete?: () => void;
 };
 
 export default function Base({
@@ -31,6 +32,7 @@ export default function Base({
     userName,
     timeAgo,
     isMy = false,
+    onDelete,
 }: BaseProps) {
     return (
         <Link href={href} className="baseContainer">
@@ -52,13 +54,19 @@ export default function Base({
                 </div>
 
                 {isMy ? (
-                    <div className="resultsSettingsFavorite resultsSettingsFavoriteBase">
+                    <button
+                        className="resultsSettingsFavorite resultsSettingsFavoriteBase"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            onDelete?.();
+                        }}
+                    >
                         <DeleteIcon />
-                    </div>
+                    </button>
                 ) : (
-                    <div className="resultsSettingsFavorite resultsSettingsFavoriteBase">
+                    <button className="resultsSettingsFavorite resultsSettingsFavoriteBase">
                         <FavoriteIcon className={`favoriteIcon`} />
-                    </div>
+                    </button>
                 )}
             </div>
             <div className="baseDown">

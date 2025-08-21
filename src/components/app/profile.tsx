@@ -10,8 +10,11 @@ import LockItem from "~/Lock";
 import AndroidIcon from "~/android";
 import ArrowDownIcon from "~/arrowDown";
 import BaseIcon from "~/base";
+import CloseIcon from "~/close";
 import DiscordIcon from "~/discord";
+import DiscordGroupIcon from "~/discordGroup";
 import DoneIcon from "~/done";
+import GroupIcon from "~/group";
 import LinkIcon from "~/link";
 import LogoIcon from "~/logo";
 import LogoGradientIcon from "~/logoGradient";
@@ -34,6 +37,14 @@ import WindowsIcon from "~/windows";
 
 export default function Profile() {
     const [activeTab, setActiveTab] = useState("trade");
+    const [verifiedPopupOpen, setVerifiedPopupOpen] = useState(false);
+    const [popupOpen, setPopupOpen] = useState(false);
+    const [popupText, setPopupText] = useState("");
+
+    const openPopup = (text: string) => {
+        setPopupText(text);
+        setPopupOpen(true);
+    };
 
     return (
         <div className="profile">
@@ -82,16 +93,33 @@ export default function Profile() {
                 <div className="profileDownBtnsContainer">
                     <div className="profileNavInfoBorder profileDownBtnsBorder"></div>
                     <div className="profileDownBtns">
-                        <button className="profileDownVerificationBtn">
+                        <button
+                            className="profileDownVerificationBtn"
+                            onClick={() => setVerifiedPopupOpen(true)}
+                        >
                             <VerifiedIcon />
                             <span>Pass verification</span>
                         </button>
-                        <button className="profileDownVerificationBtn profileDownLogOutBtn">
+                        <button
+                            className="profileDownVerificationBtn profileDownLogOutBtn"
+                            onClick={() =>
+                                openPopup(`Are you sure you want to log out of your account?`)
+                            }
+                        >
                             <LogoutIcon />
                             <span>Log Out</span>
                         </button>
                     </div>
                 </div>
+                <VerifiedPopup
+                    popupOpen={verifiedPopupOpen}
+                    onClose={() => setVerifiedPopupOpen(false)}
+                />
+                <Confirm
+                    text={popupText}
+                    popupOpen={popupOpen}
+                    onClose={() => setPopupOpen(false)}
+                />
             </div>
             {activeTab === "trade" ? <TradeLink /> : ""}
             {activeTab === "notification" ? <Notification /> : ""}
@@ -446,6 +474,7 @@ function Purchases() {
 function Submission() {
     const [isOpen, setIsOpen] = useState(false);
     const [activeBtn, setActiveBtn] = useState<string>("Job Application");
+    const [applicationPopupOpen, setApplicationPopupOpen] = useState(false);
     const buttons = ["Job Application", "Staff Application"];
 
     const toggleDropdown = () => {
@@ -555,6 +584,12 @@ function Submission() {
                             <div className="leaderboardResultsStat">APPLICATION</div>
                             <div className="leaderboardResultsStat">STATUS</div>
                             <div className="leaderboardResultsStat">TIME</div>
+                            <button
+                                className="submissionLink submissionLinkHide"
+                                onClick={() => setApplicationPopupOpen(true)}
+                            >
+                                <SliderArrowIcon />
+                            </button>
                         </div>
                     </div>
 
@@ -571,14 +606,21 @@ function Submission() {
                                 <div className="transactionItemContainer transactionItemContainer2">
                                     {application.time}
                                 </div>
-                                <Link href={"/"} className="submissionLink">
+                                <button
+                                    className="submissionLink"
+                                    onClick={() => setApplicationPopupOpen(true)}
+                                >
                                     <SliderArrowIcon />
-                                </Link>
+                                </button>
                             </div>
                         </div>
                     ))}
                 </div>
             )}
+            <ApplicationPopup
+                popupOpen={applicationPopupOpen}
+                onClose={() => setApplicationPopupOpen(false)}
+            />
         </div>
     );
 }
@@ -749,6 +791,14 @@ function Subscriptions() {
     );
 }
 function Sessions() {
+    const [popupOpen, setPopupOpen] = useState(false);
+    const [popupText, setPopupText] = useState("");
+
+    const openPopup = (text: string) => {
+        setPopupText(text);
+        setPopupOpen(true);
+    };
+
     return (
         <div className="sessionContainer">
             <div className="transactionInfo">
@@ -792,22 +842,38 @@ function Sessions() {
                                     <TerminateIcon />
                                 </button>
                             ) : (
-                                <button className="sessionTerminateBtn">
+                                <button
+                                    className="sessionTerminateBtn"
+                                    onClick={() =>
+                                        openPopup(`Are you sure you want to end this sessions?`)
+                                    }
+                                >
                                     <TerminateIcon />
                                 </button>
                             )}
                         </div>
                     </div>
                 ))}
-                <button className="sessionTerminateAllBtn">
+                <button
+                    className="sessionTerminateAllBtn"
+                    onClick={() => openPopup(`Are you sure you want to end all sessions?`)}
+                >
                     <TerminateIcon />
                     <span>Terminate all sessions</span>
                 </button>
             </div>
+            <Confirm text={popupText} popupOpen={popupOpen} onClose={() => setPopupOpen(false)} />
         </div>
     );
 }
 function MyBases() {
+    const [popupOpen, setPopupOpen] = useState(false);
+    const [popupText, setPopupText] = useState("");
+
+    const openPopup = (text: string) => {
+        setPopupText(text);
+        setPopupOpen(true);
+    };
     return (
         <div className="myBasesContainer">
             <h2 className="profileHeader">MY BASES</h2>
@@ -824,8 +890,138 @@ function MyBases() {
                         userName={base.userName}
                         timeAgo={base.timeAgo}
                         isMy={base.isMy}
+                        onDelete={() => openPopup(`Are you sure you want to Delete this base?`)}
                     />
                 ))}
+            </div>
+            <Confirm text={popupText} popupOpen={popupOpen} onClose={() => setPopupOpen(false)} />
+        </div>
+    );
+}
+function Confirm({
+    text,
+    popupOpen,
+    onClose,
+}: {
+    text: string;
+    popupOpen: boolean;
+    onClose: () => void;
+}) {
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="confirmPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+                <p>{text}</p>
+                <div className="confirmPopupBtns">
+                    <button className="confirmPopupBtn">
+                        <TerminateIcon className="confirmPopupBtnIcon" />
+                        <span className="confirmPopupBtnText">Cancel</span>
+                    </button>
+                    <button className="confirmPopupBtn">Terminate</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+function VerifiedPopup({ popupOpen, onClose }: { popupOpen: boolean; onClose: () => void }) {
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="verifiedPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+                <p>BECOME VERIFIED</p>
+                <div className="verifiedPopupContainer">
+                    <div className="subscriptionConditionContainer verifiedConditionContainer">
+                        <span className="subscriptionConditionNumber">01</span>
+                        <div className="subscriptionCondition subscriptionConditionDone">
+                            <SteamIcon className="subscriptionConditionIcon" />
+                            <div className="subscriptionConditionContent">
+                                <span className="subscriptionConditionContentHeader">
+                                    Log in via Steam
+                                </span>
+                            </div>
+                            <DoneIcon />
+                        </div>
+                    </div>
+                    <div className="subscriptionConditionContainer verifiedConditionContainer">
+                        <span className="subscriptionConditionNumber">02</span>
+                        <div className="subscriptionCondition">
+                            <GroupIcon className="subscriptionConditionIcon" />
+                            <div className="subscriptionConditionContent">
+                                <span className="subscriptionConditionContentHeader">
+                                    Join our steam group
+                                </span>
+                            </div>
+                            <Link href={"/"} className="subscriptionConditionRightIcon">
+                                <SliderArrowIcon className="subscriptionConditionRightIcon" />
+                            </Link>
+                        </div>
+                    </div>
+                    <div className="subscriptionConditionContainer verifiedConditionContainer">
+                        <span className="subscriptionConditionNumber">03</span>
+                        <div className="subscriptionCondition">
+                            <DiscordIcon className="subscriptionConditionIcon" />
+                            <div className="subscriptionConditionContent">
+                                <span className="subscriptionConditionContentHeader">
+                                    Link your discord account
+                                </span>
+                            </div>
+                            <Link href={"/"} className="subscriptionConditionRightIcon">
+                                <SliderArrowIcon className="subscriptionConditionRightIcon" />
+                            </Link>
+                        </div>
+                    </div>
+                    <div className="subscriptionConditionContainer verifiedConditionContainer">
+                        <span className="subscriptionConditionNumber">04</span>
+                        <div className="subscriptionCondition">
+                            <DiscordGroupIcon className="subscriptionConditionIcon" />
+                            <div className="subscriptionConditionContent">
+                                <span className="subscriptionConditionContentHeader">
+                                    Join our discord server
+                                </span>
+                            </div>
+                            <Link href={"/"} className="subscriptionConditionRightIcon">
+                                <SliderArrowIcon className="subscriptionConditionRightIcon" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+function ApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClose: () => void }) {
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="applicationPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+                <div className="applicationPopupInfo">
+                    <span className="applicationPopupInfoHeader">Application #1</span>
+                    <span className="applicationPopupInfoText">Rejected</span>
+                </div>
+                {applicationData.map((item, index) => (
+                    <div key={index} className="applicationPopupContent">
+                        <span className="applicationPopupContentHeader">{item.question}</span>
+                        <span className="applicationPopupContentText">{item.answer}</span>
+                    </div>
+                ))}
+                <button className="applicationPopupBtn" onClick={onClose}>
+                    Close
+                </button>
             </div>
         </div>
     );
@@ -975,3 +1171,51 @@ const bases = Array.from({ length: 32 }, () => ({
     timeAgo: "2 days ago",
     isMy: true,
 }));
+const applicationData = [
+    {
+        question: "What's your Steam Account?",
+        answer: "https://www.example.com/",
+    },
+    {
+        question: "Do you have any alt accounts? If so link them bellow",
+        answer: "----",
+    },
+    {
+        question: "What's your Discord Name/ID",
+        answer: "Hanks342",
+    },
+    {
+        question: "What's your Age?",
+        answer: "25 years, 20.10.1999",
+    },
+    {
+        question: "What's your Email?",
+        answer: "dakacrigeuvu-8105@yopmail.com",
+    },
+    {
+        question: "Where are you from? (Country and Time Zone)",
+        answer: "UTC -4",
+    },
+    {
+        question: "What can you bring to the team at RUSTRISE.GG?",
+        answer: "It was a scrape that he hardly noticed. Sure, there was a bit of blood but it was minor compared to most of the other cuts and bruises he acquired on his adventures. There was no way he could know that the rock that produced the cut had alien genetic material on it that was now racing through his bloodstream. He felt perfectly normal and continued his adventure with no knowledge of what was about to happen to him.",
+    },
+    {
+        question: "What server would you like to be staff on?",
+        answer: "Trainings Grounds",
+    },
+    {
+        question:
+            "Do you currently have a position at another rust server/organisation? If yes, please state them below with your role title.",
+        answer: "It was a scrape that he hardly noticed.",
+    },
+    {
+        question:
+            "Do you have previous experience with moderating or administrating? If yes, explain...",
+        answer: "No",
+    },
+    {
+        question: "Why do you want to join the team at RUSTRISE.GG?",
+        answer: "It was a scrape that he hardly noticed. Sure, there was a bit of blood but it was minor compared to most of the other cuts and bruises he acquired on his adventures. There was no way he could know that the rock that produced the cut had alien genetic material on it that was now racing through his bloodstream. He felt perfectly normal and continued his adventure with no knowledge of what was about to happen to him.",
+    },
+];
