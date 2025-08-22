@@ -14,10 +14,15 @@ export default function ResultsBrowser() {
     const [activeBtn, setActiveBtn] = useState<string>("Newest");
     const [isFocused, setIsFocused] = useState(false);
     const [popupOpen, setPopupOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState("");
 
     const searchInputRef = useRef<HTMLInputElement>(null);
 
-    const buttons = ["Newest", "Popular", "Mounthly Top", "Weekly Top"];
+    const buttons = ["Newest", "Popular", "Monthly Top", "Weekly Top"];
+
+    const filteredBases = bases.filter((base) =>
+        base.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    );
 
     return (
         <>
@@ -64,6 +69,7 @@ export default function ResultsBrowser() {
                                     ref={searchInputRef}
                                     className="resultsSearchInput"
                                     placeholder="Search"
+                                    onChange={(e) => setSearchTerm(e.target.value)}
                                     onFocus={() => setIsFocused(true)}
                                     onBlur={() => setIsFocused(false)}
                                 />
@@ -100,14 +106,14 @@ export default function ResultsBrowser() {
                         </div>
                     </div>
                     <div className="resultsBaseContainer">
-                        {bases.map((base, idx) => (
+                        {filteredBases.map((base, idx) => (
                             <Base
                                 key={idx}
                                 href={base.href}
                                 imageSrc={base.imageSrc}
                                 materials={base.materials}
                                 tags={base.tags}
-                                type={base.type}
+                                name={base.name}
                                 userPhoto={base.userPhoto}
                                 userName={base.userName}
                                 timeAgo={base.timeAgo}
@@ -130,7 +136,7 @@ const bases = Array.from({ length: 32 }, () => ({
         { src: "/assets/img/materials/stones.png", amount: "120K" },
     ],
     tags: ["Duo", "Solo", "Farm"],
-    type: "Metal Fragments",
+    name: "Metal Fragments",
     userPhoto: "/assets/img/base.png",
     userName: "Hanks342",
     timeAgo: "2 days ago",

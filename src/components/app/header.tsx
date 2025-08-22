@@ -17,9 +17,20 @@ import CalendarIcon from "~/calendar";
 import CaseIcon from "~/case";
 import CloseIcon from "~/close";
 import GiShopIcon from "~/giShop";
+import LinkIcon from "~/link";
+import LogoIcon from "~/logo";
+import LogoutIcon from "~/logout";
+import NotificationIcon from "~/notification";
 import PlanetIcon from "~/planet";
+import PlusIcon from "~/plus";
+import PurchasesIcon from "~/purchases";
+import SessionsIcon from "~/sessions";
 import SteamIcon from "~/steam";
+import SubmissionIcon from "~/submission";
+import SubscriptionsIcon from "~/subsriptions";
 import SwapHorizIcon from "~/swapHoriz";
+import TerminateIcon from "~/terminate";
+import TransactionIcon from "~/transaction";
 import TrophyIcon from "~/trophy";
 
 export default function Header() {
@@ -27,8 +38,16 @@ export default function Header() {
 
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [jobApplicationPopupOpen, setJobApplicationPopupOpen] = useState(false);
+    const [isLogin, setIsLogin] = useState(false);
     const [staffApplicationPopupOpen, setStaffApplicationPopupOpen] = useState(false);
+    const [popupOpen, setPopupOpen] = useState(false);
+    const [popupText, setPopupText] = useState("");
     const isLoaded = usePreloader((state) => state.isLoaded);
+
+    const openPopup = (text: string) => {
+        setPopupText(text);
+        setPopupOpen(true);
+    };
 
     const headerRef = useRef<HTMLDivElement | null>(null);
 
@@ -77,7 +96,7 @@ export default function Header() {
                                 href="/trade"
                                 className={`navBtn ${isActive("/trade") ? "navBtnActive" : ""}`}
                             >
-                                <SwapHorizIcon className="navIcon" />
+                                <SwapHorizIcon />
                                 <span className="navBtnText">Trade</span>
                             </Link>
                             <Link
@@ -229,10 +248,85 @@ export default function Header() {
                         </nav>
                     </div>
 
-                    <button className="logIn">
-                        <SteamIcon />
-                        <span className="logInText">Log In</span>
-                    </button>
+                    {isLogin ? (
+                        <div className="profileInfoContainer">
+                            <div className="profileInfo">
+                                <div className="profileInfoCreditImgContainer">
+                                    <Image
+                                        src={"/assets/img/gems/gem-1.png"}
+                                        width={100}
+                                        height={100}
+                                        alt="credits"
+                                        className="profileInfoCreditImg"
+                                    />
+                                    <Image
+                                        src={"/assets/img/gems/gem-1.png"}
+                                        width={100}
+                                        height={100}
+                                        alt="credits"
+                                        className="profileInfoCreditImgBack"
+                                    />
+                                </div>
+                                <span>0.00</span>
+                                <Link href={"/credits-shop"} className="profileInfoAddCredit">
+                                    <PlusIcon />
+                                </Link>
+                            </div>
+                            <div className="profileInfo">
+                                <div className="leaderboardResultsPrimeCard profilePrime">
+                                    <LogoIcon />
+                                    <span>PRIME</span>
+                                </div>
+                                <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect profileDropdownContainer">
+                                    <button
+                                        className="profileInfoImgContainer"
+                                        onClick={() => toggleDropdown("profile")}
+                                    >
+                                        <Image
+                                            src={"/assets/img/base.png"}
+                                            width={100}
+                                            height={100}
+                                            alt="profile"
+                                            className="profileInfoImg"
+                                        />
+                                    </button>
+
+                                    {openDropdown === "profile" && (
+                                        <div className="navDropdown scheduleDropdown jobApplicationPopupSelect profileDropdown">
+                                            {tabs.map((tab) => (
+                                                <Link
+                                                    href={`/profile?tab=${tab.id}`}
+                                                    key={tab.id}
+                                                    onClick={() => setOpenDropdown(null)}
+                                                    className="navDropdownBtn profileDropdownBtn"
+                                                >
+                                                    {tab.icon}
+                                                    <span>{tab.label}</span>
+                                                </Link>
+                                            ))}
+                                            <button
+                                                className="profileDownVerificationBtn profileDownLogOutBtn profileDropdownBtnLogout"
+                                                onClick={() => {
+                                                    openPopup(
+                                                        `Are you sure you want to log out of your account?`,
+                                                    );
+                                                    setOpenDropdown(null);
+                                                }}
+                                            >
+                                                <LogoutIcon />
+                                                <span>Log Out</span>
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    ) : (
+                        <button className="logIn" onClick={() => setIsLogin(true)}>
+                            <SteamIcon />
+                            <span className="logInText">Log In</span>
+                        </button>
+                    )}
                 </div>
             </header>
             <JobApplicationPopup
@@ -243,6 +337,7 @@ export default function Header() {
                 popupOpen={staffApplicationPopupOpen}
                 onClose={() => setStaffApplicationPopupOpen(false)}
             />
+            <Confirm text={popupText} popupOpen={popupOpen} onClose={() => setPopupOpen(false)} />
         </div>
     );
 }
@@ -404,17 +499,10 @@ function StaffApplicationPopup({
         { label: "Why do you want to join the team at RUSTRISE.GG?", placeholder: "Write here" },
     ];
 
-    const dropdownOptions = ["Server 1", "Server 2", "Server 3"];
     const textareaIndexes = new Set([6, 8, 9, 10]);
 
     const fieldRefs = useRef<Array<HTMLInputElement | HTMLTextAreaElement | null>>([]);
     const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-
-    const toggleDropdown = (e?: React.MouseEvent) => {
-        e?.stopPropagation();
-        setIsDropdownOpen((s) => !s);
-    };
 
     const onClearField = useCallback((e: React.MouseEvent, idx: number) => {
         e.stopPropagation();
@@ -640,3 +728,45 @@ function StaffApplicationPopup({
         </div>
     );
 }
+
+function Confirm({
+    text,
+    popupOpen,
+    onClose,
+}: {
+    text: string;
+    popupOpen: boolean;
+    onClose: () => void;
+}) {
+    return (
+        <div
+            className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
+            onClick={onClose}
+        >
+            <div className="confirmPopup" onClick={(e) => e.stopPropagation()}>
+                <button className="confirmPopupClose" onClick={onClose}>
+                    <CloseIcon />
+                </button>
+                <p>{text}</p>
+                <div className="confirmPopupBtns">
+                    <button className="confirmPopupBtn">
+                        <TerminateIcon className="confirmPopupBtnIcon" />
+                        <span className="confirmPopupBtnText">Cancel</span>
+                    </button>
+                    <button className="confirmPopupBtn">Terminate</button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+const tabs = [
+    { id: "trade", label: "Trade link", icon: <LinkIcon /> },
+    { id: "notification", label: "Notification", icon: <NotificationIcon /> },
+    { id: "transaction", label: "Transaction", icon: <TransactionIcon /> },
+    { id: "purchases", label: "Purchases", icon: <PurchasesIcon /> },
+    { id: "submission", label: "Application Submissions", icon: <SubmissionIcon /> },
+    { id: "subscriptions", label: "Subscriptions", icon: <SubscriptionsIcon /> },
+    { id: "sessions", label: "Sessions", icon: <SessionsIcon /> },
+    { id: "bases", label: "My bases", icon: <BaseIcon /> },
+];

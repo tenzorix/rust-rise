@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import Base from "./base";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import LockItem from "~/Lock";
 import AndroidIcon from "~/android";
@@ -36,7 +37,11 @@ import VerifiedIcon from "~/verified";
 import WindowsIcon from "~/windows";
 
 export default function Profile() {
-    const [activeTab, setActiveTab] = useState("trade");
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const tab = searchParams.get("tab");
+
+    const [activeTab, setActiveTab] = useState<string>((tab as string) || "trade");
     const [verifiedPopupOpen, setVerifiedPopupOpen] = useState(false);
     const [popupOpen, setPopupOpen] = useState(false);
     const [popupText, setPopupText] = useState("");
@@ -45,6 +50,12 @@ export default function Profile() {
         setPopupText(text);
         setPopupOpen(true);
     };
+
+    useEffect(() => {
+        if (tab && tab !== activeTab) {
+            setActiveTab(tab as string);
+        }
+    }, [tab]);
 
     return (
         <div className="profile">
@@ -80,7 +91,10 @@ export default function Profile() {
                     {tabs.map((tab) => (
                         <button
                             key={tab.id}
-                            onClick={() => setActiveTab(tab.id)}
+                            onClick={() => {
+                                setActiveTab(tab.id);
+                                router.push(`/profile?tab=${tab.id}`);
+                            }}
                             className={`profileNavListItem ${
                                 activeTab === tab.id ? "profileNavListItemActive" : ""
                             }`}
@@ -885,7 +899,7 @@ function MyBases() {
                         imageSrc={base.imageSrc}
                         materials={base.materials}
                         tags={base.tags}
-                        type={base.type}
+                        name={base.name}
                         userPhoto={base.userPhoto}
                         userName={base.userName}
                         timeAgo={base.timeAgo}
@@ -1165,7 +1179,7 @@ const bases = Array.from({ length: 32 }, () => ({
         { src: "/assets/img/materials/stones.png", amount: "120K" },
     ],
     tags: ["Duo", "Solo", "Farm"],
-    type: "Metal Fragments",
+    name: "Metal Fragments",
     userPhoto: "/assets/img/base.png",
     userName: "Hanks342",
     timeAgo: "2 days ago",

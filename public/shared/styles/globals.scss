@@ -245,7 +245,7 @@ $strokeDiv-light: 1px solid #523b3b;
     color: $txt-secondary;
     transition: 0.3s;
 }
-.navIcon {
+.navIcon path {
     transition: 0.3s;
 }
 .navBtn:hover,
@@ -329,6 +329,76 @@ $strokeDiv-light: 1px solid #523b3b;
 .logInText {
     color: $txt-primary;
     font-size: $txt-1;
+}
+.profileInfoContainer {
+    display: flex;
+    align-items: center;
+    gap: 1.71233rem;
+}
+.profileInfo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    font-size: $system-btn;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+.profileInfoCreditImgContainer {
+    position: relative;
+    width: 2.05479rem;
+    height: 2.05479rem;
+}
+.profileInfoCreditImg {
+    position: absolute;
+    z-index: 2;
+    width: 2.05479rem;
+    height: 2.05479rem;
+    flex-shrink: 0;
+    filter: brightness(2);
+}
+.profileInfoCreditImgBack {
+    position: absolute;
+    z-index: 1;
+    width: 2.05479rem;
+    height: 2.05479rem;
+    flex-shrink: 0;
+}
+.profileInfoAddCredit {
+    display: flex;
+    padding: 0.34247rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    background: $mainGradient;
+    border-radius: 10.2px;
+    &:hover {
+        background: $mainGradient-hover;
+    }
+}
+.profileInfoImgContainer {
+    width: 3.76rem;
+    height: 3.76rem;
+    border: 1px solid #3f3f3f;
+    border-radius: 10.2px;
+    overflow: hidden;
+}
+.profileInfoImg {
+    width: 100%;
+    height: 100%;
+}
+.profileDropdownBtn {
+    display: flex;
+    padding: 1.0274rem 1.28425rem;
+    align-items: center;
+    gap: 1.0274rem;
+    align-self: stretch;
+    width: 19.7774rem;
+    color: white;
+}
+.profileDropdownBtn path {
+    fill: white;
 }
 
 /////////////////
@@ -534,6 +604,7 @@ $strokeDiv-light: 1px solid #523b3b;
     height: 4.583rem;
     transition: 0.3s;
     cursor: pointer;
+    padding-bottom: 2.56849rem;
     &:hover {
         border-bottom: $strokeDiv-light;
     }
@@ -551,6 +622,9 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .filterTagsActive {
     height: 11.667rem;
+}
+.filterTagsTagsActive {
+    height: 21rem;
 }
 .filterTags:hover .filterMaterial {
     background: $frameBg-third;
@@ -629,6 +703,14 @@ $strokeDiv-light: 1px solid #523b3b;
     pointer-events: none;
     transition: 0.3s;
 }
+.filterInputMoveBase {
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background: #312121;
+    border-radius: 5px;
+    z-index: 1;
+}
 .filterInputMoveFill {
     width: 70%;
     height: 5px;
@@ -667,6 +749,25 @@ $strokeDiv-light: 1px solid #523b3b;
     &:hover {
         background: mix(white, $frameBg-secondary, 13%);
     }
+}
+.filterTagsContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.28425rem;
+    align-self: stretch;
+    margin-top: 1.28rem;
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+}
+.filterTagsContentActive {
+    opacity: 1;
+    transition: 0.3s;
+    pointer-events: all;
+}
+.filterClearTags {
+    width: 100%;
 }
 
 /////////////////////////////
@@ -2486,11 +2587,17 @@ $strokeDiv-light: 1px solid #523b3b;
     border-radius: 8.2px;
     background: $frameBg-third;
     overflow: hidden;
+    &:hover {
+        .inventoryItemImg {
+            scale: 1.1;
+        }
+    }
 }
 
 .inventoryItemImg {
     width: 8rem;
     height: 7.96rem;
+    transition: 0.3s;
 }
 .inventoryItemPrice {
     font-size: $txt-2;
@@ -2661,7 +2768,11 @@ $strokeDiv-light: 1px solid #523b3b;
 .tradeBtnIcon {
     fill: $txt-secondary;
 }
+.tradeBtnIconActive path {
+    fill: white;
+}
 .tradeBtnIcon {
+    transition: 0.3s;
     fill: white;
 }
 .tradeBtnActive {
@@ -2766,6 +2877,9 @@ $strokeDiv-light: 1px solid #523b3b;
     align-items: end;
     border-radius: 10.2px;
     position: relative;
+    &:hover .selectServerIcon {
+        transform: scale(1.3);
+    }
 }
 .selectServerContent {
     display: flex;
@@ -2812,6 +2926,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .selectServerIcon {
     width: 14.55479rem;
     height: 14.64041rem;
+    transition: 0.3s;
 }
 .serverStorePage {
     padding: 0 8.56rem;
@@ -2915,10 +3030,16 @@ $strokeDiv-light: 1px solid #523b3b;
     border-radius: 8.2px;
     background: $frameBg-third;
     overflow: hidden;
+    &:hover {
+        .storeItemImg {
+            scale: 1.1;
+        }
+    }
 }
 .storeItemImg {
     width: 9.93rem;
     height: 9.93rem;
+    transition: 0.3s;
 }
 .inventoryItemInfo {
     display: flex;
@@ -4467,5 +4588,71 @@ $strokeDiv-light: 1px solid #523b3b;
     border-radius: 10.2px;
     &:hover {
         background: $mainGradient-hover;
+    }
+}
+.profilePrime {
+    display: flex;
+    width: 4.45205rem;
+    height: 2.05479rem;
+    padding: 0.17123rem 0.34247rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25685rem;
+    border-radius: 6.4px;
+    position: relative;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 0.1) 0%,
+        rgba(237, 51, 92, 0.1) 50%,
+        rgba(255, 121, 151, 0.1) 100%
+    );
+}
+.profilePrime::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 6.4px;
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+.profileDropdown {
+    right: -2.5rem;
+    left: auto;
+    width: 19.7774rem;
+    transform: translateX(0%);
+}
+.profileDropdownContainer {
+    width: 3.76rem;
+    height: 3.76rem;
+    color: white;
+}
+.profileDropdownBtnLogout {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    color: #eb0e11;
+    width: 100%;
+    border-radius: 0px;
+    border-bottom: $strokeDiv;
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    &:hover {
+        background: $frameBg-third;
+        border-bottom: $strokeDiv-light;
     }
 }

@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,7 +18,7 @@ type BaseProps = {
     imageSrc: string;
     materials: Material[];
     tags: string[];
-    type: string;
+    name: string;
     userPhoto: string;
     userName: string;
     timeAgo: string;
@@ -27,13 +31,15 @@ export default function Base({
     imageSrc,
     materials,
     tags,
-    type,
+    name,
     userPhoto,
     userName,
     timeAgo,
     isMy = false,
     onDelete,
 }: BaseProps) {
+    const [isFavorite, setIsFavorite] = useState(false);
+
     return (
         <Link href={href} className="baseContainer">
             <div className="baseUp">
@@ -64,8 +70,14 @@ export default function Base({
                         <DeleteIcon />
                     </button>
                 ) : (
-                    <button className="resultsSettingsFavorite resultsSettingsFavoriteBase">
-                        <FavoriteIcon className={`favoriteIcon`} />
+                    <button
+                        className="resultsSettingsFavorite resultsSettingsFavoriteBase"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            setIsFavorite((prev) => !prev);
+                        }}
+                    >
+                        <FavoriteIcon className={`favoriteIcon ${isFavorite ? "active" : ""}`} />
                     </button>
                 )}
             </div>
@@ -77,7 +89,7 @@ export default function Base({
                         </div>
                     ))}
                 </div>
-                <span className="baseType">{type}</span>
+                <span className="baseType">{name}</span>
                 <div className="baseUserInfo">
                     <div className="baseUser">
                         <div className="baseUserPhoto">

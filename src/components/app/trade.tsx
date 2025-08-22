@@ -135,7 +135,13 @@ export default function Trade() {
                             : ""
                     }`}
                 >
-                    <SwapHorizIcon className={`tradeBtnIcon tradeBtnIconActive`} />
+                    <SwapHorizIcon
+                        className={`tradeBtnIcon ${
+                            selectedArrayRise.length > 0 && selectedArrayMy.length > 0
+                                ? "tradeBtnIconActive"
+                                : ""
+                        }`}
+                    />
                     <span>Trade</span>
                 </button>
             </div>
