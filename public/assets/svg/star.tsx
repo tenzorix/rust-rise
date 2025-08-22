@@ -6,6 +6,7 @@ export default function StarIcon({ filled = false }) {
             height="20"
             viewBox="0 0 20 20"
             fill="none"
+            style={{ width: "1.667rem", height: "1.667rem" }}
         >
             <mask
                 id="mask0_308_33167"

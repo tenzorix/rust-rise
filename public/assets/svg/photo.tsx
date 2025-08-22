@@ -6,6 +6,7 @@ export default function PhotoIcon() {
             height="48"
             viewBox="0 0 48 48"
             fill="none"
+            style={{ width: "4rem", height: "4rem" }}
         >
             <mask
                 id="mask0_309_32244"

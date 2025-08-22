@@ -609,6 +609,10 @@ $strokeDiv-light: 1px solid #523b3b;
         border-bottom: $strokeDiv-light;
     }
 }
+.filterImg {
+    width: 2.667rem;
+    height: 2.667rem;
+}
 .filterTagsFirst {
     display: flex;
     justify-content: space-between;
@@ -874,6 +878,8 @@ $strokeDiv-light: 1px solid #523b3b;
 .favoriteIcon {
     color: #989795;
     fill: none;
+    width: 2rem;
+    height: 2rem;
 }
 
 .favoriteIcon.active {
@@ -2372,7 +2378,7 @@ $strokeDiv-light: 1px solid #523b3b;
     font-size: $system-H3;
 }
 .tradeTags {
-    width: 100%;
+    width: 23.11rem;
 }
 .tradeTagsActive {
     height: 16.67rem;
@@ -4274,6 +4280,10 @@ $strokeDiv-light: 1px solid #523b3b;
         }
     }
 }
+.confirmPopupBtnIcon {
+    width: 2rem;
+    height: 2rem;
+}
 .confirmPopupBtnIcon path {
     fill: #989795;
 }
@@ -4285,6 +4295,8 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     right: 1.75514rem;
     top: 1.71233rem;
+    width: 2rem;
+    height: 2rem;
 }
 
 ///////////////////
@@ -4655,4 +4667,15 @@ $strokeDiv-light: 1px solid #523b3b;
         background: $frameBg-third;
         border-bottom: $strokeDiv-light;
     }
+}
+
+/////////////////
+
+.baseIconSize {
+    width: 2rem;
+    height: 2rem;
+}
+.logoRustRiseSize {
+    width: 12.5rem;
+    height: 2.75rem;
 }

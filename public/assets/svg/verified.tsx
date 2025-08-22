@@ -6,6 +6,7 @@ export default function VerifiedIcon() {
             height="25"
             viewBox="0 0 24 25"
             fill="none"
+            style={{ width: "2rem", height: "2.083rem" }}
         >
             <mask
                 id="mask0_1184_180767"

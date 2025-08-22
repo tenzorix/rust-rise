@@ -55,8 +55,8 @@ export default function Schedule() {
                             <div
                                 style={{
                                     transition: "0.3s",
-                                    width: "24px",
-                                    height: "24px",
+                                    width: "2rem",
+                                    height: "2rem",
                                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                     transformOrigin: "50% 50%",
                                 }}
@@ -81,10 +81,10 @@ export default function Schedule() {
                     </div>
                     <div className="scheduleTime">
                         <button className="scheduleTimeBtn scheduleTimeBtnLeft" ref={prevElRef}>
-                            <SliderArrowIcon />
+                            <SliderArrowIcon className="baseIconSize" />
                         </button>
                         <button className="scheduleTimeBtn scheduleTimeBtnRight" ref={nextElRef}>
-                            <SliderArrowIcon />
+                            <SliderArrowIcon className="baseIconSize" />
                         </button>
                         <div className="scheduleTimeCards">
                             <Swiper

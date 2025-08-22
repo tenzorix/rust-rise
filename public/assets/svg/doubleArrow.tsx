@@ -6,6 +6,7 @@ export default function DoubleArrowIcon() {
             height="24"
             viewBox="0 0 25 24"
             fill="none"
+            style={{ width: "2.083rem", height: "2rem" }}
         >
             <mask
                 id="mask0_583_207816"

@@ -89,14 +89,20 @@ export default function Header() {
                 <div className="headerContent">
                     <div className="headerContentLeft">
                         <Link href="/" className="logo">
-                            <Image width={150} height={33} src="/assets/img/logo.png" alt="logo" />
+                            <Image
+                                width={200}
+                                height={200}
+                                src="/assets/img/logo.png"
+                                alt="logo"
+                                className="logoRustRiseSize"
+                            />
                         </Link>
                         <nav className="nav">
                             <Link
                                 href="/trade"
                                 className={`navBtn ${isActive("/trade") ? "navBtnActive" : ""}`}
                             >
-                                <SwapHorizIcon />
+                                <SwapHorizIcon className="baseIconSize" />
                                 <span className="navBtnText">Trade</span>
                             </Link>
                             <Link
@@ -172,7 +178,7 @@ export default function Header() {
                                     }`}
                                     onClick={() => toggleDropdown("leaderboard")}
                                 >
-                                    <TrophyIcon />
+                                    <TrophyIcon className="baseIconSize" />
                                     <span className="navBtnText">Leaderboard</span>
                                     <ArrowDownIcon />
                                 </button>
@@ -392,8 +398,8 @@ function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClo
                                     <div
                                         style={{
                                             transition: "0.3s",
-                                            width: "24px",
-                                            height: "24px",
+                                            width: "2rem",
+                                            height: "2rem",
                                             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                             transformOrigin: "50% 50%",
                                         }}
@@ -558,8 +564,8 @@ function StaffApplicationPopup({
                     <div
                         style={{
                             transition: "0.3s",
-                            width: 24,
-                            height: 24,
+                            width: "2rem",
+                            height: "2rem",
                             transform: open ? "rotate(180deg)" : "rotate(0deg)",
                             transformOrigin: "50% 50%",
                         }}

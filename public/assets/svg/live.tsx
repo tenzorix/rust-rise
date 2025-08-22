@@ -6,6 +6,7 @@ export default function LiveIcon() {
             height="21"
             viewBox="0 0 21 21"
             fill="none"
+            style={{ width: "1.75rem", height: "1.75rem" }}
         >
             <circle cx="10.5" cy="10.5" r="7.5" fill="#ED335C" fillOpacity="0.5" />
             <circle cx="10.5" cy="10.5" r="10.5" fill="#ED335C" fillOpacity="0.2" />

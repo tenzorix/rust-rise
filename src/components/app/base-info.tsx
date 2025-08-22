@@ -47,10 +47,10 @@ export default function BaseInfo() {
                     <div className="baseSlider">
                         <div className="sliderShadow" />
                         <button className="sliderBtn sliderBtnLeft" ref={prevElRef}>
-                            <SliderArrowIcon />
+                            <SliderArrowIcon className="baseIconSize" />
                         </button>
                         <button className="sliderBtn" ref={nextElRef}>
-                            <SliderArrowIcon />
+                            <SliderArrowIcon className="baseIconSize" />
                         </button>
                         <Swiper
                             modules={[Navigation, Pagination]}
@@ -251,6 +251,7 @@ export default function BaseInfo() {
                                                 width={32}
                                                 height={32}
                                                 alt={material.name}
+                                                className="filterImg"
                                             />
                                         </div>
                                         <span className="filterName">{material.name}</span>
@@ -275,6 +276,7 @@ export default function BaseInfo() {
                                                 width={32}
                                                 height={32}
                                                 alt={material.name}
+                                                className="filterImg"
                                             />
                                         </div>
                                         <span className="filterName">{material.name}</span>

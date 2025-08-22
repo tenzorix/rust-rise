@@ -75,7 +75,7 @@ export default function Profile() {
                             <div className="profileNavContent">
                                 <span className="profileNavContentName">Hanks342</span>
                                 <VerifiedIcon />
-                                <SteamIcon />
+                                <SteamIcon className="baseIconSize" />
                                 <div className="leaderboardResultsPrimeCard">
                                     <LogoIcon />
                                     <span>PRIME</span>
@@ -280,8 +280,8 @@ function Transaction() {
                         <div
                             style={{
                                 transition: "0.3s",
-                                width: "24px",
-                                height: "24px",
+                                width: "2rem",
+                                height: "2rem",
                                 transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                 transformOrigin: "50% 50%",
                             }}
@@ -373,8 +373,8 @@ function Purchases() {
                         <div
                             style={{
                                 transition: "0.3s",
-                                width: "24px",
-                                height: "24px",
+                                width: "2rem",
+                                height: "2rem",
                                 transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                 transformOrigin: "50% 50%",
                             }}
@@ -508,8 +508,8 @@ function Submission() {
                         <div
                             style={{
                                 transition: "0.3s",
-                                width: "24px",
-                                height: "24px",
+                                width: "2rem",
+                                height: "2rem",
                                 transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                 transformOrigin: "50% 50%",
                             }}

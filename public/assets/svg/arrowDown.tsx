@@ -6,10 +6,10 @@ export default function ArrowDownIcon() {
             height="24"
             viewBox="0 0 24 24"
             fill="none"
+            className="baseIconSize"
         >
             <mask
                 id="mask0_2003_72331"
-                // style="mask-type:alpha"
                 maskUnits="userSpaceOnUse"
                 x="0"
                 y="0"

@@ -45,7 +45,7 @@ export default function Server({
                     <p className="serverText">{description}</p>
                 </div>
                 <Link href={discordUrl} className="serverLink">
-                    <DiscordIcon />
+                    <DiscordIcon className="baseIconSize" />
                     <span>Discord</span>
                 </Link>
                 <Link href={storeUrl} className="serverLink">

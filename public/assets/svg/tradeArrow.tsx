@@ -6,6 +6,7 @@ export default function TradeArrowIcon() {
             height="41"
             viewBox="0 0 41 41"
             fill="none"
+            style={{ width: "3.417rem", height: "3.417rem" }}
         >
             <mask id="mask0_93_20206" maskUnits="userSpaceOnUse" x="0" y="0" width="41" height="41">
                 <rect x="41" width="41" height="41" transform="rotate(90 41 0)" fill="#D9D9D9" />

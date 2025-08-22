@@ -6,6 +6,7 @@ export default function UpdateIcon() {
             height="24"
             viewBox="0 0 24 24"
             fill="none"
+            className="baseIconSize"
         >
             <mask
                 id="mask0_1086_63780"

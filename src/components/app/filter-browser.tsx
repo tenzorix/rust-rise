@@ -106,15 +106,21 @@ function SliderFilter({
             <div className="filterMaterialContentContainer">
                 <div className="filterMaterialContent">
                     <div className="filterMaterial">
-                        <Image src={imgSrc} width={32} height={32} alt={name} />
+                        <Image
+                            src={imgSrc}
+                            width={32}
+                            height={32}
+                            alt={name}
+                            className="filterImg"
+                        />
                     </div>
                     <span className="filterName">{name}</span>
                 </div>
                 <div
                     style={{
                         transition: "0.3s",
-                        width: "24px",
-                        height: "24px",
+                        width: "2rem",
+                        height: "2rem",
                         transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                         transformOrigin: "50% 50%",
                     }}
@@ -246,8 +252,8 @@ export default function FilterBrowser() {
                     <div
                         style={{
                             transition: "0.3s",
-                            width: "24px",
-                            height: "24px",
+                            width: "2rem",
+                            height: "2rem",
                             transform: openId === "tags" ? "rotate(180deg)" : "rotate(0deg)",
                             transformOrigin: "50% 50%",
                         }}
