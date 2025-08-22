@@ -329,7 +329,7 @@ export default function Header() {
                         </div>
                     ) : (
                         <button className="logIn" onClick={() => setIsLogin(true)}>
-                            <SteamIcon />
+                            <SteamIcon className="baseIconSize" />
                             <span className="logInText">Log In</span>
                         </button>
                     )}

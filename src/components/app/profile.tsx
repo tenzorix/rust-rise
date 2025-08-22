@@ -853,7 +853,7 @@ function Sessions() {
                             </div>
                             {session.current === true ? (
                                 <button className="sessionTerminateBtnEmpty">
-                                    <TerminateIcon />
+                                    <TerminateIcon className="baseIconSize" />
                                 </button>
                             ) : (
                                 <button
@@ -862,7 +862,7 @@ function Sessions() {
                                         openPopup(`Are you sure you want to end this sessions?`)
                                     }
                                 >
-                                    <TerminateIcon />
+                                    <TerminateIcon className="baseIconSize" />
                                 </button>
                             )}
                         </div>
@@ -872,7 +872,7 @@ function Sessions() {
                     className="sessionTerminateAllBtn"
                     onClick={() => openPopup(`Are you sure you want to end all sessions?`)}
                 >
-                    <TerminateIcon />
+                    <TerminateIcon className="baseIconSize" />
                     <span>Terminate all sessions</span>
                 </button>
             </div>
