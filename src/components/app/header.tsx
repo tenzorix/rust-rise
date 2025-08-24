@@ -280,7 +280,7 @@ export default function Header() {
                             </div>
                             <div className="profileInfo">
                                 <div className="leaderboardResultsPrimeCard profilePrime">
-                                    <LogoIcon />
+                                    <LogoIcon className="primeLogoHeader" />
                                     <span>PRIME</span>
                                 </div>
                                 <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect profileDropdownContainer">

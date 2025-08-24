@@ -31,22 +31,13 @@ export default function Schedule() {
         { date: "20.03 - 26.03", week: "WEEK 3" },
         { date: "27.03 - 02.04", week: "WEEK 4" },
     ];
-    const scheduleDays = document.querySelectorAll(".scheduleDay.scheduleDayActive");
-
-    useEffect(() => {
-        document.querySelectorAll(".scheduleDay.scheduleDayActive").forEach((day) => {
-            if (day.querySelector(".scheduleDayContent")) {
-                day.classList.add("hasContent");
-            }
-        });
-    }, []);
 
     return (
         <div className="scheduleContainer">
             <h1 className="scheduleHeader">SCHEDULE</h1>
             <div className="schedule">
                 <div className="scheduleSettings">
-                    <div className="navWrapper">
+                    <div className="navWrapper scheduleWrapper">
                         <button
                             className={`scheduleGamemodes ${isOpen ? "navBtnActive scheduleBtnWrapper" : ""}`}
                             onClick={toggleDropdown}

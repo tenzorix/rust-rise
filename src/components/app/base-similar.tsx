@@ -12,7 +12,7 @@ export default function BaseSimilar() {
                         imageSrc={base.imageSrc}
                         materials={base.materials}
                         tags={base.tags}
-                        type={base.type}
+                        name={base.name}
                         userPhoto={base.userPhoto}
                         userName={base.userName}
                         timeAgo={base.timeAgo}
@@ -32,7 +32,7 @@ const bases = Array.from({ length: 5 }, () => ({
         { src: "/assets/img/materials/stones.png", amount: "120K" },
     ],
     tags: ["Duo", "Solo", "Farm"],
-    type: "Metal Fragments",
+    name: "Metal Fragments",
     userPhoto: "/assets/img/base.png",
     userName: "Hanks342",
     timeAgo: "2 days ago",

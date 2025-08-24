@@ -804,6 +804,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .resultsSettings {
     display: flex;
     justify-content: space-between;
+    gap: 4px;
 }
 .resultsPick {
     display: flex;
@@ -1448,7 +1449,6 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .serversContainer {
     display: flex;
-    width: 147.26027rem;
     flex-direction: column;
     align-items: flex-start;
     padding-bottom: 3.42rem;
@@ -1593,7 +1593,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .joinWorkload {
     border-radius: 8.2px;
     background: #181010;
-    width: 16.69521rem;
+    width: 100%;
     height: 1.96918rem;
     position: relative;
     display: flex;
@@ -1668,8 +1668,7 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .schedule {
     display: flex;
-    width: 147.26027rem;
-    height: 63.69863rem;
+    width: 100%;
     padding: 1.71233rem 0.85616rem;
     flex-direction: column;
     align-items: flex-start;
@@ -1687,10 +1686,11 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .scheduleSettings {
     display: flex;
-    padding: 0 51.45548rem 0 0.85616rem;
+    padding: 0 0 0 0.85616rem;
     align-items: center;
-    gap: 37.41438rem;
     align-self: stretch;
+    position: relative;
+    height: 6.42123rem;
 }
 .scheduleGamemodes {
     display: flex;
@@ -1725,7 +1725,9 @@ $strokeDiv-light: 1px solid #523b3b;
     background: $frameBg-third;
     display: flex;
     align-items: center;
-    position: relative;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 .scheduleTimeBtn {
     padding: 0 1.71rem;
@@ -1840,6 +1842,10 @@ $strokeDiv-light: 1px solid #523b3b;
 .scheduleTimeCardWeekActive {
     font-size: $txt-2;
     opacity: 1;
+}
+.scheduleWrapper {
+    display: flex;
+    align-items: center;
 }
 
 //////////////////////////
@@ -2032,6 +2038,7 @@ $strokeDiv-light: 1px solid #523b3b;
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
+    gap: 8px;
 }
 .leaderboardDropdown {
     height: 100%;
@@ -2374,7 +2381,7 @@ $strokeDiv-light: 1px solid #523b3b;
     font-size: $system-H3;
 }
 .tradeTags {
-    width: 23.11rem;
+    width: 100%;
 }
 .tradeTagsActive {
     height: 16.67rem;
@@ -2451,7 +2458,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .tradeInventories {
     display: flex;
-    width: 85.61644rem;
+    width: 100%;
     height: 77.91096rem;
     flex-direction: column;
     align-items: flex-start;
@@ -2463,7 +2470,7 @@ $strokeDiv-light: 1px solid #523b3b;
     padding: 1.71233rem;
     padding-bottom: 0;
     height: 38.09rem;
-    width: 85.61644rem;
+    width: 100%;
     flex-direction: column;
     align-items: flex-start;
     gap: 1.71233rem;
@@ -2579,7 +2586,6 @@ $strokeDiv-light: 1px solid #523b3b;
 .inventoryItem {
     position: relative;
     display: flex;
-    min-width: 13.69863rem;
     height: 13.78rem;
     padding: 1.11301rem;
     flex-direction: column;
@@ -2588,7 +2594,6 @@ $strokeDiv-light: 1px solid #523b3b;
     cursor: pointer;
     border-radius: 8.2px;
     background: $frameBg-third;
-    overflow: hidden;
     &:hover {
         .inventoryItemImg {
             scale: 1.1;
@@ -2617,9 +2622,34 @@ $strokeDiv-light: 1px solid #523b3b;
 .inventoryItemBack {
     position: absolute;
     z-index: 1;
-    inset: 0;
-    width: 15.5rem;
-    height: 13.4167rem;
+    left: 0;
+    top: 0;
+    width: auto;
+    height: 100%;
+}
+.inventoryItemBackSelected {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+.itemsSelectedIcon {
+    position: absolute;
+    z-index: 1;
+    right: 0.83rem;
+    top: 0.83rem;
+    width: 1.66rem;
+    height: 1.66rem;
+}
+.itemsSelectedEffects {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 9.4rem;
+    height: 6.6rem;
 }
 .logoInventory {
     width: 2.39726rem;
@@ -2630,7 +2660,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .tradeChoices {
     display: flex;
-    width: 36.38699rem;
+    width: 40%;
     flex-direction: column;
     align-items: flex-start;
     gap: 1.71233rem;
@@ -2640,7 +2670,7 @@ $strokeDiv-light: 1px solid #523b3b;
     display: flex;
     height: 38.09932rem;
     padding: 1.71233rem;
-    width: 36.38699rem;
+    width: 100%;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -2723,7 +2753,7 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .tradeBtn {
     display: flex;
-    width: 33.81rem;
+    width: 90%;
     height: 4.45205rem;
     padding: 1.19863rem 1.28425rem;
     justify-content: center;
@@ -2758,6 +2788,7 @@ $strokeDiv-light: 1px solid #523b3b;
     font-style: normal;
     font-weight: 700;
     line-height: normal;
+    text-align: center;
 }
 .tradeChoiceContentText {
     font-size: $txt-3;
@@ -2765,6 +2796,7 @@ $strokeDiv-light: 1px solid #523b3b;
     font-weight: 500;
     line-height: normal;
     color: $txt-secondary;
+    text-align: center;
 }
 .tradeBtnIcon {
     fill: $txt-secondary;
@@ -2823,7 +2855,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .tradeOfferItems {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    width: 32.96rem;
+    width: 100%;
     gap: 0.68493rem;
     height: 30.56507rem;
     align-content: start;
@@ -4028,7 +4060,6 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .creditsContainer {
     display: flex;
-    width: 122.26027rem;
     align-items: flex-start;
     align-content: flex-start;
     gap: 0.68493rem;
@@ -4660,4 +4691,92 @@ $strokeDiv-light: 1px solid #523b3b;
 .logoRustRiseSize {
     width: 12.5rem;
     height: 2.75rem;
+}
+.primeLogoHeader {
+    width: 0.67rem;
+    height: 0.83rem;
+}
+
+@media (max-width: 1919px) {
+    .resultsBaseContainer {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .headerContent {
+        padding: 0 1.78rem;
+    }
+    .headerContentLeft {
+        gap: 24px;
+    }
+    .nav {
+        padding-right: 4px;
+    }
+    .navBtn {
+        padding: 0 1rem;
+    }
+    .baseBrowserContainer {
+        padding: 4.28rem;
+    }
+    .resultsBrowserContainer {
+        top: 3.3rem;
+    }
+    .basePage {
+        padding: 4.28rem;
+        padding-top: 7.71rem;
+    }
+    .basesSimilarContainer > :nth-child(5) {
+        display: none;
+    }
+    .baseName {
+        font-size: $system-H2;
+    }
+    .serversPage {
+        padding: 4.28rem;
+        padding-top: 6.85rem;
+    }
+    .serverJoinContainer {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .storePage {
+        padding: 0 4.28rem;
+        padding-top: 8.56rem;
+    }
+    .storeItems {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    .storeRanks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .serverStoreHeader {
+        font-size: $system-H2;
+    }
+    .serverStorePage {
+        padding: 0 4.28rem;
+        padding-top: 6.85rem;
+    }
+    .profilePage {
+        padding: 0 4.28rem;
+        padding-top: 6.85rem;
+    }
+    .tradePage {
+        padding: 0 4.28rem;
+        padding-top: 6.85rem;
+    }
+    .inventoryItems {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .tradeInventoryInfoHeader {
+        font-size: $system-H3;
+    }
+    .leaderboardPage {
+        padding: 0 4.28rem;
+        padding-top: 7.71rem;
+    }
+    .creditsShopPage {
+        padding: 0 4.28rem;
+        padding-top: 6.85rem;
+    }
+    .schedulePage {
+        padding: 0 4.28rem;
+        padding-top: 7.71rem;
+    }
 }

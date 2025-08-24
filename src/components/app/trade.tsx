@@ -136,7 +136,7 @@ export default function Trade() {
                     }`}
                 >
                     <SwapHorizIcon
-                        className={`tradeBtnIcon ${
+                        className={`tradeBtnIcon baseIconSize ${
                             selectedArrayRise.length > 0 && selectedArrayMy.length > 0
                                 ? "tradeBtnIconActive"
                                 : ""

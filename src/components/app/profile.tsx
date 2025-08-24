@@ -552,7 +552,7 @@ function Submission() {
                         <div className="leaderboardResultsNum">#</div>
                         <div className="leaderboardResultsStatsNames">
                             <div className="leaderboardResultsStat">JOB POSITION</div>
-                            <div className="leaderboardResultsStat">STEAM POSITION</div>
+                            <div className="leaderboardResultsStat">STEAM ACCOUNT</div>
                             <div className="leaderboardResultsStat">DISCORD NAME/ID</div>
                             <div className="leaderboardResultsStat">EXPERIENCE</div>
                             <div className="leaderboardResultsStat">AVAILABILITY</div>
@@ -602,7 +602,7 @@ function Submission() {
                                 className="submissionLink submissionLinkHide"
                                 onClick={() => setApplicationPopupOpen(true)}
                             >
-                                <SliderArrowIcon />
+                                <SliderArrowIcon className="baseIconSize" />
                             </button>
                         </div>
                     </div>
@@ -624,7 +624,7 @@ function Submission() {
                                     className="submissionLink"
                                     onClick={() => setApplicationPopupOpen(true)}
                                 >
-                                    <SliderArrowIcon />
+                                    <SliderArrowIcon className="baseIconSize" />
                                 </button>
                             </div>
                         </div>
