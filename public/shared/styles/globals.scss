@@ -1,4 +1,3 @@
-@custom-variant dark (&:is(.dark *));
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
 
 *,
@@ -172,6 +171,15 @@ $system-btn: 1.5411rem;
 $txt-1: 1.5rem;
 $txt-2: 1.333rem;
 $txt-3: 1.19863rem;
+$H1-px: 178px;
+$system-H1-px: 56px;
+$system-H2-px: 36px;
+$system-H3-px: 24px;
+$system-H4-px: 20px;
+$system-btn-px: 18px;
+$txt-1-px: 18px;
+$txt-2-px: 16px;
+$txt-3-px: 14px;
 $strokeDiv: 1px solid #312121;
 $strokeDiv-light: 1px solid #523b3b;
 
@@ -4625,6 +4633,7 @@ $strokeDiv-light: 1px solid #523b3b;
     gap: 0.25685rem;
     border-radius: 6.4px;
     position: relative;
+    color: $txt-secondary;
     background: linear-gradient(
         90deg,
         rgba(85, 21, 212, 0.1) 0%,
@@ -4695,6 +4704,12 @@ $strokeDiv-light: 1px solid #523b3b;
 .primeLogoHeader {
     width: 0.67rem;
     height: 0.83rem;
+}
+
+/////////////////
+
+.headerContentLeftMobile {
+    display: none;
 }
 
 @media (max-width: 1919px) {
@@ -4778,5 +4793,202 @@ $strokeDiv-light: 1px solid #523b3b;
     .schedulePage {
         padding: 0 4.28rem;
         padding-top: 7.71rem;
+    }
+}
+@media (max-width: 850px) {
+    .header {
+        display: flex;
+        height: 64px;
+        padding: 10px 16px;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .headerContainer {
+        padding: 0;
+    }
+    .headerContent {
+        justify-content: space-between;
+        width: 100%;
+        padding: 0;
+    }
+    .headerContentLeft {
+        position: relative;
+    }
+    .logo {
+        display: none;
+    }
+    .logoMobileIcon {
+        width: 28px;
+        height: 33.358px;
+    }
+    .subtractLeft {
+        display: none;
+    }
+    .nav {
+        position: absolute;
+        flex-direction: column;
+        top: 53px;
+        left: -16px;
+        width: 100vw;
+        height: auto;
+        padding-bottom: 10px;
+        align-items: start;
+        background: $frameBg-secondary;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+    .navBtn {
+        width: 100%;
+        display: flex;
+        height: 54px;
+        padding: 0 20px;
+        align-items: center;
+        gap: 10px;
+        align-self: stretch;
+        background: $frameBg-secondary;
+        font-size: $txt-1-px;
+    }
+
+    .navBtnActive {
+        position: relative;
+        background: linear-gradient(
+            270deg,
+            rgba(237, 51, 92, 0) 0%,
+            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%
+        );
+        color: white;
+        &::after {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 0px;
+            width: 4px;
+            height: calc(100% + 8px);
+            background: $icons-accent;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 1;
+        }
+    }
+    .headerBr {
+        border-radius: 0px;
+    }
+    .navWrapper {
+        width: 100%;
+        display: flex;
+        height: 54px;
+    }
+    .navBtnContentMobile {
+        display: flex;
+        gap: 10px;
+    }
+    .navBtnSpace {
+        justify-content: space-between;
+    }
+    .navDropDownMobile {
+        display: flex;
+        width: 100%;
+        padding: 10px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .navDropdownBtnMobile {
+        color: $txt-secondary;
+        font-size: $txt-2-px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        align-self: stretch;
+        text-align: start;
+        &:hover {
+            color: white;
+        }
+    }
+
+    .subtractRight {
+        display: none;
+    }
+    .logoMobileIcon {
+        display: block;
+    }
+    .baseIconSize {
+        width: 24px;
+        height: 24px;
+    }
+    .headerContentLeftMobile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .logIn {
+        display: flex;
+        width: 144px;
+        height: 40px;
+        padding: 14px 15px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+    }
+    .logInText {
+        font-size: $system-btn-px;
+    }
+    .profileInfoContainer {
+        gap: 18px;
+    }
+    .profileInfo {
+        gap: 6px;
+        font-size: $system-btn-px;
+    }
+    .profileInfoImgContainer {
+        width: 44px;
+        height: 44px;
+    }
+    .profileDropdownContainer {
+        width: 44px;
+        height: 44px;
+    }
+    .profileInfo2 {
+        gap: 13px;
+    }
+    .profilePrime {
+        width: 52px;
+        height: 24px;
+        padding: 2px 4px;
+        gap: 3px;
+        font-size: 12px;
+    }
+    .primeLogoHeader {
+        width: 8px;
+        height: 10px;
+    }
+    .profileInfoCreditImgContainer {
+        width: 20px;
+        height: 20px;
+    }
+    .profileInfoCreditImg {
+        width: 20px;
+        height: 20px;
+    }
+    .profileInfoCreditImgBack {
+        width: 20px;
+        height: 20px;
+    }
+    .profileDropdown {
+        width: 231px;
+        right: -16px;
+    }
+    .profileDropdownBtn {
+        width: 231px;
+        padding: 12px 15px;
+        gap: 12px;
+        font-size: $txt-2-px;
+    }
+    .profileDropdownBtnLogout {
+        width: 231px;
+        padding: 12px 15px;
+        gap: 12px;
+        font-size: $txt-2-px;
     }
 }
