@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import Image from "next/image";
 
@@ -13,6 +13,8 @@ import ItemBack from "~/itemBack";
 import ItemBackSelected from "~/itemBackSelected";
 import LogoIcon from "~/logo";
 import SearchIcon from "~/search";
+import SettingsIcon from "~/settings";
+import SliderArrowIcon from "~/slider-arrow";
 import SortPriceIcon from "~/sortPrice";
 import SwapHorizIcon from "~/swapHoriz";
 import TradeArrowIcon from "~/tradeArrow";
@@ -21,7 +23,9 @@ import UpdateIcon from "~/update";
 export default function Trade() {
     const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
     const [isTypesOpen, setIsTypesOpen] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
     const { selected } = useTradeStore();
+
     const selectedArrayMy = selected.my;
     const selectedArrayRise = selected.rise;
 
@@ -34,23 +38,35 @@ export default function Trade() {
         return sum + (isNaN(price) ? 0 : price);
     }, 0);
 
+    useEffect(() => {
+        function handleResize() {
+            setIsMobile(window.innerWidth <= 850);
+        }
+        handleResize();
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
     return (
         <div className="tradeContainer">
             <div className="tradeFilterContainer">
                 <h3 className="tradeFilter">Filter</h3>
                 <FilterBlock
+                    className="tradeTagsActiveCategoriesPc"
                     title="Categories"
                     options={categories}
                     isOpen={isCategoriesOpen}
                     setIsOpen={setIsCategoriesOpen}
                 />
                 <FilterBlock
+                    className="tradeTagsActiveCategoriesPc"
                     title="Type"
                     options={types}
                     isOpen={isTypesOpen}
                     setIsOpen={setIsTypesOpen}
                 />
             </div>
+            {isMobile ? <MobileTrade /> : ""}
             <div className="tradeInventories">
                 <Inventory title="YOUR" rise={false} />
                 <Inventory title="RISE" rise={true} />
@@ -149,10 +165,161 @@ export default function Trade() {
     );
 }
 
-function FilterBlock({ title, options, isOpen, setIsOpen }: FilterBlockProps) {
+function MobileTrade() {
+    const [activeBtn, setActiveBtn] = useState<string>("Your inventory");
+    const buttons = ["Your inventory", "Rise inventory"];
+    const { selected } = useTradeStore();
+
+    const selectedArrayMy = selected.my;
+    const selectedArrayRise = selected.rise;
+
+    const totalPriceMy = selectedArrayMy.reduce((sum, item) => {
+        const price = typeof item.price === "number" ? item.price : parseFloat(item.price);
+        return sum + (isNaN(price) ? 0 : price);
+    }, 0);
+    const totalPriceRise = selectedArrayRise.reduce((sum, item) => {
+        const price = typeof item.price === "number" ? item.price : parseFloat(item.price);
+        return sum + (isNaN(price) ? 0 : price);
+    }, 0);
+
+    return (
+        <div className="tradeContainerMobile">
+            <button
+                className={`tradeOfferContainerMobile ${selectedArrayMy.length > 0 && selectedArrayRise.length > 0 ? "tradeOfferMobileGradientColor" : ""}`}
+            >
+                <div className="tradeOfferMobile">
+                    <span
+                        className={`tradeOfferInfoHeader ${selectedArrayMy.length > 0 ? "tradeOfferMobileWhiteColor" : ""}`}
+                    >
+                        YOU OFFER
+                    </span>
+                    <div className="tradeOfferMobileContent">
+                        <span
+                            className={`tradeOfferInfoMiniPrice ${selectedArrayMy.length > 0 ? "tradeOfferMobileWhiteColor" : ""}`}
+                        >
+                            ${totalPriceMy.toFixed(2)}
+                        </span>
+                        <span
+                            className={`tradeOfferInfoMiniCount ${selectedArrayMy.length > 0 ? "tradeOfferMobileWhiteColor" : ""}`}
+                        >
+                            {selectedArrayMy.length} items
+                        </span>
+                    </div>
+                </div>
+                <SwapHorizIcon className="tradeIconMobile" />
+                <div className="tradeOfferMobile">
+                    <span
+                        className={`tradeOfferInfoHeader ${selectedArrayRise.length > 0 ? "tradeOfferMobileWhiteColor" : ""}`}
+                    >
+                        YOU GET
+                    </span>
+                    <div className="tradeOfferMobileContent">
+                        <span
+                            className={`tradeOfferInfoMiniPrice ${selectedArrayRise.length > 0 ? "tradeOfferMobileWhiteColor" : ""}`}
+                        >
+                            ${totalPriceRise.toFixed(2)}
+                        </span>
+                        <span
+                            className={`tradeOfferInfoMiniCount ${selectedArrayRise.length > 0 ? "tradeOfferMobileWhiteColor" : ""}`}
+                        >
+                            {selectedArrayRise.length} items
+                        </span>
+                    </div>
+                </div>
+            </button>
+            <div className="tradePickContainerMobile">
+                <div className="submissionBtns tradePickBtnsMobileContainer">
+                    <div className="resultsSettingsType tradePickBtnsMobile">
+                        {buttons.map((btn) => (
+                            <button
+                                key={btn}
+                                className={`resultsSettingsTypeBtn tradePickBtnMobile ${activeBtn === btn ? "active" : ""}`}
+                                onClick={() => setActiveBtn(btn)}
+                            >
+                                {btn}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+                <div className="tradePickItemsMobile">
+                    {activeBtn === "Your inventory" ? (
+                        <>
+                            {selectedArrayMy.length === 0 && (
+                                <div className="tradeChoiceContent">
+                                    <span className="tradeChoiceContentHeader">
+                                        Choose your skins
+                                    </span>
+                                    <span className="tradeChoiceContentText">
+                                        Add the items you want to send from ~ items
+                                    </span>
+                                </div>
+                            )}
+                            {selectedArrayMy.length > 0 && (
+                                <>
+                                    <div className="tradeOfferItems">
+                                        {selectedArrayMy.map((item) => (
+                                            <Item
+                                                key={item.id}
+                                                {...item}
+                                                imgSize="tradeInventoryItemMobile"
+                                                side={"my"}
+                                            />
+                                        ))}
+                                    </div>
+                                </>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            {selectedArrayRise.length === 0 && (
+                                <div className="tradeChoiceContent">
+                                    <span className="tradeChoiceContentHeader">
+                                        CHOOSE BEST SKINS
+                                    </span>
+                                    <span className="tradeChoiceContentText">
+                                        Add the items you want to receive from 915 items
+                                    </span>
+                                </div>
+                            )}
+                            {selectedArrayRise.length > 0 && (
+                                <>
+                                    <div className="tradeOfferItems">
+                                        {selectedArrayRise.map((item) => (
+                                            <Item
+                                                key={item.id}
+                                                {...item}
+                                                imgSize="tradeInventoryItemMobile"
+                                                side={"rise"}
+                                            />
+                                        ))}
+                                    </div>
+                                </>
+                            )}
+                        </>
+                    )}
+                </div>
+            </div>
+            {activeBtn === "Your inventory" ? (
+                <Inventory title="YOUR" rise={false} isMobile={true} />
+            ) : (
+                <Inventory title="RISE" rise={true} isMobile={true} />
+            )}
+        </div>
+    );
+}
+
+function FilterBlock({
+    className,
+    title,
+    options,
+    isOpen,
+    setIsOpen,
+    selectedCategory,
+    setSelectedCategory,
+}: FilterBlockProps) {
     return (
         <div
-            className={`filterTags tradeTags ${isOpen ? "filterTagsActive tradeTagsActive" : ""}`}
+            className={`filterTags tradeTags ${isOpen ? `filterTagsActive storeTagsActive ${className}` : ""}`}
             onClick={() => setIsOpen((p) => !p)}
         >
             <div className="filterMaterialContentContainer tradeMaterialContentContainer">
@@ -162,24 +329,34 @@ function FilterBlock({ title, options, isOpen, setIsOpen }: FilterBlockProps) {
                 <div
                     style={{
                         transition: "0.3s",
-                        width: "2rem",
-                        height: "2rem",
                         transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                         transformOrigin: "50% 50%",
                     }}
+                    className="baseIconSize"
                 >
                     <ArrowDownIcon />
                 </div>
             </div>
             <div className={`filterInputContainer ${isOpen ? "filterInputContainerActive" : ""}`}>
                 <div className="tradeFilterCheckboxContainer">
-                    {options.map((opt) => (
-                        <label key={opt} className="tradeFilterCheckbox">
-                            <input type="checkbox" className="tradeFilterCheckboxInput" />
-                            <span className="tradeFilterCheckboxCustom">
+                    {options.map((cat) => (
+                        <label
+                            key={cat}
+                            className={`tradeFilterCheckbox ${
+                                selectedCategory === cat ? "active" : ""
+                            }`}
+                        >
+                            <input
+                                type="radio"
+                                name="category"
+                                checked={selectedCategory === cat}
+                                // onChange={() => setSelectedCategory(cat)}
+                                className="tradeFilterCheckboxInput"
+                            />
+                            <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
                                 <CheckIcon />
                             </span>
-                            <span className="tradeFilterCheckboxText">{opt}</span>
+                            <span className="tradeFilterCheckboxText">{cat}</span>
                         </label>
                     ))}
                 </div>
@@ -188,11 +365,18 @@ function FilterBlock({ title, options, isOpen, setIsOpen }: FilterBlockProps) {
     );
 }
 
-function Inventory({ title, rise }: InventoryProps) {
+function Inventory({ title, rise, isMobile }: InventoryProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+    const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+    const [isCategoriesOpenMobile, setIsCategoriesOpenMobile] = useState(false);
+    const [isSortByOpen, setIsSortByOpen] = useState(false);
+
+    const [selectedCategoryMobile, setSelectedCategoryMobile] = useState<string | null>(null);
+    const [selectedSortBy, setSelectedSortBy] = useState<string | null>(null);
 
     const filteredDataMy = useMemo(() => {
         return [...inventoryDataMy]
@@ -227,108 +411,123 @@ function Inventory({ title, rise }: InventoryProps) {
                     <h2 className="tradeInventoryInfoHeader">{title} INVENTORY</h2>
                 </div>
 
-                <div
-                    className={`resultsSearch ${isFocused ? "focused" : ""}`}
-                    onClick={() => searchInputRef.current?.focus()}
-                >
-                    <SearchIcon />
-                    <input
-                        ref={searchInputRef}
-                        className="resultsSearchInput"
-                        placeholder="Search"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        onFocus={() => setIsFocused(true)}
-                        onBlur={() => setIsFocused(false)}
-                    />
-                    <button
-                        className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            setSearchQuery("");
-                            searchInputRef.current?.blur();
-                            setIsFocused(false);
-                        }}
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="8"
-                            height="8"
-                            viewBox="0 0 8 8"
-                            fill="none"
+                <div className="tradeFiltersContainer">
+                    {isMobile ? (
+                        <button
+                            className="resultsSettingsFavorite settingsBtnMobile"
+                            onClick={() => setIsMobileFilterOpen(true)}
                         >
-                            <path
-                                d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
-                   M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
-                                className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                            />
-                        </svg>
-                    </button>
-                </div>
-
-                <div className="navWrapper tradeNavWrapper">
-                    <button
-                        className={`sortPriceBtn ${isOpen ? "sortPriceBtnActive" : ""}`}
-                        onClick={() => setIsOpen(!isOpen)}
+                            <SettingsIcon />
+                        </button>
+                    ) : (
+                        ""
+                    )}
+                    <div
+                        className={`resultsSearch ${isFocused ? "focused" : ""}`}
+                        onClick={() => searchInputRef.current?.focus()}
                     >
-                        <div className="sortPriceBtnIcon">
-                            <SortPriceIcon />
-                        </div>
-                        <span className="sortPriceText">
-                            Price: {sortOrder === "asc" ? "min" : "max"}
-                        </span>
-                        <div
-                            style={{
-                                transition: "0.3s",
-                                width: "2rem",
-                                height: "2rem",
-                                transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                                transformOrigin: "50% 50%",
+                        <SearchIcon />
+                        <input
+                            ref={searchInputRef}
+                            className="resultsSearchInput"
+                            placeholder="Search"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onFocus={() => setIsFocused(true)}
+                            onBlur={() => setIsFocused(false)}
+                        />
+                        <button
+                            className={`resultSearchClear ${isFocused ? "active" : ""}`}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setSearchQuery("");
+                                searchInputRef.current?.blur();
+                                setIsFocused(false);
                             }}
                         >
-                            <ArrowDownIcon />
-                        </div>
-                    </button>
-                    {isOpen && (
-                        <div className="navDropdown tradeDropdown">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="8"
+                                height="8"
+                                viewBox="0 0 8 8"
+                                fill="none"
+                            >
+                                <path
+                                    d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
+                   M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
+                                    className={`resultSearchClear ${isFocused ? "active" : ""}`}
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                    {isMobile ? (
+                        ""
+                    ) : (
+                        <div className="navWrapper tradeNavWrapper">
                             <button
-                                className="navDropdownBtn tradeDropdownBtn"
-                                onClick={() => {
-                                    setSortOrder("desc");
-                                    setIsOpen(false);
-                                }}
+                                className={`sortPriceBtn ${isOpen ? "sortPriceBtnActive" : ""}`}
+                                onClick={() => setIsOpen(!isOpen)}
                             >
                                 <div className="sortPriceBtnIcon">
                                     <SortPriceIcon />
                                 </div>
-                                <span className="sortPriceText">Price: max</span>
-                            </button>
-                            <button
-                                className="navDropdownBtn tradeDropdownBtn"
-                                onClick={() => {
-                                    setSortOrder("asc");
-                                    setIsOpen(false);
-                                }}
-                            >
-                                <div className="sortPriceBtnIcon sortPriceBtnIconReverse">
-                                    <SortPriceIcon />
+                                <span className="sortPriceText">
+                                    Price: {sortOrder === "asc" ? "min" : "max"}
+                                </span>
+                                <div
+                                    style={{
+                                        transition: "0.3s",
+                                        width: "2rem",
+                                        height: "2rem",
+                                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                                        transformOrigin: "50% 50%",
+                                    }}
+                                >
+                                    <ArrowDownIcon />
                                 </div>
-                                <span className="sortPriceText">Price: min</span>
                             </button>
+                            {isOpen && (
+                                <div className="navDropdown tradeDropdown">
+                                    <button
+                                        className="navDropdownBtn tradeDropdownBtn"
+                                        onClick={() => {
+                                            setSortOrder("desc");
+                                            setIsOpen(false);
+                                        }}
+                                    >
+                                        <div className="sortPriceBtnIcon">
+                                            <SortPriceIcon />
+                                        </div>
+                                        <span className="sortPriceText">Price: max</span>
+                                    </button>
+                                    <button
+                                        className="navDropdownBtn tradeDropdownBtn"
+                                        onClick={() => {
+                                            setSortOrder("asc");
+                                            setIsOpen(false);
+                                        }}
+                                    >
+                                        <div className="sortPriceBtnIcon sortPriceBtnIconReverse">
+                                            <SortPriceIcon />
+                                        </div>
+                                        <span className="sortPriceText">Price: min</span>
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     )}
-                </div>
 
-                <button
-                    className="inventoryUpdateBtn"
-                    onClick={() => {
-                        setSortOrder("desc");
-                        setSearchQuery("");
-                        if (searchInputRef.current) searchInputRef.current.value = "";
-                    }}
-                >
-                    <UpdateIcon />
-                </button>
+                    <button
+                        className="inventoryUpdateBtn"
+                        onClick={() => {
+                            setSortOrder("desc");
+                            setSearchQuery("");
+                            if (searchInputRef.current) searchInputRef.current.value = "";
+                        }}
+                    >
+                        <UpdateIcon />
+                    </button>
+                </div>
             </div>
 
             <div className="inventoryItems">
@@ -336,11 +535,55 @@ function Inventory({ title, rise }: InventoryProps) {
                     ? filteredDataRise.map((item) => <Item key={item.id} {...item} side="rise" />)
                     : filteredDataMy.map((item) => <Item key={item.id} {...item} side="my" />)}
             </div>
+            {isMobileFilterOpen ? (
+                <div className="serverStoreFilter">
+                    <div className="serverStoreFilterInventoryInfo">
+                        <button
+                            className="serverStoreBackBtn"
+                            onClick={() => setIsMobileFilterOpen(false)}
+                        >
+                            <SliderArrowIcon className="serverStoreBackIcon" />
+                        </button>
+                        <h2 className="tradeInventoryInfoHeader serverStoreHeader">FILTER</h2>
+                    </div>
+                    <div className="tradeFilterContainer tradeFilterContainerMobile">
+                        <FilterBlock
+                            className="storeTagsActiveSortBy"
+                            title="Sort By"
+                            options={sortOptions}
+                            isOpen={isSortByOpen}
+                            setIsOpen={setIsSortByOpen}
+                            selectedCategory={selectedSortBy}
+                            setSelectedCategory={setSelectedSortBy}
+                        />
+                        <FilterBlock
+                            className="tradeTagsActiveCategories"
+                            title="Categories"
+                            options={categories}
+                            isOpen={isCategoriesOpenMobile}
+                            setIsOpen={setIsCategoriesOpenMobile}
+                            selectedCategory={selectedCategoryMobile}
+                            setSelectedCategory={setSelectedCategoryMobile}
+                        />
+                        <FilterBlock
+                            className="tradeTagsActiveCategories"
+                            title="Type"
+                            options={categories}
+                            isOpen={isCategoriesOpenMobile}
+                            setIsOpen={setIsCategoriesOpenMobile}
+                            selectedCategory={selectedCategoryMobile}
+                            setSelectedCategory={setSelectedCategoryMobile}
+                        />
+                    </div>
+                </div>
+            ) : (
+                ""
+            )}
         </div>
     );
 }
 
-function Item({ side, id, imageSrc, price, name, color = "#00BC72" }: ItemWithSide) {
+function Item({ side, id, imageSrc, price, name, color = "#00BC72", imgSize }: ItemWithSide) {
     const { selected, addSelected, removeSelected } = useTradeStore();
 
     const isSelected = selected[side]?.some((item) => item.id === id) ?? false;
@@ -358,7 +601,7 @@ function Item({ side, id, imageSrc, price, name, color = "#00BC72" }: ItemWithSi
                 src={imageSrc}
                 width={200}
                 height={200}
-                className="inventoryItemImg"
+                className={`inventoryItemImg ${imgSize}`}
                 alt={name}
             />
             <span className="inventoryItemPrice">
@@ -370,15 +613,19 @@ function Item({ side, id, imageSrc, price, name, color = "#00BC72" }: ItemWithSi
 }
 
 interface FilterBlockProps {
+    className?: string;
     title: string;
     options: string[];
     isOpen: boolean;
     setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+    selectedCategory?: string | null;
+    setSelectedCategory?: (cat: string) => void;
 }
 
 interface InventoryProps {
     title: string;
     rise: boolean;
+    isMobile?: boolean;
 }
 
 type ItemProps = {
@@ -387,6 +634,7 @@ type ItemProps = {
     price: string | number;
     name: string;
     color?: string;
+    imgSize?: string;
 };
 
 interface ItemWithSide extends ItemProps {
@@ -531,3 +779,4 @@ const inventoryDataRise: {
     { id: "29", imageSrc: "/assets/img/items/item-7.png", price: 59.99, name: "Hoodie" },
     { id: "30", imageSrc: "/assets/img/items/item-1.png", price: 25.0, name: "Belt" },
 ];
+const sortOptions = ["Price: max", "Price: min"];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,18 +10,26 @@ import CheckIcon from "~/check";
 import CloseIcon from "~/close";
 import ItemBack from "~/itemBack";
 import SearchIcon from "~/search";
+import SettingsIcon from "~/settings";
 import SliderArrowIcon from "~/slider-arrow";
 import SortPriceIcon from "~/sortPrice";
 
 export default function ServerStore() {
-    const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
-    const [selectedCategory, setSelectedCategory] = useState<string | null>("Items");
     const [buyPopupOpen, setBuyPopupOpen] = useState(false);
     const [selectedItem, setSelectedItem] = useState<ItemProps | null>(null);
     const [isOpen, setIsOpen] = useState(false);
+    const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+
+    const [isCategoriesOpenDesktop, setIsCategoriesOpenDesktop] = useState(false);
+    const [isCategoriesOpenMobile, setIsCategoriesOpenMobile] = useState(false);
+    const [isSortByOpen, setIsSortByOpen] = useState(false);
+
+    const [selectedCategoryDesktop, setSelectedCategoryDesktop] = useState<string | null>(null);
+    const [selectedCategoryMobile, setSelectedCategoryMobile] = useState<string | null>(null);
+    const [selectedSortBy, setSelectedSortBy] = useState<string | null>(null);
 
     const filteredDataItems = useMemo(() => {
         return [...storeData]
@@ -43,10 +51,10 @@ export default function ServerStore() {
                 <FilterBlock
                     title="Categories"
                     options={categories}
-                    isOpen={isCategoriesOpen}
-                    setIsOpen={setIsCategoriesOpen}
-                    selectedCategory={selectedCategory}
-                    setSelectedCategory={setSelectedCategory}
+                    isOpen={isCategoriesOpenDesktop}
+                    setIsOpen={setIsCategoriesOpenDesktop}
+                    selectedCategory={selectedCategoryDesktop}
+                    setSelectedCategory={setSelectedCategoryDesktop}
                 />
             </div>
             <div className="serverStoreContent">
@@ -70,46 +78,54 @@ export default function ServerStore() {
                         </h2>
                     </div>
 
-                    <div
-                        className={`resultsSearch ${isFocused ? "focused" : ""}`}
-                        onClick={() => searchInputRef.current?.focus()}
-                    >
-                        <SearchIcon />
-                        <input
-                            ref={searchInputRef}
-                            className="resultsSearchInput"
-                            placeholder="Search"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            onFocus={() => setIsFocused(true)}
-                            onBlur={() => setIsFocused(false)}
-                        />
+                    <div className="serverStoreSettings">
                         <button
-                            className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setSearchQuery("");
-                                searchInputRef.current?.blur();
-                                setIsFocused(false);
-                            }}
+                            className="resultsSettingsFavorite settingsBtnMobile"
+                            onClick={() => setIsMobileFilterOpen(true)}
                         >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="8"
-                                height="8"
-                                viewBox="0 0 8 8"
-                                fill="none"
-                            >
-                                <path
-                                    d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
-                                   M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
-                                    className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                                />
-                            </svg>
+                            <SettingsIcon />
                         </button>
+                        <div
+                            className={`resultsSearch ${isFocused ? "focused" : ""}`}
+                            onClick={() => searchInputRef.current?.focus()}
+                        >
+                            <SearchIcon />
+                            <input
+                                ref={searchInputRef}
+                                className="resultsSearchInput"
+                                placeholder="Search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                onFocus={() => setIsFocused(true)}
+                                onBlur={() => setIsFocused(false)}
+                            />
+                            <button
+                                className={`resultSearchClear ${isFocused ? "active" : ""}`}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSearchQuery("");
+                                    searchInputRef.current?.blur();
+                                    setIsFocused(false);
+                                }}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="8"
+                                    height="8"
+                                    viewBox="0 0 8 8"
+                                    fill="none"
+                                >
+                                    <path
+                                        d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
+                                   M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
+                                        className={`resultSearchClear ${isFocused ? "active" : ""}`}
+                                    />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
-                    <div className="navWrapper tradeNavWrapper">
+                    <div className="navWrapper tradeNavWrapper serverStoreNavWrapper">
                         <button
                             className={`serverStoreSortBtn sortPriceBtn ${isOpen ? "serverStoreSortBtnActive" : ""}`}
                             onClick={() => setIsOpen(!isOpen)}
@@ -162,7 +178,7 @@ export default function ServerStore() {
                         )}
                     </div>
                 </div>
-                {selectedCategory === "Ranks" ? (
+                {selectedCategoryDesktop === "Ranks" || selectedCategoryMobile === "Ranks" ? (
                     <div className="storeRanks">
                         {filteredDataRanks.map((item) => (
                             <Rank
@@ -195,6 +211,40 @@ export default function ServerStore() {
                 onClose={() => setBuyPopupOpen(false)}
                 item={selectedItem}
             />
+            {isMobileFilterOpen ? (
+                <div className="serverStoreFilter">
+                    <div className="serverStoreFilterInventoryInfo">
+                        <button
+                            className="serverStoreBackBtn"
+                            onClick={() => setIsMobileFilterOpen(false)}
+                        >
+                            <SliderArrowIcon className="serverStoreBackIcon" />
+                        </button>
+                        <h2 className="tradeInventoryInfoHeader serverStoreHeader">FILTER</h2>
+                    </div>
+                    <div className="tradeFilterContainer tradeFilterContainerMobile">
+                        <FilterBlock
+                            className="storeTagsActiveSortBy"
+                            title="Sort By"
+                            options={sortOptions}
+                            isOpen={isSortByOpen}
+                            setIsOpen={setIsSortByOpen}
+                            selectedCategory={selectedSortBy}
+                            setSelectedCategory={setSelectedSortBy}
+                        />
+                        <FilterBlock
+                            title="Categories"
+                            options={categories}
+                            isOpen={isCategoriesOpenMobile}
+                            setIsOpen={setIsCategoriesOpenMobile}
+                            selectedCategory={selectedCategoryMobile}
+                            setSelectedCategory={setSelectedCategoryMobile}
+                        />
+                    </div>
+                </div>
+            ) : (
+                ""
+            )}
         </div>
     );
 }
@@ -300,6 +350,10 @@ function BuyPopup({
                 <div className="buyPopupInfoContainer">
                     <div className="buyPopupInfo">
                         <span className="buyPopupInfoContainerHeader">BUY FOR</span>
+                        <p className="buyPopupInfoContainerText">
+                            Please select whether you want to buy the product for your or someone
+                            else
+                        </p>
                     </div>
                     <label className="buyPopupSelect">
                         <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
@@ -406,6 +460,7 @@ function Rank({ id, imageSrc, price, name, color = "#00BC72", onClick }: ItemPro
     );
 }
 function FilterBlock({
+    className,
     title,
     options,
     isOpen,
@@ -415,7 +470,7 @@ function FilterBlock({
 }: FilterBlockProps) {
     return (
         <div
-            className={`filterTags tradeTags ${isOpen ? "filterTagsActive storeTagsActive" : ""}`}
+            className={`filterTags tradeTags ${isOpen ? `filterTagsActive storeTagsActive ${className}` : ""}`}
             onClick={() => setIsOpen((p) => !p)}
         >
             <div className="filterMaterialContentContainer tradeMaterialContentContainer">
@@ -425,11 +480,10 @@ function FilterBlock({
                 <div
                     style={{
                         transition: "0.3s",
-                        width: "2rem",
-                        height: "2rem",
                         transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                         transformOrigin: "50% 50%",
                     }}
+                    className="baseIconSize"
                 >
                     <ArrowDownIcon />
                 </div>
@@ -463,6 +517,7 @@ function FilterBlock({
 }
 
 interface FilterBlockProps {
+    className?: string;
     title: string;
     options: string[];
     isOpen: boolean;
@@ -480,6 +535,8 @@ type ItemProps = {
 };
 
 const categories = ["Name colors", "Ranks", "Items", "Trails"];
+const sortOptions = ["Price: max", "Price: min"];
+
 const storeData: {
     id: string;
     imageSrc: string;

@@ -223,7 +223,7 @@ function SliderFilter({
 }
 
 export default function FilterBrowser() {
-    const [openId, setOpenId] = useState<string | null>(null); // ⬅️ общий контроллер
+    const [openId, setOpenId] = useState<string | null>(null);
 
     const toggle = (id: string) => setOpenId(openId === id ? null : id);
 

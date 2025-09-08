@@ -10,9 +10,7 @@ export default function CreditsShop() {
                 <Link href={"/"} className="serverStoreBackBtn">
                     <SliderArrowIcon className="serverStoreBackIcon" />
                 </Link>
-                <h2 className="tradeInventoryInfoHeader serverStoreHeader">
-                    TRAINING GROUNDS SHOP
-                </h2>
+                <h2 className="tradeInventoryInfoHeader serverStoreHeader">Rise coins shop</h2>
             </div>
             <div className="creditsContainer">
                 <Credits id="1" img="/assets/img/credits/credits-1.png" how={5} price={5.95} />
@@ -53,7 +51,13 @@ export default function CreditsShop() {
 function Credits({ img, how, price, more }: CreditsProps) {
     return (
         <div className="storeItem storeRank creditsItem">
-            <Image src={img} width={1000} height={1000} className="storeRankImg" alt="credits" />
+            <Image
+                src={img}
+                width={1000}
+                height={1000}
+                className="storeRankImg storeCreditsRankImg"
+                alt="credits"
+            />
             <div className="inventoryItemInfo creditsItemInfo">
                 <span className="storeRankName">{how} CREDITS</span>
                 <span className="storeItemPrice creditsItemPrice">€{price}</span>

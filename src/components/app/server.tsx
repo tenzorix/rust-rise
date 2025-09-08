@@ -44,14 +44,16 @@ export default function Server({
                     </div>
                     <p className="serverText">{description}</p>
                 </div>
-                <Link href={discordUrl} className="serverLink">
-                    <DiscordIcon className="baseIconSize" />
-                    <span>Discord</span>
-                </Link>
-                <Link href={storeUrl} className="serverLink">
-                    <GiShopIcon color="white" />
-                    <span>Store</span>
-                </Link>
+                <div className="serverLinks">
+                    <Link href={discordUrl} className="serverLink">
+                        <DiscordIcon className="baseIconSize" />
+                        <span>Discord</span>
+                    </Link>
+                    <Link href={storeUrl} className="serverLink">
+                        <GiShopIcon color="white" />
+                        <span>Store</span>
+                    </Link>
+                </div>
             </div>
 
             <div className="serverJoinContainer">

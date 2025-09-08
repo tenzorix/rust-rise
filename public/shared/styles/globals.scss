@@ -172,10 +172,14 @@ $txt-1: 1.5rem;
 $txt-2: 1.333rem;
 $txt-3: 1.19863rem;
 $H1-px: 178px;
-$system-H1-px: 56px;
+$system-H1-px: 55px;
+$system-H1-2-px: 44px;
 $system-H2-px: 36px;
+$system-H2-2-px: 28px;
 $system-H3-px: 24px;
+$system-H3-2-px: 22px;
 $system-H4-px: 20px;
+$system-H4-2-px: 18px;
 $system-btn-px: 18px;
 $txt-1-px: 18px;
 $txt-2-px: 16px;
@@ -804,7 +808,7 @@ $strokeDiv-light: 1px solid #523b3b;
     font-weight: 700;
 }
 .resultsBrowser {
-    height: 50vh;
+    height: 100%;
     background: $frameBg-secondary;
     border-radius: 16.4px;
     padding: 1.71233rem;
@@ -1121,7 +1125,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: sticky;
     display: flex;
     top: 7.71rem;
-    width: 72.77397rem;
+    width: 100%;
     height: 100%;
     padding: 2.48288rem 2.56849rem;
     flex-direction: column;
@@ -1520,6 +1524,11 @@ $strokeDiv-light: 1px solid #523b3b;
     font-size: $txt-2;
     width: 46.23288rem;
 }
+.serverLinks {
+    display: flex;
+    gap: 1.71rem;
+    height: 4.45rem;
+}
 .serverLink {
     display: flex;
     width: 13.69863rem;
@@ -1641,7 +1650,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     top: 0;
     left: 0;
-    width: 147.26027rem;
+    width: 100%;
     height: 21.66096rem;
 }
 .serverImg {
@@ -1713,6 +1722,7 @@ $strokeDiv-light: 1px solid #523b3b;
     font-weight: 400;
     line-height: normal;
     font-size: $txt-2;
+    gap: 9px;
     &:hover {
         border: $strokeDiv-light;
     }
@@ -1850,6 +1860,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .scheduleTimeCardWeekActive {
     font-size: $txt-2;
     opacity: 1;
+    color: white;
 }
 .scheduleWrapper {
     display: flex;
@@ -1908,9 +1919,11 @@ $strokeDiv-light: 1px solid #523b3b;
     justify-content: center;
     gap: 1.28425rem;
     flex: 1 1 0;
+    font-size: $system-H3;
     background: #0c0808;
     border-radius: 10.2px;
     width: 100%;
+    font-family: "Buyan";
 }
 .scheduleDayOfWeekActive {
     background: $mainGradient;
@@ -1924,7 +1937,7 @@ $strokeDiv-light: 1px solid #523b3b;
     gap: 0.42808rem;
     flex: 1 1 0;
     align-self: stretch;
-    border: 1px solid transparent;
+    border: 1px solid rgba(0, 0, 0, 0);
     background: $frameBg-third;
     border-radius: 10.2px;
 }
@@ -2021,7 +2034,7 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .leaderboard {
     display: flex;
-    width: 122.26027rem;
+    width: 100%;
     padding: 1.71233rem 0.85616rem;
     flex-direction: column;
     align-items: flex-start;
@@ -2031,7 +2044,7 @@ $strokeDiv-light: 1px solid #523b3b;
     margin-bottom: 2.74rem;
 }
 .leaderboardWidth {
-    width: 147.26027rem;
+    width: 100%;
 }
 .leaderboardFilter {
     display: flex;
@@ -2977,6 +2990,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .serverStore {
     display: flex;
     gap: 1.71rem;
+    position: relative;
 }
 .storeTagsActive {
     height: 14.27rem;
@@ -2986,7 +3000,7 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .serverStoreContent {
     display: flex;
-    width: 122.51712rem;
+    width: 100%;
     height: 73.20205rem;
     padding: 1.71233rem;
     padding-bottom: 0;
@@ -3005,7 +3019,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: relative;
 }
 .serverStoreImgWrapper {
-    width: 122.51712rem;
+    width: 100%;
 }
 .serverStoreBackBtn {
     display: flex;
@@ -3068,7 +3082,6 @@ $strokeDiv-light: 1px solid #523b3b;
     cursor: pointer;
     border-radius: 8.2px;
     background: $frameBg-third;
-    overflow: hidden;
     &:hover {
         .storeItemImg {
             scale: 1.1;
@@ -3346,7 +3359,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .tradeLinkContainer {
     display: flex;
-    width: 110.01712rem;
+    width: 100%;
     height: 100%;
     padding: 2.56849rem;
     flex-direction: column;
@@ -3402,7 +3415,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .notificationContainer {
     display: flex;
-    width: 106rem;
+    width: 100%;
     height: 80.99315rem;
     padding: 2.56849rem;
     flex-direction: column;
@@ -3524,7 +3537,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .transactionContainer {
     display: flex;
-    width: 106rem;
+    width: 100%;
     height: 80.99315rem;
     padding: 1.71233rem 0.85616rem;
     flex-direction: column;
@@ -3624,7 +3637,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .sessionContainer {
     display: flex;
-    width: 106rem;
+    width: 100%;
     height: 71.91781rem;
     padding: 1.71233rem 0.85616rem;
     flex-direction: column;
@@ -3748,7 +3761,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .myBasesContainer {
     display: flex;
-    width: 106rem;
+    width: 100%;
     height: 71.91781rem;
     padding: 2.56849rem;
     padding-bottom: 0;
@@ -3772,7 +3785,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .submissionContainer {
     display: flex;
-    width: 110.01712rem;
+    width: 100%;
     height: 80.99315rem;
     padding: 1.71233rem 0.85616rem;
     flex-direction: column;
@@ -3801,7 +3814,7 @@ $strokeDiv-light: 1px solid #523b3b;
 
 .subscriptionContainer {
     display: flex;
-    width: 106rem;
+    width: 100%;
     padding: 4.28082rem;
     flex-direction: column;
     align-items: center;
@@ -4697,6 +4710,10 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 2rem;
     height: 2rem;
 }
+.iconSize20x20 {
+    width: 1.667rem;
+    height: 1.667rem;
+}
 .logoRustRiseSize {
     width: 12.5rem;
     height: 2.75rem;
@@ -4705,11 +4722,67 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 0.67rem;
     height: 0.83rem;
 }
+.publishAddImgIcon {
+    width: 4rem;
+    height: 4rem;
+}
+.publishAddImgMobileIcon {
+    width: 48px;
+    height: 48px;
+}
 
 /////////////////
 
 .headerContentLeftMobile {
     display: none;
+}
+.settingsBtnMobile {
+    display: none;
+}
+.iconSize21x21 {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+.tradeFilterContainerMobile {
+    display: none;
+}
+.iconSize10x8 {
+    width: 0.833rem;
+    height: 0.667rem;
+}
+.scheduleTimeFadeLeft {
+    display: none;
+}
+.scheduleTimeFadeRight {
+    display: none;
+}
+.tradeFiltersContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.tradeTagsActiveCategoriesPc {
+    height: 16rem;
+}
+.transactionItemContainerSlice {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    align-self: stretch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.iconSize28x34 {
+    width: 2.333rem;
+    height: 2.833rem;
+}
+.subscriptionConditionIcon {
+    width: 3rem;
+    height: 3rem;
+}
+.leaderboardGamemodesDropdown {
+    height: auto;
 }
 
 @media (max-width: 1919px) {
@@ -4849,7 +4922,7 @@ $strokeDiv-light: 1px solid #523b3b;
         font-size: $txt-1-px;
     }
 
-    .navBtnActive {
+    .navBtnActiveHeader {
         position: relative;
         background: linear-gradient(
             270deg,
@@ -4873,7 +4946,7 @@ $strokeDiv-light: 1px solid #523b3b;
     .headerBr {
         border-radius: 0px;
     }
-    .navWrapper {
+    .navWrapperHeader {
         width: 100%;
         display: flex;
         height: 54px;
@@ -4990,5 +5063,1741 @@ $strokeDiv-light: 1px solid #523b3b;
         padding: 12px 15px;
         gap: 12px;
         font-size: $txt-2-px;
+    }
+
+    .baseBrowserContainer {
+        padding: 84px 0px 0px;
+    }
+    .filterBrowserContainer {
+        display: none;
+    }
+    .resultsBrowserContainer {
+        margin-left: 0;
+    }
+    .resultsBrowserHeader {
+        font-size: $system-H1-2-px;
+        padding: 0 16px;
+    }
+    .resultsSettings {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        align-self: stretch;
+    }
+    .resultPublish {
+        display: flex;
+        height: 46px;
+        padding: 14px 15px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        font-size: $system-btn-px;
+    }
+    .resultsSearch {
+        display: flex;
+        padding: 12px;
+        align-items: center;
+        gap: 9px;
+        align-self: stretch;
+        width: 100%;
+    }
+    .resultsSearchInput {
+        font-size: $txt-3-px;
+    }
+    .resultSearchClear {
+        width: 20px;
+        height: 20px;
+    }
+    .resultsInteract {
+        width: 100%;
+    }
+    .resultsSettingsTypeBtn {
+        display: flex;
+        height: 46px;
+        padding: 9px;
+        align-items: center;
+        gap: 9px;
+        font-size: $txt-3-px;
+        flex-shrink: 0;
+    }
+    .favoriteIcon {
+        width: 24px;
+        height: 24px;
+    }
+    .resultsSettingsFavorite {
+        height: 46px;
+        padding: 14px 15px;
+        gap: 10px;
+    }
+    .settingsBtnMobile {
+        display: flex;
+    }
+    .resultsPick {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        align-self: stretch;
+    }
+    .leaderboardDropdown {
+        height: 100%;
+        width: 100%;
+    }
+    .scheduleGamemodes {
+        font-size: $txt-3-px;
+        height: 48px;
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px;
+    }
+    .scheduleDropdown {
+        width: 100%;
+    }
+    .navDropdownBtn {
+        font-size: $txt-2-px;
+        padding: 12px;
+    }
+    .resultsInteract {
+        gap: 10px;
+    }
+    .profileDropdown {
+        right: -16px;
+        width: 231px;
+    }
+    .resultsSettings {
+        padding: 20px;
+    }
+    .resultsBrowser {
+        padding: 0;
+    }
+    .resultsBaseContainer {
+        grid-template-columns: repeat(1, 1fr);
+        margin-top: 0;
+        padding: 0px 20px 20px;
+    }
+    .baseContainer {
+        gap: 10px;
+    }
+    .baseUp {
+        width: 100%;
+        height: 220px;
+        flex-shrink: 0;
+    }
+    .baseMaterial {
+        padding: 4px 5px;
+        gap: 5px;
+        font-size: $txt-3-px;
+    }
+    .baseMaterialImg {
+        width: 24px;
+        height: 24px;
+    }
+    .baseDown {
+        padding: 0 10px;
+        gap: 10px;
+    }
+    .baseTags {
+        gap: 10px;
+    }
+    .baseTag {
+        padding: 4px 5px;
+        gap: 5px;
+        font-size: $txt-3-px;
+    }
+    .baseType {
+        font-size: $system-H4-px;
+    }
+    .baseUserPhoto {
+        width: 24px;
+        height: 24px;
+    }
+    .baseUser {
+        gap: 10px;
+        font-size: $txt-3-px;
+    }
+    .baseTime {
+        font-size: $txt-3-px;
+    }
+    .resultsBaseContainer {
+        gap: 25px;
+    }
+    .basePageContainer {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .baseImgAndReviews {
+        width: 100%;
+    }
+    .basePage {
+        padding: 84px 0px 0px;
+    }
+    .baseMainImgContainer {
+        height: 218px;
+    }
+    .baseImgContainer {
+        gap: 10px;
+    }
+    .baseInfoContainer {
+        position: relative;
+        width: 100%;
+        top: auto;
+        padding: 20px;
+        gap: 20px;
+    }
+    .baseFirstInfoMini {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .baseName {
+        font-size: $system-H1-2-px;
+    }
+    .baseEntities {
+        font-size: $txt-3-px;
+    }
+    .baseInteractMobile {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .baseFirstInfo {
+        flex-direction: column;
+        align-items: start;
+        gap: 15px;
+    }
+    .baseCopy {
+        display: flex;
+        padding: 12px;
+        align-items: center;
+        gap: 9px;
+        font-size: $txt-3-px;
+    }
+    .iconSize20x20 {
+        width: 20px;
+        height: 20px;
+    }
+    .baseInfo {
+        gap: 15px;
+    }
+    .baseDes {
+        font-size: $txt-3-px;
+        width: 100%;
+    }
+    .baseInfoMaterials {
+        gap: 20px;
+    }
+    .resultsSettingsType {
+        padding: 5px;
+        gap: 5px;
+    }
+    .resultsSettingsTypeBtn {
+        display: flex;
+        padding: 9px;
+        align-items: center;
+        gap: 9px;
+    }
+    .baseMaterialsContainer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .baseMaterialContent {
+        padding-bottom: 12px;
+        gap: 10px;
+    }
+    .filterMaterial {
+        width: 32px;
+        height: 32px;
+    }
+    .filterImg {
+        width: 32px;
+        height: 32px;
+    }
+    .filterName {
+        font-size: $system-btn-px;
+    }
+    .baseMaterialsContainerMini {
+        gap: 10px;
+    }
+    .baseMaterialContentLeft {
+        gap: 10px;
+    }
+    .baseReviewsContainer {
+        padding: 20px 16px;
+        gap: 25px;
+    }
+    .baseReviewsHeader {
+        font-size: $system-H3-px;
+    }
+    .baseReviews {
+        height: 486px;
+    }
+    .baseReviewText {
+        font-size: $txt-3-px;
+    }
+    .baseReviews {
+        gap: 30px;
+    }
+    .baseReview {
+        gap: 10px;
+    }
+    .baseReviewsInput {
+        gap: 15px;
+        height: 52px;
+    }
+    .baseReviewsSend {
+        padding: 14px;
+    }
+    .baseReviewStars {
+        gap: 7px;
+    }
+    .baseSimilar {
+        padding: 40px 16px 20px;
+        gap: 20px;
+    }
+    .baseSimilarHeader {
+        font-size: $system-H1-2-px;
+    }
+    .basesSimilarContainer {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .baseContainer {
+        width: 100%;
+    }
+    .slide-container {
+        width: 110.515px !important;
+        height: 67px !important;
+    }
+    .baseSlider {
+        height: 83px;
+    }
+    .sliderShadow {
+        width: 85px;
+        height: 100%;
+    }
+    .sliderShadowRight {
+        width: 85px;
+        height: 100%;
+    }
+    .sliderBtn {
+        width: 24px;
+        height: 24px;
+        right: 20px;
+    }
+    .sliderBtnLeft {
+        left: 20px;
+    }
+    .serversPage {
+        padding: 84px 0px 0px;
+    }
+    .serversHeader {
+        font-size: $system-H1-2-px;
+        padding-left: 16px;
+    }
+    .serverName {
+        font-size: $system-H2-2-px;
+    }
+    .serverLive {
+        font-size: $txt-3-px;
+    }
+    .iconSize21x21 {
+        width: 21px;
+        height: 21px;
+        flex-shrink: 0;
+    }
+    .serverLinks {
+        height: 52px;
+        width: 100%;
+    }
+    .serverLink {
+        height: 52px;
+        padding: 14px 15px;
+        gap: 10px;
+        font-size: 14px;
+        width: 100%;
+    }
+    .serverInfoContainer {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+    }
+    .serverContainer {
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    .serverText {
+        font-size: $txt-3-px;
+        width: 100%;
+    }
+    .serverInfo {
+        gap: 10px;
+    }
+    .serverImgWrapper {
+        height: 253px;
+    }
+    .serverJoinContainer {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+    }
+    .joinContainer {
+        padding: 12px;
+        gap: 15px;
+        height: 77px;
+    }
+    .joinImgContainer {
+        width: 36px;
+        height: 36px;
+    }
+    .joinInfo {
+        gap: 10px;
+        font-size: $txt-2-px;
+    }
+    .joinWorkloadText {
+        font-size: $txt-3-px;
+        left: 10px;
+    }
+    .joinWorkload {
+        height: 23px;
+    }
+    .joinWorkloadFill {
+        height: 23px;
+    }
+    .joinBtn {
+        padding: 14px 15px;
+        gap: 10px;
+        font-size: 14px;
+        flex-shrink: 0;
+        width: 57px;
+        height: 46px;
+    }
+    .serversContainer {
+        gap: 20px;
+    }
+    .storePage {
+        padding: 84px 0px 0px;
+    }
+    .selectServerSuperContainer {
+        align-items: start;
+        gap: 10px;
+    }
+    .selectServerHeader {
+        font-size: $system-H1-2-px;
+        padding: 0px 16px;
+    }
+    .selectServerContainer {
+        grid-template-columns: repeat(1, 1fr);
+        width: 100%;
+        padding: 0 6px 6px;
+        gap: 6px;
+    }
+    .selectServer {
+        width: 100%;
+        height: 332px;
+        padding: 20px;
+    }
+    .selectServerShadow {
+        width: 100%;
+        height: 143px;
+        flex-shrink: 0;
+    }
+    .selectServerContent {
+        width: 100%;
+        gap: 10px;
+    }
+    .selectServerContentHeader {
+        font-size: $system-H2-2-px;
+    }
+    .selectServerContentText {
+        font-size: $txt-3-px;
+    }
+    .selectServerIconContainer {
+        width: 140px;
+        height: 167.771px;
+        flex-shrink: 0;
+        top: 31.5px;
+    }
+    .selectServerIcon {
+        width: 100%;
+        height: 100%;
+    }
+    .serverStorePage {
+        padding: 77px 0px 0px;
+    }
+    .serverStoreContent {
+        width: 100%;
+        height: auto;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    .serverStoreImgWrapper {
+        width: 100%;
+        height: 253px;
+    }
+    .serverStoreNavWrapper {
+        display: none;
+    }
+    .serverInventorySettings {
+        flex-direction: column;
+        height: auto;
+        align-items: start;
+        gap: 10px;
+    }
+    .serverStoreHeader {
+        font-size: $system-H2-2-px;
+    }
+    .serverStoreBackBtn {
+        width: 54px;
+        height: 42px;
+        padding: 14px 15px;
+        gap: 10px;
+    }
+    .serverStoreBackIcon {
+        width: 15.833px;
+        height: 18.425px;
+        flex-shrink: 0;
+    }
+    .tradeInventoryInfo {
+        gap: 12px;
+    }
+    .serverStoreSettings {
+        height: 48px;
+        width: 100%;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    .storeItems {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .storeItem {
+        padding: 13px;
+        gap: 2px;
+        height: 100%;
+    }
+    .storeItemName {
+        font-size: $txt-2-px;
+    }
+    .storeItemPrice {
+        font-size: $txt-2-px;
+    }
+    .storeItemPriceIconContainer {
+        width: 16px;
+        height: 16px;
+    }
+    .storeItemPriceContainer {
+        gap: 7px;
+    }
+    .inventoryItemInfo {
+        gap: 2px;
+    }
+    .storeItemImg {
+        width: 82px;
+        height: 82px;
+    }
+    .serverStoreFilter {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        z-index: 4;
+        display: flex;
+        height: 100%;
+        padding: 20px 16px;
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+        align-self: stretch;
+        border-radius: 16px 5px 5px 16px;
+        background: $frameBg-secondary;
+    }
+    .serverStoreFilterInventoryInfo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .tradeFilterContainerMobile {
+        display: flex;
+        width: 100%;
+    }
+    .filterName {
+        font-size: $txt-2-px;
+    }
+    .filterTags {
+        height: 44px;
+    }
+    .storeTagsActive {
+        height: 165px;
+        padding-bottom: 0;
+    }
+    .tradeFilterCheckboxContainer {
+        gap: 7px;
+    }
+    .tradeFilterCheckboxText {
+        font-size: $txt-3-px;
+    }
+    .tradeFilterCheckbox {
+        height: 100%;
+    }
+    .tradeMaterialContentContainer {
+        height: 24px;
+    }
+    .tradeFilterCheckbox {
+        gap: 10px;
+    }
+    .storeFilterCheckboxCustom {
+        width: 20px;
+        height: 20px;
+    }
+    .filterInputContainerActive {
+        margin-top: 10px;
+    }
+    .iconSize10x8 {
+        width: 10px;
+        height: 8px;
+    }
+    .storeTagsActiveSortBy {
+        height: 110px;
+    }
+    .tradeFilterContainerMobile {
+        margin-right: 0;
+        gap: 20px;
+    }
+    .storeRanks {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 8px;
+    }
+    .storeRankName {
+        font-size: $system-H2-2-px;
+    }
+    .storeRank {
+        padding: 16px;
+    }
+    .storeRankImg {
+        width: 182px;
+        height: 182px;
+    }
+    .storeRankBack {
+        height: 100%;
+    }
+    .schedulePage {
+        padding: 84px 0px 0px;
+    }
+    .schedule {
+        padding: 20px 10px;
+        gap: 16px;
+        margin: 0;
+    }
+    .scheduleHeader {
+        font-size: $system-H1-2-px;
+        padding: 0 16px;
+    }
+    .scheduleSettings {
+        flex-direction: column;
+        height: 100%;
+        padding: 0 10px;
+        gap: 10px;
+    }
+    .scheduleTime {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+    .scheduleWrapper {
+        width: 100%;
+        height: 100%;
+    }
+    .scheduleTimeCards {
+        width: 100%;
+        height: 75px;
+    }
+    .scheduleTimeCard {
+        width: 100% !important;
+        height: 100% !important;
+        padding: 9px;
+    }
+    .scheduleTimeCardDate {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+    .scheduleTimeBtn {
+        position: absolute;
+        z-index: 10;
+    }
+    .scheduleTimeBtnLeft {
+        left: 20px;
+    }
+    .scheduleTimeBtnRight {
+        right: 20px;
+    }
+    .scheduleTimeCardWeek {
+        font-size: 12px;
+    }
+    .scheduleTimeFadeLeft {
+        display: block;
+        width: 85px;
+        height: 75px;
+        position: absolute;
+        left: 0;
+        background: linear-gradient(270deg, #181010 0%, rgba(24, 16, 16, 0) 100%);
+        transform: scaleX(-1);
+    }
+    .scheduleTimeFadeRight {
+        display: block;
+        width: 85px;
+        height: 75px;
+        position: absolute;
+        right: 0;
+        background: linear-gradient(270deg, #181010 0%, rgba(24, 16, 16, 0) 100%);
+    }
+    .scheduleDaysContainer {
+        width: 1024px;
+        gap: 7px;
+    }
+    .scheduleDaysRow {
+        height: 68px;
+        gap: 20px;
+    }
+    .scheduleDaysRowWeek {
+        gap: 20px;
+        height: 44px;
+    }
+    .scheduleDaysWeek {
+        height: 100%;
+    }
+    .scheduleDayOfWeek {
+        padding: 10px;
+        gap: 15px;
+        height: 100%;
+        font-size: $system-H3-2-px;
+        flex: 1 0 0;
+    }
+    .scheduleDaysTime {
+        font-size: $txt-3-px;
+        height: 100%;
+        width: 62px;
+    }
+    .scheduleDays {
+        gap: 7px;
+    }
+    .scheduleDayInfoHeader {
+        font-size: $txt-2-px;
+    }
+    .scheduleDayInfoText {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        align-self: stretch;
+        overflow: hidden;
+        color: $txt-secondary;
+        text-overflow: ellipsis;
+        font-size: 12px;
+    }
+    .scheduleFlag {
+        width: 24px;
+        height: 24px;
+    }
+    .scheduleDay {
+        padding: 8px;
+        gap: 5px;
+    }
+    .creditsShopPage {
+        padding: 77px 0px 0px;
+    }
+    .creditsShopContainer {
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    .creditsContainer {
+        flex-direction: column;
+        width: 100%;
+    }
+    .creditsItem {
+        width: 100%;
+    }
+    .storeCreditsRankImg {
+        width: 100%;
+        max-width: 350px;
+    }
+    .creditsContainer {
+        gap: 8px;
+    }
+    .creditsItemMore {
+        top: 18px;
+        font-size: $system-H3-2-px;
+    }
+    .scheduleContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .leaderboardPrime {
+        display: none;
+    }
+    .leaderboardSearch {
+        height: 48px;
+    }
+    .leaderboardPage {
+        padding: 84px 0px 0px;
+    }
+    .leaderboardHeader {
+        font-size: $system-H1-2-px;
+        padding: 0px 16px;
+    }
+    .leaderboard {
+        width: 100%;
+        padding: 20px 10px;
+        gap: 16px;
+    }
+    .leaderboardFilter {
+        padding: 0px 6px;
+        gap: 10px;
+    }
+    .leaderboardGamemodes {
+        width: auto;
+        flex-shrink: 0;
+    }
+    .leaderboardGamemodesDropdown {
+        width: auto;
+        flex-shrink: 0;
+    }
+    .leaderboardSwitchPages {
+        padding: 0px 20px;
+        height: 100%;
+        gap: 5px;
+    }
+    .leaderboardSwitchPage {
+        width: 30px;
+        height: 30px;
+        border-radius: 5.2px;
+        font-size: 12px;
+    }
+    .leaderboardResultsNum {
+        font-size: $txt-3-px;
+        width: 28px;
+    }
+    .leaderboardResultsStatsContainer {
+        gap: 10px;
+    }
+    .leaderboardUserMobile {
+        display: flex;
+        padding: 10px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
+        flex: 1 0 0;
+        border-radius: 10px;
+        width: auto;
+        border: $strokeDiv;
+        width: 100%;
+        overflow-x: hidden;
+    }
+    .leaderboardUserImgContainer {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+    .leaderboardUser {
+        font-size: $system-H4-2-px;
+        width: 172px;
+        gap: 15px;
+    }
+    .leaderboardResultsPrime {
+        width: 42px;
+        height: 17px;
+    }
+    .leaderboardResultsPrimeCard {
+        padding: 2px 4px;
+        gap: 3px;
+        width: 42px;
+        height: 17px;
+        font-size: 12px;
+    }
+    .leaderboardUserStats {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        overflow-x: auto;
+        width: 100%;
+        scroll-behavior: smooth;
+        position: relative;
+        scrollbar-width: none;
+    }
+    .leaderboardUserStats::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+    }
+    .leaderboardUserStat {
+        display: flex;
+        min-width: 76.667px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        width: max-content;
+        flex-shrink: 0;
+    }
+    .leaderboardUserStatsName {
+        font-size: 12px;
+        opacity: 0.6;
+    }
+    .leaderboardUserStatsResult {
+        font-size: $txt-3-px;
+    }
+    .leaderboardUserStatProgress {
+        height: 1px;
+        width: 100%;
+        border-radius: 5px;
+        background: gray;
+        position: relative;
+    }
+    .leaderboardUserStatProgressFill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 1px;
+        background: white;
+    }
+    .leaderboardResults {
+        gap: 10px;
+    }
+    .tradeFilterContainer {
+        display: none;
+    }
+    .tradeFilterContainerMobile {
+        display: flex;
+    }
+    .tradeChoices {
+        display: none;
+    }
+    .tradePage {
+        padding: 77px 0px 0px;
+    }
+    .tradeContainerMobile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .tradeOfferContainerMobile {
+        display: flex;
+        padding: 3px;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: 13px;
+        background: $frameBg-secondary;
+        margin: 0 16px;
+        height: 71px;
+    }
+    .tradeContainer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .tradeOfferMobile {
+        display: flex;
+        padding: 8px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        flex: 1 0 0;
+    }
+    .tradeOfferInfoHeader {
+        font-size: $system-H2-2-px;
+        color: $txt-secondary;
+    }
+    .tradeOfferInfoMiniPrice {
+        font-size: $txt-3-px;
+        color: $txt-secondary;
+    }
+    .tradeOfferInfoMiniCount {
+        font-size: 12px;
+        color: $txt-secondary;
+    }
+    .tradeOfferMobileWhiteColor {
+        color: white;
+    }
+    .tradeOfferMobileGradientColor {
+        background: $mainGradient;
+        &:hover {
+            background: $mainGradient-hover;
+        }
+    }
+    .tradeOfferMobileContent {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .tradeIconMobile path {
+        fill: white;
+    }
+    .tradePickContainerMobile {
+        display: flex;
+        padding: 8px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+        align-self: stretch;
+        border-radius: 5px 16px 16px 5px;
+        background: $frameBg-secondary;
+    }
+    .tradePickBtnsMobileContainer {
+        padding: 0;
+        width: 100%;
+    }
+    .tradePickBtnsMobile {
+        width: 100%;
+        background: #0c0808;
+    }
+    .tradePickBtnMobile {
+        flex: 1;
+        width: auto;
+        background: #0c0808;
+        justify-content: center;
+    }
+    .tradePickItemsMobile {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+        height: 122px;
+    }
+    .tradeChoiceContent {
+        width: 100%;
+    }
+    .tradeChoiceContentHeader {
+        font-size: $system-H2-2-px;
+    }
+    .tradeChoiceContentText {
+        font-size: 12px;
+    }
+    .tradeOfferItems {
+        height: 100%;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0;
+    }
+    .inventoryItem {
+        display: flex;
+        padding: 13px;
+        height: 100%;
+        gap: 2px;
+        flex-shrink: 0;
+    }
+    .selected {
+        min-width: 120px;
+    }
+    .itemsSelectedIcon {
+        width: 20px;
+        height: 20px;
+        right: 14px;
+        top: 10px;
+    }
+    .itemsSelectedEffects {
+        width: 120px;
+        height: 76px;
+        left: -5px;
+    }
+    .inventoryItemImg {
+        width: 82px;
+        height: 82px;
+    }
+    .tradeInventoryItemMobile {
+        height: 60px;
+        width: 60px;
+    }
+    .inventoryItemPrice {
+        font-size: $txt-3-px;
+    }
+    .inventoryItemName {
+        font-size: 12px;
+    }
+    .tradeInventories {
+        display: none;
+    }
+    .sortPriceBtn {
+        display: none;
+    }
+    .tradeInventorySettings {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+        height: 100%;
+    }
+    .tradeFiltersContainer {
+        gap: 10px;
+    }
+    .resultsSearch {
+        height: 48px;
+    }
+    .inventoryUpdateBtn {
+        height: 47px;
+        padding: 14px 15px;
+        gap: 10px;
+    }
+    .tradeInventoryInfoHeader {
+        font-size: $system-H2-2-px;
+    }
+    .tradeInventoryContainer {
+        padding: 20px 16px;
+        gap: 20px;
+        height: auto;
+    }
+    .tradeInventoryInfoImgContainer {
+        width: 36px;
+        height: 36px;
+    }
+    .logoInventory {
+        width: 28px;
+        height: 33px;
+    }
+    .tradeInventoryContainerRise {
+        background: $frameBg-secondary;
+        border: 0px;
+    }
+    .inventoryItems {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .serverInventorySettings {
+        height: auto;
+    }
+    .tradeTagsActiveCategories {
+        height: 190px;
+    }
+    .profilePage {
+        padding: 77px 0px 0px;
+    }
+    .profile {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .profileNav {
+        width: 100%;
+        padding: 20px 0;
+        gap: 25px;
+    }
+    .profileNavContentName {
+        font-size: $system-H2-2-px;
+        width: auto;
+    }
+    .profileImgContainer {
+        width: 60px;
+        height: 60px;
+    }
+    .profileNavInfo {
+        gap: 15px;
+    }
+    .profileId {
+        font-size: $txt-3-px;
+    }
+    .profileNavContentContainer {
+        gap: 5px;
+    }
+    .profileNavContent {
+        gap: 15px;
+    }
+    .profileNavInfoBorder {
+        width: calc(100% - 32px);
+        left: 16px;
+    }
+    .profileNavInfoContainer {
+        padding: 0px 16px 25px;
+    }
+    .profileNavList {
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        position: relative;
+        scrollbar-width: none;
+        height: 60px;
+    }
+    .profileNavList::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+    }
+    .profileNavListItem {
+        height: 100%;
+        font-size: $txt-2-px;
+        flex-shrink: 0;
+        padding: 0 16px;
+        gap: 10px;
+    }
+    .profileNavListItemActive {
+        position: relative;
+        background: linear-gradient(
+            180deg,
+            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
+            rgba(237, 51, 92, 0) 100%
+        );
+        color: white;
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -5px;
+            width: calc(100% + 10px);
+            height: 4px;
+            background: $icons-accent;
+            border-bottom-left-radius: 100px;
+            border-bottom-right-radius: 100px;
+        }
+    }
+    .notificationContainer {
+        width: 100%;
+        height: 100%;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    .profileHeader {
+        font-size: $system-H2-2-px;
+    }
+    .notificationsType {
+        font-size: $txt-3-px;
+        gap: 20px;
+    }
+    .notifications {
+        gap: 10px;
+    }
+    .notificationMessageUnreadContainer {
+        padding: 16px;
+        gap: 30px;
+    }
+    .notificationMessageContainer {
+        gap: 10px;
+    }
+    .notificationMessageMiniContainer {
+        font-size: 12px;
+        gap: 10px;
+    }
+    .notificationMessageHeader {
+        font-size: $system-H4-2-px;
+        flex: 0 1;
+        white-space: nowrap;
+    }
+    .notificationMessageText {
+        font-size: $txt-3-px;
+    }
+    .transactionContainer {
+        width: 100%;
+        height: 100%;
+        padding: 20px 10px;
+        gap: 20px;
+    }
+    .transactionsMobileContainer {
+        height: 44px;
+    }
+    .transactionsMobileMiniContainer {
+        height: 100%;
+        padding: 10px;
+        gap: 15px;
+    }
+    .transactionMobile {
+        height: 56px;
+    }
+    .transactionStatMobile {
+        font-size: $system-H3-2-px;
+    }
+    .transactionItemImgContainer {
+        width: 24px;
+        height: 24px;
+    }
+    .transactionItemText {
+        font-size: $txt-2-px;
+        white-space: nowrap;
+    }
+    .transactionItemContainer {
+        gap: 10px;
+    }
+    .transactionItemContainer2 {
+        font-size: $txt-3-px;
+    }
+    .transactionItemContainerMobile1 {
+        flex: 0 0 70px;
+    }
+    .transactionItemContainerMobile2 {
+        flex: 0 0 80px;
+    }
+    .purchaseContainerMobile {
+        display: flex;
+        padding: 10px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 15px;
+        align-self: stretch;
+        border-radius: 8px;
+        border-bottom: 1px solid var(--Stroke-Div, #312121);
+        background: linear-gradient(90deg, rgba(255, 44, 94, 0.2) 0%, rgba(255, 44, 94, 0) 23.52%);
+    }
+    .purchaseMobileItem {
+        display: flex;
+        width: 220px;
+        align-items: center;
+        gap: 15px;
+    }
+    .purchaseItemImgContainer {
+        width: 36px;
+        height: 36px;
+    }
+    .purchaseMobileItemInfoContainer {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        align-self: stretch;
+        width: 100%;
+    }
+    .purchaseMobileItemInfo {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        flex: 1 0 0;
+    }
+    .purchaseMobileItemInfoHeader {
+        color: $txt-secondary;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+    }
+    .purchaseMobileItemInfoText {
+        color: white;
+        font-size: $txt-3-px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    .purchaseMobileItemInfoTextSlice {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        align-self: stretch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 130px;
+    }
+    .purchaseGemImgContainerMobile {
+        width: 16px;
+        height: 16px;
+    }
+    .purchaseUserMobile {
+        color: white;
+    }
+    .submissionBtns {
+        width: 100%;
+    }
+    .submissionBtnMobile {
+        flex: 1 1;
+        width: auto;
+        display: flex;
+        justify-content: center;
+    }
+    .transactionInfo {
+        padding: 0 6px;
+    }
+    .transactionInfo2 {
+        gap: 30px;
+        padding: 0 6px;
+    }
+    .submissionContainer {
+        gap: 10px;
+    }
+    .submissionContainerMobile {
+        background: transparent;
+        position: relative;
+    }
+    .submissionStatusRejected {
+        color: #eb0e11;
+    }
+    .submissionLinkMobile {
+        position: absolute;
+        top: 18px;
+        right: 10px;
+    }
+    .myBasesContainer {
+        width: 100%;
+        height: 100%;
+        padding: 20px 10px;
+        gap: 10px;
+    }
+    .profileHeaderPd {
+        padding: 0px 6px;
+    }
+    .myBases {
+        padding: 0;
+        gap: 20px;
+    }
+    .baseMaterials {
+        gap: 5px;
+    }
+    .baseUp {
+        padding: 10px;
+    }
+    .sessionContainer {
+        width: 100%;
+        height: 100%;
+    }
+    .sessionMobile {
+        display: none;
+    }
+    .currentSession {
+        font-size: $txt-2-px;
+    }
+    .sessionContainer {
+        padding: 20px 10px;
+        gap: 10px;
+    }
+    .sessionTerminateAllBtn {
+        font-size: $txt-2-px;
+        gap: 10px;
+        padding: 14px 15px;
+    }
+    .sessionItem {
+        padding: 10px 16px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 15px;
+        border: $strokeDiv;
+        position: relative;
+    }
+    .transactionItemContainer {
+        gap: 15px;
+    }
+    .sessionItemContentDevice {
+        gap: 5px;
+    }
+    .sessionItemDevice {
+        font-size: $txt-2-px;
+    }
+    .sessionItemIp {
+        font-size: $txt-3-px;
+    }
+    .sessionTerminateBtn {
+        position: absolute;
+        top: 10px;
+        right: 16px;
+        padding: 14px 15px;
+    }
+    .subscriptionContainer {
+        width: 100%;
+        height: 100%;
+        padding: 50px 16px;
+        gap: 30px;
+        margin-bottom: 0;
+    }
+    .subscriptionMainHeader {
+        font-size: $system-H1-2-px;
+    }
+    .iconSize28x34 {
+        width: 28px;
+        height: 34px;
+    }
+    .subscriptionMainHeaderContainer {
+        gap: 20px;
+    }
+    .subscriptionMainText {
+        font-size: $txt-2-px;
+        width: 100%;
+    }
+    .subscriptionMainContainer {
+        gap: 30px;
+    }
+    .subscriptionAdvantagesContainer {
+        padding-top: 60px;
+        flex-direction: column;
+    }
+    .subscriptionAdvantageContainer {
+        height: 100%;
+        width: 100%;
+        padding: 24px;
+        gap: 10px;
+    }
+    .subscriptionAdvantageIcon {
+        width: 66px;
+        height: 66px;
+        top: -51px;
+    }
+    .subscriptionIconShadow {
+        width: 44px;
+        height: 6px;
+        top: 8px;
+    }
+    .subscriptionAdvantageHeader {
+        font-size: $system-H3-2-px;
+    }
+    .subscriptionAdvantageText {
+        font-size: $txt-3-px;
+    }
+    .subscriptionAdvantage {
+        gap: 10px;
+    }
+    .subscriptionAdvantageContainer::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -2px;
+        width: calc(100% + 4px);
+        height: 7px;
+    }
+    .subscriptionAdvantagesContainer {
+        gap: 45px;
+    }
+    .subscriptionConditionsHeader {
+        font-size: $system-H1-2-px;
+    }
+    .subscriptionConditionsContainer {
+        gap: 20px;
+    }
+    .subscriptionConditions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .subscriptionCondition {
+        padding: 16px;
+        gap: 15px;
+    }
+    .subscriptionConditionContainer {
+        width: 100%;
+        gap: 10px;
+    }
+    .subscriptionConditionsMiniContainer {
+        gap: 10px;
+    }
+    .subscriptionConditionOneItem {
+        width: 100%;
+    }
+    .subscriptionConditionRightIcon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+    .subscriptionConditionIcon {
+        width: 36px;
+        height: 36px;
+    }
+    .subscriptionConditionNumber {
+        width: 24px;
+        font-size: $system-H3-2-px;
+    }
+    .subscriptionConditionContentHeader {
+        font-size: $system-H3-2-px;
+    }
+    .subscriptionConditionContentText {
+        font-size: $txt-3-px;
+    }
+    .subscriptionConditionContent {
+        gap: 2px;
+    }
+    .tradeLinkContainer {
+        width: 100%;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    .tradeLinkInfo {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: 10px;
+        align-self: stretch;
+    }
+    .tradeShowLinkBtn {
+        height: 48px;
+        width: 100%;
+        padding: 14px 15px;
+        gap: 10px;
+        font-size: $txt-3-px;
+    }
+    .tradeLinkImgContainer {
+        width: 100%;
+        height: auto;
+    }
+    .publishPopup {
+        width: 343px;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    .publishAddImg {
+        padding: 40px 16px;
+        gap: 10px;
+    }
+    .publishPopupClose {
+        right: 20px;
+        top: 20px;
+    }
+    .publishAddImgContent {
+        gap: 5px;
+    }
+    .publishAddImgContentHeader {
+        font-size: $system-H4-2-px;
+    }
+    .publishAddImgContentText {
+        font-size: $txt-3-px;
+    }
+    .publishInputContainer {
+        gap: 10px;
+        font-size: $system-H4-2-px;
+    }
+    .publishInput2 {
+        height: 84px;
+        align-items: start;
+    }
+    .publishSelectTags {
+        font-size: $system-H4-2-px;
+        gap: 10px;
+    }
+    .publishTag {
+        padding: 4px 5px;
+        gap: 5px;
+        font-size: $txt-3-px;
+    }
+    .publishBtn {
+        width: 224px;
+        padding: 14px 15px;
+        gap: 10px;
+    }
+    .buyPopup {
+        width: 343px;
+        padding: 20px 16px;
+        gap: 20px;
+        height: 90%;
+        overflow-y: scroll;
+    }
+    .confirmPopupClose {
+        width: 24px;
+        height: 24px;
+        top: 20px;
+        right: 20px;
+        z-index: 2;
+    }
+    .storeRankImg {
+        flex-shrink: 0;
+    }
+    .storeRank {
+        width: 100%;
+        flex-shrink: 0;
+        max-height: 270px;
+    }
+    .buyPopupInfo {
+        gap: 5px;
+    }
+    .buyPopupInfoContainer {
+        gap: 10px;
+    }
+    .buyPopupInfoContainerHeader {
+        font-size: $system-H4-2-px;
+    }
+    .buyPopupInfoContainerText {
+        font-size: $txt-3-px;
+    }
+    .buyPopupServer {
+        height: 102px;
+        padding: 20px;
+    }
+    .buyPopupServerText {
+        font-size: $system-H2-2-px;
+    }
+    .buyPopupGradient {
+        width: 311px;
+        height: 102px;
+        flex-shrink: 0;
+    }
+    .buyPopupSelect {
+        padding: 16px;
+        gap: 15px;
+        flex: 1 0 0;
+    }
+    .buyPopupBtn {
+        width: 100%;
+        padding: 14px 15px;
+        gap: 10px;
+        font-size: $txt-3-px;
+    }
+    .jobApplicationPopup {
+        display: flex;
+        width: 343px;
+        padding: 20px 16px;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        overflow-y: scroll;
+        height: auto;
+    }
+    .applicationPopupInfoHeader {
+        font-size: $system-H1-2-px;
+    }
+    .jobApplicationPopupInfoText {
+        font-size: $txt-3-px;
+    }
+    .applicationPopupContent {
+        gap: 10px;
+    }
+    .applicationPopupContentHeader {
+        font-size: $system-H4-2-px;
+    }
+    .applicationPopupBtn {
+        width: 164px;
+        padding: 14px 15px;
+        gap: 10px;
+        font-size: $txt-3-px;
+    }
+    .staffApplicationPopup {
+        display: flex;
+        width: 343px;
+        height: 90%;
+        padding: 20px 16px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 30px;
+        overflow-y: scroll;
+    }
+    .staffApplicationPopupContent {
+        gap: 10px;
+    }
+    .staffApplicationPopupSelect {
+        height: 135px;
+    }
+    .applicationPopupInfo {
+        gap: 5px;
+    }
+    .confirmPopup {
+        width: 343px;
+        padding: 40px 32px;
+        gap: 20px;
+        font-size: $system-H2-px;
+    }
+    .confirmPopupBtn {
+        padding: 14px 15px;
+        gap: 10px;
+        flex: 1 0 0;
+        font-size: $txt-1-px;
+    }
+    .confirmPopupBtnIcon {
+        width: 24px;
+        height: 24px;
+    }
+    .confirmPopupBtnText {
+        font-size: $txt-1-px;
+    }
+    .applicationPopup {
+        width: 343px;
+        height: 90%;
+        padding: 20px 16px;
+        gap: 30px;
+    }
+    .applicationPopupInfoText {
+        font-size: $txt-3-px;
+    }
+    .applicationPopupContentText {
+        font-size: $txt-3-px;
     }
 }

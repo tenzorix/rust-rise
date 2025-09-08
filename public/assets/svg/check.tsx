@@ -6,7 +6,7 @@ export default function CheckIcon() {
             height="8"
             viewBox="0 0 10 8"
             fill="none"
-            style={{ width: "0.833rem", height: "0.667rem" }}
+            className="iconSize10x8"
         >
             <path
                 fillRule="evenodd"

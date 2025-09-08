@@ -28,7 +28,7 @@ import PurchasesIcon from "~/purchases";
 import SessionsIcon from "~/sessions";
 import SteamIcon from "~/steam";
 import SubmissionIcon from "~/submission";
-import SubscriptionsIcon from "~/subsriptions";
+import SubscriptionsIcon from "~/subscriptions";
 import SwapHorizIcon from "~/swapHoriz";
 import TerminateIcon from "~/terminate";
 import TransactionIcon from "~/transaction";
@@ -132,7 +132,7 @@ export default function Header() {
                             <nav className="nav">
                                 <Link
                                     href="/trade"
-                                    className={`navBtn ${isActive("/trade") ? "navBtnActive" : ""}`}
+                                    className={`navBtn ${isActive("/trade") ? "navBtnActive navBtnActiveHeader" : ""}`}
                                     onClick={() => {
                                         if (isMobile) setMobileMenuOpen(false);
                                     }}
@@ -142,7 +142,7 @@ export default function Header() {
                                 </Link>
                                 <Link
                                     href="/base-browser"
-                                    className={`navBtn ${isActive("/base-browser") ? "navBtnActive" : ""}`}
+                                    className={`navBtn ${isActive("/base-browser") ? "navBtnActive navBtnActiveHeader" : ""}`}
                                     onClick={() => {
                                         if (isMobile) setMobileMenuOpen(false);
                                     }}
@@ -152,7 +152,7 @@ export default function Header() {
                                 </Link>
                                 <Link
                                     href="/servers"
-                                    className={`navBtn ${isActive("/servers") ? "navBtnActive" : ""}`}
+                                    className={`navBtn ${isActive("/servers") ? "navBtnActive navBtnActiveHeader" : ""}`}
                                     onClick={() => {
                                         if (isMobile) setMobileMenuOpen(false);
                                     }}
@@ -162,7 +162,7 @@ export default function Header() {
                                 </Link>
                                 <Link
                                     href="/store"
-                                    className={`navBtn ${isActive("/store") ? "navBtnActive" : ""}`}
+                                    className={`navBtn ${isActive("/store") ? "navBtnActive navBtnActiveHeader" : ""}`}
                                     onClick={() => {
                                         if (isMobile) setMobileMenuOpen(false);
                                     }}
@@ -172,7 +172,7 @@ export default function Header() {
                                 </Link>
                                 <Link
                                     href="/schedule"
-                                    className={`navBtn ${isActive("/schedule") ? "navBtnActive" : ""}`}
+                                    className={`navBtn ${isActive("/schedule") ? "navBtnActive navBtnActiveHeader" : ""}`}
                                     onClick={() => {
                                         if (isMobile) setMobileMenuOpen(false);
                                     }}
@@ -181,7 +181,7 @@ export default function Header() {
                                     <span className="navBtnText">Schedule</span>
                                 </Link>
 
-                                <div className="navWrapper">
+                                <div className="navWrapper navWrapperHeader">
                                     <button
                                         className={`navBtn ${
                                             isActive("/application") ? "navBtnActive" : ""
@@ -273,10 +273,12 @@ export default function Header() {
                                     </div>
                                 )}
 
-                                <div className="navWrapper">
+                                <div className="navWrapper navWrapperHeader">
                                     <button
                                         className={`navBtn ${
-                                            isActive("/leaderboard") ? "navBtnActive" : ""
+                                            isActive("/leaderboard")
+                                                ? "navBtnActive navBtnActiveHeader"
+                                                : ""
                                         } ${isMobile ? "navBtnSpace" : ""}`}
                                         onClick={() => {
                                             if (!isMobile) {
@@ -630,11 +632,10 @@ function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClo
                                     <div
                                         style={{
                                             transition: "0.3s",
-                                            width: "2rem",
-                                            height: "2rem",
                                             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                             transformOrigin: "50% 50%",
                                         }}
+                                        className="baseIconSize"
                                     >
                                         <ArrowDownIcon />
                                     </div>
@@ -796,11 +797,10 @@ function StaffApplicationPopup({
                     <div
                         style={{
                             transition: "0.3s",
-                            width: "2rem",
-                            height: "2rem",
                             transform: open ? "rotate(180deg)" : "rotate(0deg)",
                             transformOrigin: "50% 50%",
                         }}
+                        className="baseIconSize"
                     >
                         <ArrowDownIcon />
                     </div>

@@ -46,11 +46,10 @@ export default function Schedule() {
                             <div
                                 style={{
                                     transition: "0.3s",
-                                    width: "2rem",
-                                    height: "2rem",
                                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                                     transformOrigin: "50% 50%",
                                 }}
+                                className="baseIconSize"
                             >
                                 <ArrowDownIcon />
                             </div>
@@ -71,6 +70,8 @@ export default function Schedule() {
                         )}
                     </div>
                     <div className="scheduleTime">
+                        <div className="scheduleTimeFadeLeft"></div>
+                        <div className="scheduleTimeFadeRight"></div>
                         <button className="scheduleTimeBtn scheduleTimeBtnLeft" ref={prevElRef}>
                             <SliderArrowIcon className="baseIconSize" />
                         </button>

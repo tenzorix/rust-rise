@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import Base from "./base";
 
+import ArrowDownIcon from "~/arrowDown";
 import CloseIcon from "~/close";
 import FavoriteIcon from "~/favorite";
 import PhotoIcon from "~/photo";
@@ -14,6 +15,8 @@ export default function ResultsBrowser() {
     const [activeBtn, setActiveBtn] = useState<string>("Newest");
     const [isFocused, setIsFocused] = useState(false);
     const [popupOpen, setPopupOpen] = useState(false);
+    const [tagsOpen, setTagsOpen] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
 
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -23,6 +26,14 @@ export default function ResultsBrowser() {
     const filteredBases = bases.filter((base) =>
         base.name.toLowerCase().includes(searchTerm.toLowerCase()),
     );
+    useEffect(() => {
+        function handleResize() {
+            setIsMobile(window.innerWidth <= 850);
+        }
+        handleResize();
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     return (
         <>
@@ -31,17 +42,64 @@ export default function ResultsBrowser() {
                 <div className="resultsBrowser">
                     <div className="resultsSettings">
                         <div className="resultsPick">
-                            <div className="resultsSettingsType">
-                                {buttons.map((btn) => (
+                            {isMobile ? (
+                                <div className="navWrapper leaderboardDropdown">
                                     <button
-                                        key={btn}
-                                        className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
-                                        onClick={() => setActiveBtn(btn)}
+                                        className={`scheduleGamemodes ${tagsOpen ? "navBtnActive scheduleBtnWrapper" : ""}`}
+                                        onClick={() => setTagsOpen(!tagsOpen)}
                                     >
-                                        {btn}
+                                        <span>Newest</span>
+                                        <div
+                                            style={{
+                                                transition: "0.3s",
+                                                width: "24px",
+                                                height: "24px",
+                                                transform: tagsOpen
+                                                    ? "rotate(180deg)"
+                                                    : "rotate(0deg)",
+                                                transformOrigin: "50% 50%",
+                                            }}
+                                        >
+                                            <ArrowDownIcon />
+                                        </div>
                                     </button>
-                                ))}
-                            </div>
+
+                                    {tagsOpen && (
+                                        <div className="navDropdown scheduleDropdown">
+                                            <button
+                                                className="navDropdownBtn"
+                                                onClick={() => setTagsOpen(false)}
+                                            >
+                                                Solo
+                                            </button>
+                                            <button
+                                                className="navDropdownBtn"
+                                                onClick={() => setTagsOpen(false)}
+                                            >
+                                                Duo
+                                            </button>
+                                            <button
+                                                className="navDropdownBtn"
+                                                onClick={() => setTagsOpen(false)}
+                                            >
+                                                Scrap
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            ) : (
+                                <div className="resultsSettingsType">
+                                    {buttons.map((btn) => (
+                                        <button
+                                            key={btn}
+                                            className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
+                                            onClick={() => setActiveBtn(btn)}
+                                        >
+                                            {btn}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
 
                             <div
                                 className="resultsSettingsFavorite"
@@ -101,7 +159,7 @@ export default function ResultsBrowser() {
                             </div>
                             <button className="resultPublish" onClick={() => setPopupOpen(true)}>
                                 <PlusIcon />
-                                <span>Publish a base</span>
+                                <span>{isMobile ? "Publish" : "Publish a base"}</span>
                             </button>
                         </div>
                     </div>
