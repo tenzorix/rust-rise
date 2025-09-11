@@ -258,7 +258,10 @@ function BuyPopup({
     onClose: () => void;
     item: ItemProps | null;
 }) {
+    const [selectedDuration, setSelectedDuration] = useState("lifetime");
+    const [selectedBuyFor, setSelectedBuyFor] = useState("myself");
     if (!item) return null;
+
     return (
         <div
             className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
@@ -332,9 +335,9 @@ function BuyPopup({
                         <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
                             <input
                                 type="radio"
-                                name="category"
-                                checked={true}
-                                // onChange={() => setSelectedCategory(cat)}
+                                name="duration"
+                                checked={selectedDuration === "lifetime"}
+                                onChange={() => setSelectedDuration("lifetime")}
                                 className="tradeFilterCheckboxInput"
                             />
                             <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
@@ -359,9 +362,9 @@ function BuyPopup({
                         <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
                             <input
                                 type="radio"
-                                name="category"
-                                checked={true}
-                                // onChange={() => setSelectedCategory(cat)}
+                                name="buyFor"
+                                checked={selectedBuyFor === "myself"}
+                                onChange={() => setSelectedBuyFor("myself")}
                                 className="tradeFilterCheckboxInput"
                             />
                             <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
@@ -376,9 +379,9 @@ function BuyPopup({
                         <div className={`tradeFilterCheckbox buyPopupCheckbox active}`}>
                             <input
                                 type="radio"
-                                name="category"
-                                checked={true}
-                                // onChange={() => setSelectedCategory(cat)}
+                                name="buyFor"
+                                checked={selectedBuyFor === "someoneElse"}
+                                onChange={() => setSelectedBuyFor("someoneElse")}
                                 className="tradeFilterCheckboxInput"
                             />
                             <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
@@ -499,9 +502,12 @@ function FilterBlock({
                         >
                             <input
                                 type="radio"
-                                name="category"
+                                name={`filter-${title.replace(/\s+/g, "-").toLowerCase()}`}
                                 checked={selectedCategory === cat}
-                                onChange={() => setSelectedCategory(cat)}
+                                onChange={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedCategory(cat);
+                                }}
                                 className="tradeFilterCheckboxInput"
                             />
                             <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">

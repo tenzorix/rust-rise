@@ -24,6 +24,8 @@ export default function Trade() {
     const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
     const [isTypesOpen, setIsTypesOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
+    const [selectedCategory1, setSelectedCategory1] = useState("");
+    const [selectedCategory2, setSelectedCategory2] = useState("");
     const { selected } = useTradeStore();
 
     const selectedArrayMy = selected.my;
@@ -57,6 +59,8 @@ export default function Trade() {
                     options={categories}
                     isOpen={isCategoriesOpen}
                     setIsOpen={setIsCategoriesOpen}
+                    selectedCategory={selectedCategory1}
+                    setSelectedCategory={setSelectedCategory1}
                 />
                 <FilterBlock
                     className="tradeTagsActiveCategoriesPc"
@@ -64,6 +68,8 @@ export default function Trade() {
                     options={types}
                     isOpen={isTypesOpen}
                     setIsOpen={setIsTypesOpen}
+                    selectedCategory={selectedCategory2}
+                    setSelectedCategory={setSelectedCategory2}
                 />
             </div>
             {isMobile ? <MobileTrade /> : ""}
@@ -348,9 +354,9 @@ function FilterBlock({
                         >
                             <input
                                 type="radio"
-                                name="category"
+                                name={title.toLowerCase()}
                                 checked={selectedCategory === cat}
-                                // onChange={() => setSelectedCategory(cat)}
+                                onChange={() => setSelectedCategory(cat)}
                                 className="tradeFilterCheckboxInput"
                             />
                             <span className="tradeFilterCheckboxCustom storeFilterCheckboxCustom">
@@ -373,9 +379,11 @@ function Inventory({ title, rise, isMobile }: InventoryProps) {
     const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
     const [isCategoriesOpenMobile, setIsCategoriesOpenMobile] = useState(false);
+    const [isTypesOpenMobile, setIsTypesOpenMobile] = useState(false);
     const [isSortByOpen, setIsSortByOpen] = useState(false);
 
-    const [selectedCategoryMobile, setSelectedCategoryMobile] = useState<string | null>(null);
+    const [selectedCategoryMobile1, setSelectedCategoryMobile1] = useState<string | null>(null);
+    const [selectedCategoryMobile2, setSelectedCategoryMobile2] = useState<string | null>(null);
     const [selectedSortBy, setSelectedSortBy] = useState<string | null>(null);
 
     const filteredDataMy = useMemo(() => {
@@ -562,17 +570,17 @@ function Inventory({ title, rise, isMobile }: InventoryProps) {
                             options={categories}
                             isOpen={isCategoriesOpenMobile}
                             setIsOpen={setIsCategoriesOpenMobile}
-                            selectedCategory={selectedCategoryMobile}
-                            setSelectedCategory={setSelectedCategoryMobile}
+                            selectedCategory={selectedCategoryMobile1}
+                            setSelectedCategory={setSelectedCategoryMobile1}
                         />
                         <FilterBlock
                             className="tradeTagsActiveCategories"
                             title="Type"
-                            options={categories}
-                            isOpen={isCategoriesOpenMobile}
-                            setIsOpen={setIsCategoriesOpenMobile}
-                            selectedCategory={selectedCategoryMobile}
-                            setSelectedCategory={setSelectedCategoryMobile}
+                            options={types}
+                            isOpen={isTypesOpenMobile}
+                            setIsOpen={setIsTypesOpenMobile}
+                            selectedCategory={selectedCategoryMobile2}
+                            setSelectedCategory={setSelectedCategoryMobile2}
                         />
                     </div>
                 </div>
@@ -618,8 +626,8 @@ interface FilterBlockProps {
     options: string[];
     isOpen: boolean;
     setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-    selectedCategory?: string | null;
-    setSelectedCategory?: (cat: string) => void;
+    selectedCategory: string | null;
+    setSelectedCategory: (cat: string) => void;
 }
 
 interface InventoryProps {
