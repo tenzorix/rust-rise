@@ -13,8 +13,11 @@ interface SliderFilterProps {
     imgSrc: string;
     maxLimit?: number;
     minGap?: number;
-    openId: string | null;
-    setOpenId: (id: string | null) => void;
+    openIds: string[];
+    setOpenIds: React.Dispatch<React.SetStateAction<string[]>>;
+    minValue: number;
+    maxValue: number;
+    setValues: (min: number, max: number) => void;
 }
 
 function SliderFilter({
@@ -23,14 +26,16 @@ function SliderFilter({
     imgSrc,
     maxLimit = 99999,
     minGap = 12000,
-    openId,
-    setOpenId,
+    openIds,
+    setOpenIds,
+    minValue,
+    maxValue,
+    setValues,
 }: SliderFilterProps) {
-    const isOpen = openId === id;
-    const [minValue, setMinValue] = useState(0);
-    const [maxValue, setMaxValue] = useState(maxLimit);
+    const isOpen = openIds.includes(id);
     const sliderRef = useRef<HTMLDivElement | null>(null);
     const [sliderWidth, setSliderWidth] = useState(0);
+    const [isDragging, setIsDragging] = useState(false);
     const dragRef = useRef<{ active: "min" | "max" | null }>({ active: null });
 
     useEffect(() => {
@@ -52,7 +57,7 @@ function SliderFilter({
         if (isNaN(value)) value = 0;
         if (value < 0) value = 0;
         if (value > maxValue - minGap) value = maxValue - minGap;
-        setMinValue(value);
+        setValues(value, maxValue);
     };
 
     const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -60,11 +65,12 @@ function SliderFilter({
         if (isNaN(value)) value = maxLimit;
         if (value > maxLimit) value = maxLimit;
         if (value < minValue + minGap) value = minValue + minGap;
-        setMaxValue(value);
+        setValues(minValue, value);
     };
 
-    const handleMouseDown = (which: "min" | "max", e: React.MouseEvent<HTMLDivElement>) => {
+    const handleMouseDown = (which: "min" | "max") => {
         dragRef.current = { active: which };
+        setIsDragging(true); // начинаем drag
         document.addEventListener("mousemove", handleMouseMove);
         document.addEventListener("mouseup", handleMouseUp);
     };
@@ -82,15 +88,16 @@ function SliderFilter({
 
         if (dragRef.current.active === "min") {
             if (value > maxValue - minGap) return;
-            setMinValue(value);
+            setValues(value, maxValue);
         } else {
             if (value < minValue + minGap) return;
-            setMaxValue(value);
+            setValues(minValue, value);
         }
     };
 
     const handleMouseUp = () => {
         dragRef.current.active = null;
+        setTimeout(() => setIsDragging(false), 0);
         document.removeEventListener("mousemove", handleMouseMove);
         document.removeEventListener("mouseup", handleMouseUp);
     };
@@ -101,7 +108,12 @@ function SliderFilter({
     return (
         <div
             className={`filterTags ${isOpen ? "filterTagsActive" : ""}`}
-            onClick={() => setOpenId(isOpen ? null : id)}
+            onClick={() => {
+                if (isDragging) return;
+                setOpenIds((prev) =>
+                    prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+                );
+            }}
         >
             <div className="filterMaterialContentContainer">
                 <div className="filterMaterialContent">
@@ -153,7 +165,7 @@ function SliderFilter({
                 ref={sliderRef}
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="filterInputMoveBase" onClick={(e) => e.stopPropagation()}></div>
+                <div className="filterInputMoveBase"></div>
 
                 <div
                     className="filterInputMoveFill"
@@ -167,19 +179,12 @@ function SliderFilter({
                     className="filterInputMoveTouch"
                     style={{
                         position: "absolute",
-                        left: `${minPos - 3}px`,
-                        top: 0,
-                        cursor: "pointer",
+                        left: `${minPos - 8}px`,
+                        top: -2,
                     }}
-                    onMouseDown={(e) => handleMouseDown("min", e)}
+                    onMouseDown={() => handleMouseDown("min")}
                 >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="22"
-                        height="22"
-                        viewBox="0 0 22 22"
-                        fill="none"
-                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22">
                         <circle
                             cx="11"
                             cy="11"
@@ -190,23 +195,17 @@ function SliderFilter({
                         />
                     </svg>
                 </div>
+
                 <div
                     className="filterInputMoveTouch2"
                     style={{
                         position: "absolute",
                         left: `${maxPos - 16}px`,
-                        top: 0,
-                        cursor: "pointer",
+                        top: -2,
                     }}
-                    onMouseDown={(e) => handleMouseDown("max", e)}
+                    onMouseDown={() => handleMouseDown("max")}
                 >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="22"
-                        height="22"
-                        viewBox="0 0 22 22"
-                        fill="none"
-                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22">
                         <circle
                             cx="11"
                             cy="11"
@@ -223,9 +222,11 @@ function SliderFilter({
 }
 
 export default function FilterBrowser() {
-    const [openId, setOpenId] = useState<string | null>(null);
+    const [openIds, setOpenIds] = useState<string[]>([]);
 
-    const toggle = (id: string) => setOpenId(openId === id ? null : id);
+    const toggle = (id: string) => {
+        setOpenIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    };
 
     const [activeTags, setActiveTags] = useState<string[]>([]);
     const [isFocused, setIsFocused] = useState(false);
@@ -238,11 +239,17 @@ export default function FilterBrowser() {
         );
     };
     const tags = ["Duo", "Solo", "Farm", "Scrap", "Gears", "Price: max", "Price: min"];
+    const [sliders, setSliders] = useState({
+        metal: { min: 0, max: 99999 },
+        wood: { min: 0, max: 99999 },
+        stones: { min: 0, max: 99999 },
+        hq: { min: 0, max: 99999 },
+    });
 
     return (
         <div className="filterBrowserContainer">
             <div
-                className={`filterTags ${openId === "tags" ? "filterTagsTagsActive" : ""}`}
+                className={`filterTags ${openIds.includes("tags") ? "filterTagsTagsActive" : ""}`}
                 onClick={() => toggle("tags")}
             >
                 <div className="filterMaterialContentContainer">
@@ -254,7 +261,7 @@ export default function FilterBrowser() {
                             transition: "0.3s",
                             width: "2rem",
                             height: "2rem",
-                            transform: openId === "tags" ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: openIds.includes("tags") ? "rotate(180deg)" : "rotate(0deg)",
                             transformOrigin: "50% 50%",
                         }}
                     >
@@ -262,7 +269,9 @@ export default function FilterBrowser() {
                     </div>
                 </div>
                 <div
-                    className={`filterTagsContent ${openId === "tags" ? "filterTagsContentActive" : ""}`}
+                    className={`filterTagsContent ${
+                        openIds.includes("tags") ? "filterTagsContentActive" : ""
+                    }`}
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div
@@ -316,38 +325,71 @@ export default function FilterBrowser() {
                             </div>
                         ))}
                     </div>
-                    <button className="filterClear filterClearTags">Reset tags</button>
+                    <button
+                        className="filterClear filterClearTags"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveTags([]);
+                        }}
+                    >
+                        Reset tags
+                    </button>
                 </div>
             </div>
             <SliderFilter
                 id="metal"
                 name="Metal Fragments"
                 imgSrc="/assets/img/materials/metal.png"
-                openId={openId}
-                setOpenId={setOpenId}
+                openIds={openIds}
+                setOpenIds={setOpenIds}
+                minValue={sliders.metal.min}
+                maxValue={sliders.metal.max}
+                setValues={(min, max) => setSliders((prev) => ({ ...prev, metal: { min, max } }))}
             />
             <SliderFilter
                 id="wood"
                 name="Wood"
                 imgSrc="/assets/img/materials/wood.png"
-                openId={openId}
-                setOpenId={setOpenId}
+                openIds={openIds}
+                setOpenIds={setOpenIds}
+                minValue={sliders.wood.min}
+                maxValue={sliders.wood.max}
+                setValues={(min, max) => setSliders((prev) => ({ ...prev, wood: { min, max } }))}
             />
             <SliderFilter
                 id="stones"
                 name="Stones"
                 imgSrc="/assets/img/materials/stones.png"
-                openId={openId}
-                setOpenId={setOpenId}
+                openIds={openIds}
+                setOpenIds={setOpenIds}
+                minValue={sliders.stones.min}
+                maxValue={sliders.stones.max}
+                setValues={(min, max) => setSliders((prev) => ({ ...prev, stones: { min, max } }))}
             />
             <SliderFilter
                 id="hq"
                 name="High quality metal"
                 imgSrc="/assets/img/materials/high-metal.png"
-                openId={openId}
-                setOpenId={setOpenId}
+                openIds={openIds}
+                setOpenIds={setOpenIds}
+                minValue={sliders.hq.min}
+                maxValue={sliders.hq.max}
+                setValues={(min, max) => setSliders((prev) => ({ ...prev, hq: { min, max } }))}
             />
-            <button className="filterClear">Clear All</button>
+            <button
+                className="filterClear"
+                onClick={() => {
+                    setActiveTags([]);
+                    setSliders({
+                        metal: { min: 0, max: 99999 },
+                        wood: { min: 0, max: 99999 },
+                        stones: { min: 0, max: 99999 },
+                        hq: { min: 0, max: 99999 },
+                    });
+                }}
+            >
+                Clear All
+            </button>
         </div>
     );
 }

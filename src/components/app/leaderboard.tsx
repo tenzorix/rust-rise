@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { Skeleton } from "./skeleton";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
@@ -172,6 +173,7 @@ export default function Leaderboard() {
     const [typesIsOpen, setTypesIsOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     const searchInputRef = useRef<HTMLInputElement>(null);
     const [currentPage, setCurrentPage] = useState(1);
@@ -195,6 +197,11 @@ export default function Leaderboard() {
         handleResize();
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
     }, []);
 
     const handleTabChange = (tab: string) => {
@@ -403,59 +410,83 @@ export default function Leaderboard() {
 
                     <div className="leaderboardResults">
                         {isMobile ? (
-                            <ModeTableMobile headers={headers} currentPlayers={currentPlayers} />
+                            loading ? (
+                                <Skeleton className="leaderboardResultSkeleton" />
+                            ) : (
+                                <ModeTableMobile
+                                    headers={headers}
+                                    currentPlayers={currentPlayers}
+                                />
+                            )
+                        ) : loading ? (
+                            <Skeleton className="leaderboardResultSkeleton" />
                         ) : (
                             <ModeTable headers={headers} currentPlayers={currentPlayers} />
                         )}
                     </div>
-
-                    <div className="leaderboardSwitchPages">
-                        {pageNumbers.map((page, i) =>
-                            page === "..." ? (
-                                <div
-                                    key={i}
-                                    className="leaderboardSwitchPage leaderboardSwitchPageDots"
-                                >
-                                    ...
-                                </div>
-                            ) : (
-                                <div
-                                    key={i}
-                                    className={`leaderboardSwitchPage ${currentPage === page ? "leaderboardSwitchPageActive" : ""}`}
-                                    onClick={() => setCurrentPage(Number(page))}
-                                >
-                                    {page}
-                                </div>
-                            ),
-                        )}
-                    </div>
+                    {loading ? (
+                        <Skeleton className="leaderboardSwitchPagesSkeleton" />
+                    ) : (
+                        <div className="leaderboardSwitchPages">
+                            {pageNumbers.map((page, i) =>
+                                page === "..." ? (
+                                    <div
+                                        key={i}
+                                        className="leaderboardSwitchPage leaderboardSwitchPageDots"
+                                    >
+                                        ...
+                                    </div>
+                                ) : (
+                                    <div
+                                        key={i}
+                                        className={`leaderboardSwitchPage ${currentPage === page ? "leaderboardSwitchPageActive" : ""}`}
+                                        onClick={() => setCurrentPage(Number(page))}
+                                    >
+                                        {page}
+                                    </div>
+                                ),
+                            )}
+                        </div>
+                    )}
                 </div>
 
-                {activeBtn === "Bedwars" || activeBtn === "EU RustFortress - Players" ? null : (
-                    <div className="leaderboardPrime">
-                        <div className="leaderboardPrimeHead">
-                            <div className="leaderboardPrimePriceContainer">
-                                <h3 className="leaderboardPrimePriceHeader">ALLOCATION:</h3>
-                                <h3 className="leaderboardPrimePriceHeader leaderboardPrimePrice">
-                                    250€
-                                </h3>
-                            </div>
-                            <button className="leaderboardPrimeHeadBtn">Become Prime</button>
-                        </div>
+                {activeBtn !== "Bedwars" && activeBtn !== "EU RustFortress - Players" && (
+                    <div className="leaderboardPrimeWrapper">
+                        {loading ? (
+                            <Skeleton className="leaderboardPrimeSkeleton" />
+                        ) : (
+                            <div className="leaderboardPrime">
+                                <div className="leaderboardPrimeHead">
+                                    <div className="leaderboardPrimePriceContainer">
+                                        <h3 className="leaderboardPrimePriceHeader">ALLOCATION:</h3>
+                                        <h3 className="leaderboardPrimePriceHeader leaderboardPrimePrice">
+                                            250€
+                                        </h3>
+                                    </div>
+                                    <button className="leaderboardPrimeHeadBtn">
+                                        <span>Become Prime </span>
+                                    </button>
+                                </div>
 
-                        {primeOptions.map((option, index) => (
-                            <div className="leaderboardPrimeOption" key={index}>
-                                <Image
-                                    src={option.src}
-                                    width={50}
-                                    height={50}
-                                    alt="prime option"
-                                    className="leaderboardPrimeOptionImg"
-                                />
-                                <span className="leaderboardPrimeOptionName">{option.name}</span>
-                                <div className="leaderboardPrimeOptionPrice">{option.price}</div>
+                                {primeOptions.map((option, index) => (
+                                    <div className="leaderboardPrimeOption" key={index}>
+                                        <Image
+                                            src={option.src}
+                                            width={50}
+                                            height={50}
+                                            alt="prime option"
+                                            className="leaderboardPrimeOptionImg"
+                                        />
+                                        <span className="leaderboardPrimeOptionName">
+                                            {option.name}
+                                        </span>
+                                        <div className="leaderboardPrimeOptionPrice">
+                                            {option.price}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
+                        )}
                     </div>
                 )}
             </div>

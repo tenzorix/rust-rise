@@ -2,9 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Skeleton } from "./skeleton";
 import Image from "next/image";
 
 import { useTradeStore } from "@/store/use-trade-store";
+
+import { handleErrorToast, handleSuccessToast } from "@/utils/toasts";
 
 import ArrowDownIcon from "~/arrowDown";
 import CheckIcon from "~/check";
@@ -26,7 +29,7 @@ export default function Trade() {
     const [isMobile, setIsMobile] = useState(false);
     const [selectedCategory1, setSelectedCategory1] = useState("");
     const [selectedCategory2, setSelectedCategory2] = useState("");
-    const { selected } = useTradeStore();
+    const { selected, clearAll } = useTradeStore();
 
     const selectedArrayMy = selected.my;
     const selectedArrayRise = selected.rise;
@@ -39,6 +42,25 @@ export default function Trade() {
         const price = typeof item.price === "number" ? item.price : parseFloat(item.price);
         return sum + (isNaN(price) ? 0 : price);
     }, 0);
+
+    const handleTrade = async () => {
+        if (selectedArrayMy.length === 0 || selectedArrayRise.length === 0) {
+            handleErrorToast("Please select items to trade.");
+            return;
+        }
+
+        try {
+            const isOk = Math.random() > 0.75;
+            if (!isOk) throw new Error("Trade failed on server");
+
+            handleSuccessToast("Trade completed successfully!");
+
+            clearAll();
+        } catch (err) {
+            handleErrorToast("Trade failed. Please try again later.");
+            console.error(err);
+        }
+    };
 
     useEffect(() => {
         function handleResize() {
@@ -50,122 +72,125 @@ export default function Trade() {
     }, []);
 
     return (
-        <div className="tradeContainer">
-            <div className="tradeFilterContainer">
-                <h3 className="tradeFilter">Filter</h3>
-                <FilterBlock
-                    className="tradeTagsActiveCategoriesPc"
-                    title="Categories"
-                    options={categories}
-                    isOpen={isCategoriesOpen}
-                    setIsOpen={setIsCategoriesOpen}
-                    selectedCategory={selectedCategory1}
-                    setSelectedCategory={setSelectedCategory1}
-                />
-                <FilterBlock
-                    className="tradeTagsActiveCategoriesPc"
-                    title="Type"
-                    options={types}
-                    isOpen={isTypesOpen}
-                    setIsOpen={setIsTypesOpen}
-                    selectedCategory={selectedCategory2}
-                    setSelectedCategory={setSelectedCategory2}
-                />
-            </div>
-            {isMobile ? <MobileTrade /> : ""}
-            <div className="tradeInventories">
-                <Inventory title="YOUR" rise={false} />
-                <Inventory title="RISE" rise={true} />
-            </div>
-            <div className="tradeChoices">
-                <div
-                    className={`tradeChoice ${selectedArrayMy.length > 0 ? "tradeChoiceActiveMy" : ""}`}
-                >
-                    <div className="tradeArrow">
-                        <TradeArrowIcon />
-                    </div>
-                    {selectedArrayMy.length === 0 && (
-                        <div className="tradeChoiceContent">
-                            <DoubleArrowIcon />
-                            <span className="tradeChoiceContentHeader">CHOOSE YOUR SKINS</span>
-                            <span className="tradeChoiceContentText">
-                                Add the items you want to send from ~ items
-                            </span>
-                        </div>
-                    )}
-                    {selectedArrayMy.length > 0 && (
-                        <>
-                            <div className="tradeOfferInfo">
-                                <span className="tradeOfferInfoHeader">YOU OFFER</span>
-                                <div className="tradeOfferInfoMini">
-                                    <span className="tradeOfferInfoMiniPrice">
-                                        ${totalPriceMy.toFixed(2)}
-                                    </span>
-                                    <span className="tradeOfferInfoMiniCount">
-                                        {selectedArrayMy.length} items
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="tradeOfferItems">
-                                {selectedArrayMy.map((item) => (
-                                    <Item key={item.id} {...item} side={"my"} />
-                                ))}
-                            </div>
-                        </>
-                    )}
+        <div className="container">
+            <div className="tradeContainer">
+                <div className="tradeFilterContainer">
+                    <h3 className="tradeFilter">Filter</h3>
+                    <FilterBlock
+                        className="tradeTagsActiveCategoriesPc"
+                        title="Categories"
+                        options={categories}
+                        isOpen={isCategoriesOpen}
+                        setIsOpen={setIsCategoriesOpen}
+                        selectedCategory={selectedCategory1}
+                        setSelectedCategory={setSelectedCategory1}
+                    />
+                    <FilterBlock
+                        className="tradeTagsActiveCategoriesPc"
+                        title="Type"
+                        options={types}
+                        isOpen={isTypesOpen}
+                        setIsOpen={setIsTypesOpen}
+                        selectedCategory={selectedCategory2}
+                        setSelectedCategory={setSelectedCategory2}
+                    />
                 </div>
-                <div
-                    className={`tradeChoice tradeChoiceRise ${selectedArrayRise.length > 0 ? "tradeChoiceActiveRise" : ""}`}
-                >
-                    <div className="tradeArrow">
-                        <TradeArrowIcon />
-                    </div>
-                    {selectedArrayRise.length === 0 && (
-                        <div className="tradeChoiceContent">
-                            <DoubleArrowIcon />
-                            <span className="tradeChoiceContentHeader">CHOOSE BEST SKINS</span>
-                            <span className="tradeChoiceContentText">
-                                Add the items you want to receive from 915 items
-                            </span>
-                        </div>
-                    )}
-                    {selectedArrayRise.length > 0 && (
-                        <>
-                            <div className="tradeOfferInfo">
-                                <span className="tradeOfferInfoHeader">YOU GET</span>
-                                <div className="tradeOfferInfoMini">
-                                    <span className="tradeOfferInfoMiniPrice">
-                                        ${totalPriceRise.toFixed(2)}
-                                    </span>
-                                    <span className="tradeOfferInfoMiniCount">
-                                        {selectedArrayRise.length} items
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="tradeOfferItems">
-                                {selectedArrayRise.map((item) => (
-                                    <Item key={item.id} {...item} side={"rise"} />
-                                ))}
-                            </div>
-                        </>
-                    )}
+                {isMobile ? <MobileTrade /> : ""}
+                <div className="tradeInventories">
+                    <Inventory title="YOUR" rise={false} />
+                    <Inventory title="RISE" rise={true} />
                 </div>
-                <button
-                    className={`tradeBtn ${
-                        selectedArrayRise.length > 0 && selectedArrayMy.length > 0
-                            ? "tradeBtnActive"
-                            : ""
-                    }`}
-                >
-                    <SwapHorizIcon
-                        className={`tradeBtnIcon baseIconSize ${
+                <div className="tradeChoices">
+                    <div
+                        className={`tradeChoice ${selectedArrayMy.length > 0 ? "tradeChoiceActiveMy" : ""}`}
+                    >
+                        <div className="tradeArrow">
+                            <TradeArrowIcon />
+                        </div>
+                        {selectedArrayMy.length === 0 && (
+                            <div className="tradeChoiceContent">
+                                <DoubleArrowIcon />
+                                <span className="tradeChoiceContentHeader">CHOOSE YOUR SKINS</span>
+                                <span className="tradeChoiceContentText">
+                                    Add the items you want to send from ~ items
+                                </span>
+                            </div>
+                        )}
+                        {selectedArrayMy.length > 0 && (
+                            <>
+                                <div className="tradeOfferInfo">
+                                    <span className="tradeOfferInfoHeader">YOU OFFER</span>
+                                    <div className="tradeOfferInfoMini">
+                                        <span className="tradeOfferInfoMiniPrice">
+                                            ${totalPriceMy.toFixed(2)}
+                                        </span>
+                                        <span className="tradeOfferInfoMiniCount">
+                                            {selectedArrayMy.length} items
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="tradeOfferItems">
+                                    {selectedArrayMy.map((item) => (
+                                        <Item key={item.id} {...item} side={"my"} />
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                    </div>
+                    <div
+                        className={`tradeChoice tradeChoiceRise ${selectedArrayRise.length > 0 ? "tradeChoiceActiveRise" : ""}`}
+                    >
+                        <div className="tradeArrow">
+                            <TradeArrowIcon />
+                        </div>
+                        {selectedArrayRise.length === 0 && (
+                            <div className="tradeChoiceContent">
+                                <DoubleArrowIcon />
+                                <span className="tradeChoiceContentHeader">CHOOSE BEST SKINS</span>
+                                <span className="tradeChoiceContentText">
+                                    Add the items you want to receive from 915 items
+                                </span>
+                            </div>
+                        )}
+                        {selectedArrayRise.length > 0 && (
+                            <>
+                                <div className="tradeOfferInfo">
+                                    <span className="tradeOfferInfoHeader">YOU GET</span>
+                                    <div className="tradeOfferInfoMini">
+                                        <span className="tradeOfferInfoMiniPrice">
+                                            ${totalPriceRise.toFixed(2)}
+                                        </span>
+                                        <span className="tradeOfferInfoMiniCount">
+                                            {selectedArrayRise.length} items
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="tradeOfferItems">
+                                    {selectedArrayRise.map((item) => (
+                                        <Item key={item.id} {...item} side={"rise"} />
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                    </div>
+                    <button
+                        className={`tradeBtn ${
                             selectedArrayRise.length > 0 && selectedArrayMy.length > 0
-                                ? "tradeBtnIconActive"
+                                ? "tradeBtnActive"
                                 : ""
                         }`}
-                    />
-                    <span>Trade</span>
-                </button>
+                        onClick={handleTrade}
+                    >
+                        <SwapHorizIcon
+                            className={`tradeBtnIcon baseIconSize ${
+                                selectedArrayRise.length > 0 && selectedArrayMy.length > 0
+                                    ? "tradeBtnIconActive"
+                                    : ""
+                            }`}
+                        />
+                        <span>Trade</span>
+                    </button>
+                </div>
             </div>
         </div>
     );
@@ -174,7 +199,7 @@ export default function Trade() {
 function MobileTrade() {
     const [activeBtn, setActiveBtn] = useState<string>("Your inventory");
     const buttons = ["Your inventory", "Rise inventory"];
-    const { selected } = useTradeStore();
+    const { selected, clearAll } = useTradeStore();
 
     const selectedArrayMy = selected.my;
     const selectedArrayRise = selected.rise;
@@ -187,11 +212,30 @@ function MobileTrade() {
         const price = typeof item.price === "number" ? item.price : parseFloat(item.price);
         return sum + (isNaN(price) ? 0 : price);
     }, 0);
+    const handleTrade = async () => {
+        if (selectedArrayMy.length === 0 || selectedArrayRise.length === 0) {
+            handleErrorToast("Please select items to trade.");
+            return;
+        }
+
+        try {
+            const isOk = Math.random() > 0.75;
+            if (!isOk) throw new Error("Trade failed on server");
+
+            handleSuccessToast("Trade completed successfully!");
+
+            clearAll();
+        } catch (err) {
+            handleErrorToast("Trade failed. Please try again later.");
+            console.error(err);
+        }
+    };
 
     return (
         <div className="tradeContainerMobile">
             <button
                 className={`tradeOfferContainerMobile ${selectedArrayMy.length > 0 && selectedArrayRise.length > 0 ? "tradeOfferMobileGradientColor" : ""}`}
+                onClick={handleTrade}
             >
                 <div className="tradeOfferMobile">
                     <span
@@ -381,6 +425,7 @@ function Inventory({ title, rise, isMobile }: InventoryProps) {
     const [isCategoriesOpenMobile, setIsCategoriesOpenMobile] = useState(false);
     const [isTypesOpenMobile, setIsTypesOpenMobile] = useState(false);
     const [isSortByOpen, setIsSortByOpen] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     const [selectedCategoryMobile1, setSelectedCategoryMobile1] = useState<string | null>(null);
     const [selectedCategoryMobile2, setSelectedCategoryMobile2] = useState<string | null>(null);
@@ -399,6 +444,11 @@ function Inventory({ title, rise, isMobile }: InventoryProps) {
 
     const searchInputRef = useRef<HTMLInputElement>(null);
 
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <div className={`tradeInventoryContainer ${rise ? "tradeInventoryContainerRise" : ""}`}>
             <div className="tradeInventorySettings">
@@ -407,13 +457,17 @@ function Inventory({ title, rise, isMobile }: InventoryProps) {
                         <LogoIcon className="logoInventory" />
                     ) : (
                         <div className="tradeInventoryInfoImgContainer">
-                            <Image
-                                src={"/assets/img/base.png"}
-                                width={100}
-                                height={100}
-                                alt="user"
-                                className="tradeInventoryInfoImg"
-                            />
+                            {loading ? (
+                                <Skeleton className="tradeImgSkeleton" />
+                            ) : (
+                                <Image
+                                    src={"/assets/img/base.png"}
+                                    width={100}
+                                    height={100}
+                                    alt="user"
+                                    className="tradeInventoryInfoImg"
+                                />
+                            )}
                         </div>
                     )}
                     <h2 className="tradeInventoryInfoHeader">{title} INVENTORY</h2>
@@ -539,9 +593,13 @@ function Inventory({ title, rise, isMobile }: InventoryProps) {
             </div>
 
             <div className="inventoryItems">
-                {rise
-                    ? filteredDataRise.map((item) => <Item key={item.id} {...item} side="rise" />)
-                    : filteredDataMy.map((item) => <Item key={item.id} {...item} side="my" />)}
+                {loading
+                    ? Array.from({ length: 8 }).map((_, i) => (
+                          <Skeleton key={i} className="tradeItemSkeleton" />
+                      ))
+                    : rise
+                      ? filteredDataRise.map((item) => <Item key={item.id} {...item} side="rise" />)
+                      : filteredDataMy.map((item) => <Item key={item.id} {...item} side="my" />)}
             </div>
             {isMobileFilterOpen ? (
                 <div className="serverStoreFilter">

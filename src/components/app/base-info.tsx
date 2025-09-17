@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { Skeleton } from "./skeleton";
 import Image from "next/image";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import type { Swiper as SwiperType } from "swiper";
+
+import CopiedIcon from "~/copied";
 import CopyIcon from "~/copy";
 import FavoriteIcon from "~/favorite";
 import SendIcon from "~/send";
@@ -17,19 +21,49 @@ import StarIcon from "~/star";
 import "swiper/css";
 
 export default function BaseInfo() {
-    const images = new Array(20).fill("/assets/img/base.png");
+    const images = [
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+        "/assets/img/server-1.png",
+        "/assets/img/base.png",
+    ];
 
     const [isFocused, setIsFocused] = useState(false);
     const [rating, setRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
+    const [copied, setCopied] = useState(false);
+    const [isFavoriteActive, setIsFavoriteActive] = useState(false);
+    const [activeBtn, setActiveBtn] = useState("Upkeep");
+    const [activeImage, setActiveImage] = useState(images[0]);
+    const [loading, setLoading] = useState(true);
 
     const nextElRef = useRef<HTMLButtonElement | null>(null);
     const prevElRef = useRef<HTMLButtonElement | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
-    const [activeBtn, setActiveBtn] = useState<string | null>("Upkeep");
-    const [isFavoriteActive, setIsFavoriteActive] = useState(false);
+    const swiperRef = useRef<SwiperType | null>(null);
+
     const buttons = ["Upkeep", "Construction", "Deployables"];
+    const textToCopy = "0000HY";
 
     useEffect(() => {
         function handleResize() {
@@ -40,63 +74,99 @@ export default function BaseInfo() {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
+
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(textToCopy);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch (err) {
+            console.error("Ошибка копирования", err);
+        }
+    };
+
     return (
         <div className="basePageContainer">
             <div className="baseImgAndReviews">
                 <div className="baseImgContainer">
                     <div className="baseMainImgContainer">
-                        <Image
-                            src={images[0]}
-                            width={1000}
-                            height={1000}
-                            alt="base"
-                            className="baseMainImg"
-                        />
+                        {loading ? (
+                            <Skeleton className="baseMainImg" />
+                        ) : (
+                            <Image
+                                src={activeImage}
+                                width={1000}
+                                height={1000}
+                                alt="base"
+                                className="baseMainImg"
+                            />
+                        )}
                     </div>
 
                     <div className="baseSlider">
-                        <div className="sliderShadow" />
-                        <button className="sliderBtn sliderBtnLeft" ref={prevElRef}>
-                            <SliderArrowIcon className="baseIconSize" />
-                        </button>
-                        <button className="sliderBtn" ref={nextElRef}>
-                            <SliderArrowIcon className="baseIconSize" />
-                        </button>
-                        <Swiper
-                            modules={[Navigation, Pagination]}
-                            slidesPerView={isMobile ? 3 : 5}
-                            centeredSlides
-                            loop
-                            spaceBetween={isMobile ? 0 : 20}
-                            watchSlidesProgress
-                            slideActiveClass="active-slide"
-                            onBeforeInit={(swiper) => {
-                                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                                // @ts-ignore
-                                swiper.params.navigation.prevEl = prevElRef.current;
-                                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                                // @ts-ignore
-                                swiper.params.navigation.nextEl = nextElRef.current;
-                                swiper.navigation.init();
-                                swiper.navigation.update();
-                            }}
-                        >
-                            {images.map((src, index) => (
-                                <SwiperSlide key={index}>
-                                    <div className="slide-container">
-                                        <Image
-                                            src={src}
-                                            width={200}
-                                            height={200}
-                                            alt={`base-${index}`}
-                                            className="slide-image"
-                                            priority
-                                        />
-                                    </div>
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
-                        <div className="sliderShadowRight" />
+                        {loading ? (
+                            <Skeleton className="sliderBaseSkeleton" />
+                        ) : (
+                            <>
+                                <div className="sliderShadow" />
+                                <button className="sliderBtn sliderBtnLeft" ref={prevElRef}>
+                                    <SliderArrowIcon className="baseIconSize" />
+                                </button>
+                                <button className="sliderBtn" ref={nextElRef}>
+                                    <SliderArrowIcon className="baseIconSize" />
+                                </button>
+                                <Swiper
+                                    modules={[Navigation, Pagination]}
+                                    slidesPerView={isMobile ? 3 : 5}
+                                    centeredSlides
+                                    loop
+                                    spaceBetween={isMobile ? 0 : 20}
+                                    watchSlidesProgress
+                                    slideActiveClass="active-slide"
+                                    onBeforeInit={(swiper) => {
+                                        swiperRef.current = swiper;
+                                        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                                        // @ts-ignore
+                                        swiper.params.navigation.prevEl = prevElRef.current;
+                                        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                                        // @ts-ignore
+                                        swiper.params.navigation.nextEl = nextElRef.current;
+                                        swiper.navigation.init();
+                                        swiper.navigation.update();
+                                    }}
+                                    onSlideChange={(swiper) => {
+                                        const currentIndex = swiper.realIndex;
+                                        setActiveImage(images[currentIndex]);
+                                    }}
+                                >
+                                    {images.map((src, index) => (
+                                        <SwiperSlide
+                                            key={index}
+                                            onClick={() => {
+                                                setActiveImage(src);
+                                                swiperRef.current?.slideToLoop(index);
+                                            }}
+                                        >
+                                            <div className="slide-container">
+                                                <Image
+                                                    src={src}
+                                                    width={200}
+                                                    height={200}
+                                                    alt={`base-${index}`}
+                                                    className="slide-image"
+                                                    priority
+                                                />
+                                            </div>
+                                        </SwiperSlide>
+                                    ))}
+                                </Swiper>
+                                <div className="sliderShadowRight" />
+                            </>
+                        )}
                     </div>
                 </div>
                 {isMobile ? (
@@ -107,31 +177,41 @@ export default function BaseInfo() {
                             <h3 className="baseReviewsHeader">
                                 REVIEWS <span className="reviewsCount">(12)</span>
                             </h3>
-                            <Review
-                                userName="Hanks342"
-                                userPhoto="/assets/img/base.png"
-                                rating={5}
-                                text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                            />
-                            <Review
-                                userName="Hanks342"
-                                userPhoto="/assets/img/base.png"
-                                rating={5}
-                                text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                            />
-                            <Review
-                                userName="Hanks342"
-                                userPhoto="/assets/img/base.png"
-                                rating={5}
-                                text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                            />
-                            <Review
-                                userName="Hanks342"
-                                userPhoto="/assets/img/base.png"
-                                rating={5}
-                                text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                            />
+
+                            {loading ? (
+                                Array.from({ length: 3 }).map((_, i) => (
+                                    <Skeleton key={i} className="baseReviewSkeleton" />
+                                ))
+                            ) : (
+                                <>
+                                    <Review
+                                        userName="Hanks342"
+                                        userPhoto="/assets/img/base.png"
+                                        rating={5}
+                                        text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                    />
+                                    <Review
+                                        userName="Hanks342"
+                                        userPhoto="/assets/img/base.png"
+                                        rating={5}
+                                        text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                    />
+                                    <Review
+                                        userName="Hanks342"
+                                        userPhoto="/assets/img/base.png"
+                                        rating={5}
+                                        text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                    />
+                                    <Review
+                                        userName="Hanks342"
+                                        userPhoto="/assets/img/base.png"
+                                        rating={5}
+                                        text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                    />
+                                </>
+                            )}
                         </div>
+
                         <div className="baseReviewsInput">
                             <div
                                 className={`resultsSearch reviewInput ${isFocused ? "focused" : ""}`}
@@ -195,168 +275,219 @@ export default function BaseInfo() {
                     </div>
                 )}
             </div>
-            <div className="baseInfoContainer">
-                <div className="baseInfo">
-                    <div className="baseFirstInfo">
-                        <div className="baseFirstInfoMini">
-                            <h1 className="baseName">Metal Fragments</h1>
-                            <span className="baseEntities">(846 entities)</span>
-                        </div>
-                        {isMobile ? (
-                            <div className="baseInteractMobile">
-                                <div className="baseCopy">
-                                    <span>0000HY</span>
-                                    <CopyIcon />
+            {loading ? (
+                <Skeleton className="baseInfoContainerSkeleton" />
+            ) : (
+                <div className="baseInfoContainer">
+                    <div className="baseInfo">
+                        <div className="baseFirstInfo">
+                            <div className="baseFirstInfoMini">
+                                <h1 className="baseName">Metal Fragments</h1>
+                                <span className="baseEntities">(846 entities)</span>
+                            </div>
+                            {isMobile ? (
+                                <div className="baseInteractMobile">
+                                    <button className="baseCopy" onClick={handleCopy}>
+                                        <span>{textToCopy}</span>
+                                        <div className="baseCopyIconContainer">
+                                            <div
+                                                className="baseCopyIcon"
+                                                style={{
+                                                    opacity: copied ? 0 : 1,
+                                                }}
+                                            >
+                                                <CopyIcon />
+                                            </div>
+
+                                            <div
+                                                className="baseCopyIcon"
+                                                style={{
+                                                    opacity: copied ? 1 : 0,
+                                                }}
+                                            >
+                                                <CopiedIcon />
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <div
+                                        className="resultsSettingsFavorite resultsSettingsFavoritePage"
+                                        onClick={() => setIsFavoriteActive((prev) => !prev)}
+                                    >
+                                        <FavoriteIcon
+                                            className={`favoriteIcon ${isFavoriteActive ? "active" : ""}`}
+                                        />
+                                    </div>
                                 </div>
-                                <div
-                                    className="resultsSettingsFavorite resultsSettingsFavoritePage"
-                                    onClick={() => setIsFavoriteActive((prev) => !prev)}
-                                >
-                                    <FavoriteIcon
-                                        className={`favoriteIcon ${isFavoriteActive ? "active" : ""}`}
+                            ) : (
+                                <>
+                                    <button className="baseCopy" onClick={handleCopy}>
+                                        <span>{textToCopy}</span>
+
+                                        <div className="baseCopyIconContainer">
+                                            <div
+                                                className="baseCopyIcon"
+                                                style={{
+                                                    opacity: copied ? 0 : 1,
+                                                }}
+                                            >
+                                                <CopyIcon />
+                                            </div>
+
+                                            <div
+                                                className="baseCopyIcon"
+                                                style={{
+                                                    opacity: copied ? 1 : 0,
+                                                }}
+                                            >
+                                                <CopiedIcon />
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <div
+                                        className="resultsSettingsFavorite resultsSettingsFavoritePage"
+                                        onClick={() => setIsFavoriteActive((prev) => !prev)}
+                                    >
+                                        <FavoriteIcon
+                                            className={`favoriteIcon ${isFavoriteActive ? "active" : ""}`}
+                                        />
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                        <div className="baseSecondInfo">
+                            <div className="baseUser">
+                                <div className="baseUserPhoto">
+                                    <Image
+                                        src={"/assets/img/base.png"}
+                                        width={32}
+                                        height={32}
+                                        alt="user"
                                     />
                                 </div>
+                                <span>Hanks342</span>
                             </div>
-                        ) : (
-                            <>
-                                <div className="baseCopy">
-                                    <span>0000HY</span>
-                                    <CopyIcon />
-                                </div>
-                                <div
-                                    className="resultsSettingsFavorite resultsSettingsFavoritePage"
-                                    onClick={() => setIsFavoriteActive((prev) => !prev)}
-                                >
-                                    <FavoriteIcon
-                                        className={`favoriteIcon ${isFavoriteActive ? "active" : ""}`}
-                                    />
-                                </div>
-                            </>
-                        )}
-                    </div>
-                    <div className="baseSecondInfo">
-                        <div className="baseUser">
-                            <div className="baseUserPhoto">
-                                <Image
-                                    src={"/assets/img/base.png"}
-                                    width={32}
-                                    height={32}
-                                    alt="user"
-                                />
+                            <div className="baseTags">
+                                <div className="baseTag">Duo</div>
+                                <div className="baseTag">Solo</div>
+                                <div className="baseTag">Farm</div>
                             </div>
-                            <span>Hanks342</span>
                         </div>
-                        <div className="baseTags">
-                            <div className="baseTag">Duo</div>
-                            <div className="baseTag">Solo</div>
-                            <div className="baseTag">Farm</div>
-                        </div>
+                        <p className="baseDes">
+                            Including many custom gamemodes such as a variety of FFA&apos;s,
+                            Targets, Aimbots, Arenas and Scrims, this server have everything to
+                            improve your PvP gameplay. You will also be able to compete for prizes
+                            through our leaderboards each season
+                        </p>
                     </div>
-                    <p className="baseDes">
-                        Including many custom gamemodes such as a variety of FFA&apos;s, Targets,
-                        Aimbots, Arenas and Scrims, this server have everything to improve your PvP
-                        gameplay. You will also be able to compete for prizes through our
-                        leaderboards each season
-                    </p>
-                </div>
-                <div className="baseInfoMaterials">
-                    <div className="baseInfoLine"></div>
-                    <div className="resultsSettingsType">
-                        {buttons.map((btn) => (
-                            <button
-                                key={btn}
-                                className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
-                                onClick={() => setActiveBtn(btn)}
-                            >
-                                {btn}
-                            </button>
-                        ))}
-                    </div>
-                    <div className="baseMaterialsContainer">
-                        <div className="baseMaterialsContainerMini">
-                            {materialsLeft.map((material, index) => (
-                                <div
-                                    key={index}
-                                    className="filterMaterialContent baseMaterialContent"
+                    <div className="baseInfoMaterials">
+                        <div className="baseInfoLine"></div>
+                        <div className="resultsSettingsType">
+                            {buttons.map((btn) => (
+                                <button
+                                    key={btn}
+                                    className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
+                                    onClick={() => setActiveBtn(btn)}
                                 >
-                                    <div className="baseMaterialContentLeft">
-                                        <div className="filterMaterial">
-                                            <Image
-                                                src={material.imgSrc}
-                                                width={32}
-                                                height={32}
-                                                alt={material.name}
-                                                className="filterImg"
-                                            />
-                                        </div>
-                                        <span className="filterName">{material.name}</span>
-                                    </div>
-
-                                    <span className="filterName baseMaterialQuantity">
-                                        {material.quantity}
-                                    </span>
-                                </div>
+                                    {btn}
+                                </button>
                             ))}
                         </div>
-                        <div className="baseMaterialsContainerMini">
-                            {materialsRight.map((material, index) => (
-                                <div
-                                    key={index}
-                                    className="filterMaterialContent baseMaterialContent"
-                                >
-                                    <div className="baseMaterialContentLeft">
-                                        <div className="filterMaterial">
-                                            <Image
-                                                src={material.imgSrc}
-                                                width={32}
-                                                height={32}
-                                                alt={material.name}
-                                                className="filterImg"
-                                            />
+                        <div className="baseMaterialsContainer">
+                            <div className="baseMaterialsContainerMini">
+                                {materialsLeft.map((material, index) => (
+                                    <div
+                                        key={index}
+                                        className="filterMaterialContent baseMaterialContent"
+                                    >
+                                        <div className="baseMaterialContentLeft">
+                                            <div className="filterMaterial">
+                                                <Image
+                                                    src={material.imgSrc}
+                                                    width={32}
+                                                    height={32}
+                                                    alt={material.name}
+                                                    className="filterImg"
+                                                />
+                                            </div>
+                                            <span className="filterName">{material.name}</span>
                                         </div>
-                                        <span className="filterName">{material.name}</span>
-                                    </div>
 
-                                    <span className="filterName baseMaterialQuantity">
-                                        {material.quantity}
-                                    </span>
-                                </div>
-                            ))}
+                                        <span className="filterName baseMaterialQuantity">
+                                            {material.quantity}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="baseMaterialsContainerMini">
+                                {materialsRight.map((material, index) => (
+                                    <div
+                                        key={index}
+                                        className="filterMaterialContent baseMaterialContent"
+                                    >
+                                        <div className="baseMaterialContentLeft">
+                                            <div className="filterMaterial">
+                                                <Image
+                                                    src={material.imgSrc}
+                                                    width={32}
+                                                    height={32}
+                                                    alt={material.name}
+                                                    className="filterImg"
+                                                />
+                                            </div>
+                                            <span className="filterName">{material.name}</span>
+                                        </div>
+
+                                        <span className="filterName baseMaterialQuantity">
+                                            {material.quantity}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            )}
             {isMobile ? (
                 <div className="baseReviewsContainer">
                     <div className="baseReviews">
                         <h3 className="baseReviewsHeader">
                             REVIEWS <span className="reviewsCount">(12)</span>
                         </h3>
-                        <Review
-                            userName="Hanks342"
-                            userPhoto="/assets/img/base.png"
-                            rating={5}
-                            text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                        />
-                        <Review
-                            userName="Hanks342"
-                            userPhoto="/assets/img/base.png"
-                            rating={5}
-                            text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                        />
-                        <Review
-                            userName="Hanks342"
-                            userPhoto="/assets/img/base.png"
-                            rating={5}
-                            text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                        />
-                        <Review
-                            userName="Hanks342"
-                            userPhoto="/assets/img/base.png"
-                            rating={5}
-                            text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
-                        />
+
+                        {loading ? (
+                            Array.from({ length: 3 }).map((_, i) => (
+                                <Skeleton key={i} className="baseReviewSkeleton" />
+                            ))
+                        ) : (
+                            <>
+                                <Review
+                                    userName="Hanks342"
+                                    userPhoto="/assets/img/base.png"
+                                    rating={5}
+                                    text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                />
+                                <Review
+                                    userName="Hanks342"
+                                    userPhoto="/assets/img/base.png"
+                                    rating={5}
+                                    text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                />
+                                <Review
+                                    userName="Hanks342"
+                                    userPhoto="/assets/img/base.png"
+                                    rating={5}
+                                    text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                />
+                                <Review
+                                    userName="Hanks342"
+                                    userPhoto="/assets/img/base.png"
+                                    rating={5}
+                                    text="Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season"
+                                />
+                            </>
+                        )}
                     </div>
+
                     <div className="baseReviewsInput">
                         <div
                             className={`resultsSearch reviewInput ${isFocused ? "focused" : ""}`}

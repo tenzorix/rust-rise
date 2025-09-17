@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { handleErrorToast, handleSuccessToast } from "@/utils/toasts";
+
 import ArrowDownIcon from "~/arrowDown";
 import CheckIcon from "~/check";
 import CloseIcon from "~/close";
@@ -262,6 +264,20 @@ function BuyPopup({
     const [selectedBuyFor, setSelectedBuyFor] = useState("myself");
     if (!item) return null;
 
+    const handleBuy = async () => {
+        try {
+            const isOk = Math.random() > 0.75;
+            if (!isOk) throw new Error("Purchase failed");
+
+            handleSuccessToast(`You successfully bought ${item.name}!`);
+            onClose();
+        } catch (err) {
+            handleErrorToast("Failed to complete purchase. Please try again later.");
+            console.error(err);
+        }
+    };
+    if (!item) return null;
+
     return (
         <div
             className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
@@ -393,8 +409,8 @@ function BuyPopup({
                         </div>
                     </label>
                 </div>
-                <button className="buyPopupBtn" onClick={onClose}>
-                    Buy ({item.price} credits)
+                <button className="buyPopupBtn" onClick={handleBuy}>
+                    <span>Buy ({item.price} credits)</span>
                 </button>
             </div>
         </div>
@@ -670,6 +686,29 @@ const storeData: {
     },
     { id: "29", imageSrc: "/assets/img/items/item-7.png", price: 59, name: "Hoodie" },
     { id: "30", imageSrc: "/assets/img/items/item-1.png", price: 25, name: "Belt" },
+    {
+        id: "31",
+        imageSrc: "/assets/img/items/item-3.png",
+        price: 49,
+        name: "Cap",
+        color: "#7EC9FF",
+    },
+    { id: "32", imageSrc: "/assets/img/items/item-4.png", price: 120, name: "Jacket" },
+    {
+        id: "33",
+        imageSrc: "/assets/img/items/item-5.png",
+        price: 37,
+        name: "Sneakers",
+        color: "#7EC9FF",
+    },
+    {
+        id: "34",
+        imageSrc: "/assets/img/items/item-6.png",
+        price: 18,
+        name: "Socks",
+        color: "#FF2C5E",
+    },
+    { id: "35", imageSrc: "/assets/img/items/item-7.png", price: 59, name: "Hoodie" },
 ];
 const storeRanksData: {
     id: string;

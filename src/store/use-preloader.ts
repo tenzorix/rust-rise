@@ -6,6 +6,6 @@ interface PreloaderState {
 }
 
 export const usePreloader = create<PreloaderState>((set) => ({
-    isLoaded: false,
+    isLoaded: true,
     setLoaded: (value) => set({ isLoaded: value }),
 }));

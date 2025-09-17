@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import Base from "./base";
+import { Skeleton } from "./skeleton";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -223,60 +224,81 @@ function TradeLink() {
     );
 }
 function Notification() {
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <div className="notificationContainer">
             <h2 className="profileHeader">NOTIFICATIONS</h2>
-            <div className="notifications">
-                <div className="notificationsType">
-                    <span>Unread</span>
-                    <div className="notificationsTypeUnreadLine"></div>
-                </div>
-                {unreadMessages.map((n) => (
-                    <div key={n.id} className="notificationMessageUnreadContainer">
-                        <div className="notificationMessageContainer">
-                            <div className="notificationMessageMiniContainer">
-                                <h4 className="notificationMessageHeader">{n.title}</h4>
-                                <span>{n.date}</span>
-                            </div>
-                            <p className="notificationMessageText">{n.text}</p>
+            {loading ? (
+                Array.from({ length: 2 }).map((_, i) => (
+                    <Skeleton key={i} className="notificationsSkeleton" />
+                ))
+            ) : (
+                <>
+                    <div className="notifications">
+                        <div className="notificationsType">
+                            <span>Unread</span>
+                            <div className="notificationsTypeUnreadLine"></div>
                         </div>
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="12"
-                            height="13"
-                            viewBox="0 0 12 13"
-                            fill="none"
-                        >
-                            <circle cx="6" cy="6.5" r="6" fill="#ED335C" />
-                        </svg>
-                    </div>
-                ))}
-            </div>
-            <div className="notifications">
-                <div className="notificationsType">
-                    <span>Old</span>
-                    <div className="notificationsTypeUnreadLine typeOldLine"></div>
-                </div>
-                {oldMessages.map((n) => (
-                    <div
-                        key={n.id}
-                        className="notificationMessageUnreadContainer notificationMessageOldContainer"
-                    >
-                        <div className="notificationMessageContainer">
-                            <div className="notificationMessageMiniContainer">
-                                <h4 className="notificationMessageHeader">{n.title}</h4>
-                                <span>{n.date}</span>
+                        {unreadMessages.map((n) => (
+                            <div key={n.id} className="notificationMessageUnreadContainer">
+                                <div className="notificationMessageContainer">
+                                    <div className="notificationMessageMiniContainer">
+                                        <h4 className="notificationMessageHeader">{n.title}</h4>
+                                        <span>{n.date}</span>
+                                    </div>
+                                    <p className="notificationMessageText">{n.text}</p>
+                                </div>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="12"
+                                    height="13"
+                                    viewBox="0 0 12 13"
+                                    fill="none"
+                                >
+                                    <circle cx="6" cy="6.5" r="6" fill="#ED335C" />
+                                </svg>
                             </div>
-                            <p className="notificationMessageText">{n.text}</p>
-                        </div>
+                        ))}
                     </div>
-                ))}
-            </div>
+                    <div className="notifications">
+                        <div className="notificationsType">
+                            <span>Old</span>
+                            <div className="notificationsTypeUnreadLine typeOldLine"></div>
+                        </div>
+                        {oldMessages.map((n) => (
+                            <div
+                                key={n.id}
+                                className="notificationMessageUnreadContainer notificationMessageOldContainer"
+                            >
+                                <div className="notificationMessageContainer">
+                                    <div className="notificationMessageMiniContainer">
+                                        <h4 className="notificationMessageHeader">{n.title}</h4>
+                                        <span>{n.date}</span>
+                                    </div>
+                                    <p className="notificationMessageText">{n.text}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </>
+            )}
         </div>
     );
 }
 function Transaction() {
     const [isOpen, setIsOpen] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
@@ -335,49 +357,59 @@ function Transaction() {
                     </div>
                 </div>
 
-                {transactionData.map((transaction) => (
-                    <div
-                        className="leaderboardResultsStatsContainer transactionMobile"
-                        key={transaction.id}
-                    >
-                        <div className="leaderboardResultsNum">{transaction.id}</div>
-                        <div className="leaderboardResultsStats transactionItem transactionMobile transactionsMobileMiniContainer">
-                            <div className="transactionItemContainer">
-                                <div className="transactionItemImgContainer">
-                                    <Image
-                                        src={"/assets/img/gems/gem-1.png"}
-                                        width={100}
-                                        height={100}
-                                        alt="gem"
-                                        className="transactionItemImg"
-                                    />
-                                    <Image
-                                        src={"/assets/img/gems/gemBack.png"}
-                                        width={100}
-                                        height={100}
-                                        alt="gem"
-                                        className="transactionItemImgBack"
-                                    />
-                                </div>
-                                <span className="transactionItemText">
-                                    {transaction.itemPrice} Rises
-                                </span>
-                            </div>
-                            <div className="transactionItemContainer transactionItemContainer2 transactionItemContainerMobile1">
-                                $ {transaction.price}
-                            </div>
-                            <div className="transactionItemContainer transactionItemContainer2 transactionItemContainerMobile2">
-                                {transaction.time}
-                            </div>
-                        </div>
-                    </div>
-                ))}
+                {loading
+                    ? Array.from({ length: 12 }).map((_, i) => (
+                          <Skeleton key={i} className="transactionSkeleton" />
+                      ))
+                    : transactionData.map((transaction) => (
+                          <div
+                              className="leaderboardResultsStatsContainer transactionMobile"
+                              key={transaction.id}
+                          >
+                              <div className="leaderboardResultsNum">{transaction.id}</div>
+                              <div className="leaderboardResultsStats transactionItem transactionMobile transactionsMobileMiniContainer">
+                                  <div className="transactionItemContainer">
+                                      <div className="transactionItemImgContainer">
+                                          <Image
+                                              src={"/assets/img/gems/gem-1.png"}
+                                              width={100}
+                                              height={100}
+                                              alt="gem"
+                                              className="transactionItemImg"
+                                          />
+                                          <Image
+                                              src={"/assets/img/gems/gemBack.png"}
+                                              width={100}
+                                              height={100}
+                                              alt="gem"
+                                              className="transactionItemImgBack"
+                                          />
+                                      </div>
+                                      <span className="transactionItemText">
+                                          {transaction.itemPrice} Rises
+                                      </span>
+                                  </div>
+                                  <div className="transactionItemContainer transactionItemContainer2 transactionItemContainerMobile1">
+                                      $ {transaction.price}
+                                  </div>
+                                  <div className="transactionItemContainer transactionItemContainer2 transactionItemContainerMobile2">
+                                      {transaction.time}
+                                  </div>
+                              </div>
+                          </div>
+                      ))}
             </div>
         </div>
     );
 }
 function Purchases({ isMobile }: { isMobile: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
@@ -421,96 +453,104 @@ function Purchases({ isMobile }: { isMobile: boolean }) {
                 </div>
             </div>
             {isMobile ? (
-                purchasesData.map((purchase) => (
-                    <div className="purchaseContainerMobile" key={purchase.id}>
-                        <div className="purchaseMobileItem">
-                            <div className="transactionItemImgContainer purchaseItemImgContainer">
-                                <Image
-                                    src={purchase.item.img}
-                                    width={100}
-                                    height={100}
-                                    alt="item"
-                                    className="transactionItemImg purchaseItemImg"
-                                />
-                            </div>
-                            <span className="transactionItemText">{purchase.item.name}</span>
-                        </div>
-                        <div className="purchaseMobileItemInfoContainer">
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Gamemode</span>
-                                <span className="purchaseMobileItemInfoText">
-                                    {purchase.gamemode}
-                                </span>
-                            </div>
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Price</span>
-                                <div className="purchaseMobileItemInfoText">
-                                    <div className="transactionItemImgContainer purchaseGemImgContainer purchaseGemImgContainerMobile">
-                                        <Image
-                                            src={"/assets/img/gems/gem-1.png"}
-                                            width={100}
-                                            height={100}
-                                            alt="gem"
-                                            className="transactionItemImg"
-                                        />
-                                        <Image
-                                            src={"/assets/img/gems/gemBack.png"}
-                                            width={100}
-                                            height={100}
-                                            alt="gem"
-                                            className="transactionItemImgBack"
-                                        />
-                                    </div>
-                                    <span>{purchase.price} </span>
+                loading ? (
+                    Array.from({ length: 12 }).map((_, i) => (
+                        <Skeleton key={i} className="transactionMobileSkeleton" />
+                    ))
+                ) : (
+                    purchasesData.map((purchase) => (
+                        <div className="purchaseContainerMobile" key={purchase.id}>
+                            <div className="purchaseMobileItem">
+                                <div className="transactionItemImgContainer purchaseItemImgContainer">
+                                    <Image
+                                        src={purchase.item.img}
+                                        width={100}
+                                        height={100}
+                                        alt="item"
+                                        className="transactionItemImg purchaseItemImg"
+                                    />
                                 </div>
+                                <span className="transactionItemText">{purchase.item.name}</span>
                             </div>
-                        </div>
-                        <div className="purchaseMobileItemInfoContainer">
-                            <div className="transactionItemContainer transactionItemContainer2">
+                            <div className="purchaseMobileItemInfoContainer">
                                 <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">Recipient</span>
-                                    <div className="baseUser purchaseUserMobile">
-                                        <div className="baseUserPhoto">
-                                            <Image
-                                                src={purchase.recipient.img}
-                                                width={32}
-                                                height={32}
-                                                alt={purchase.recipient.name}
-                                            />
-                                        </div>
-                                        <span>{purchase.recipient.name}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="transactionItemContainer transactionItemContainer2">
-                                <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">Buyer</span>
-                                    <div className="baseUser purchaseUserMobile">
-                                        <div className="baseUserPhoto">
-                                            <Image
-                                                src={purchase.buyer.img}
-                                                width={32}
-                                                height={32}
-                                                alt={purchase.buyer.name}
-                                            />
-                                        </div>
-                                        <span>{purchase.buyer.name}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="purchaseMobileItemInfoContainer">
-                            <div className="transactionItemContainer transactionItemContainer2">
-                                <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">Time</span>
+                                    <span className="purchaseMobileItemInfoHeader">Gamemode</span>
                                     <span className="purchaseMobileItemInfoText">
-                                        {purchase.time}
+                                        {purchase.gamemode}
                                     </span>
                                 </div>
+                                <div className="purchaseMobileItemInfo">
+                                    <span className="purchaseMobileItemInfoHeader">Price</span>
+                                    <div className="purchaseMobileItemInfoText">
+                                        <div className="transactionItemImgContainer purchaseGemImgContainer purchaseGemImgContainerMobile">
+                                            <Image
+                                                src={"/assets/img/gems/gem-1.png"}
+                                                width={100}
+                                                height={100}
+                                                alt="gem"
+                                                className="transactionItemImg"
+                                            />
+                                            <Image
+                                                src={"/assets/img/gems/gemBack.png"}
+                                                width={100}
+                                                height={100}
+                                                alt="gem"
+                                                className="transactionItemImgBack"
+                                            />
+                                        </div>
+                                        <span>{purchase.price} </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="purchaseMobileItemInfoContainer">
+                                <div className="transactionItemContainer transactionItemContainer2">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">
+                                            Recipient
+                                        </span>
+                                        <div className="baseUser purchaseUserMobile">
+                                            <div className="baseUserPhoto">
+                                                <Image
+                                                    src={purchase.recipient.img}
+                                                    width={32}
+                                                    height={32}
+                                                    alt={purchase.recipient.name}
+                                                />
+                                            </div>
+                                            <span>{purchase.recipient.name}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="transactionItemContainer transactionItemContainer2">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">Buyer</span>
+                                        <div className="baseUser purchaseUserMobile">
+                                            <div className="baseUserPhoto">
+                                                <Image
+                                                    src={purchase.buyer.img}
+                                                    width={32}
+                                                    height={32}
+                                                    alt={purchase.buyer.name}
+                                                />
+                                            </div>
+                                            <span>{purchase.buyer.name}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="purchaseMobileItemInfoContainer">
+                                <div className="transactionItemContainer transactionItemContainer2">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">Time</span>
+                                        <span className="purchaseMobileItemInfoText">
+                                            {purchase.time}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ))
+                    ))
+                )
             ) : (
                 <>
                     <div className="leaderboardResults">
@@ -527,81 +567,87 @@ function Purchases({ isMobile }: { isMobile: boolean }) {
                                 <div className="leaderboardResultsStat">TIME</div>
                             </div>
                         </div>
-
-                        {purchasesData.map((purchase) => (
-                            <div className="leaderboardResultsStatsContainer" key={purchase.id}>
-                                <div className="leaderboardResultsNum">{purchase.id}</div>
-                                <div className="leaderboardResultsStats purchaseItem">
-                                    <div className="transactionItemContainer purchaseResultsStat">
-                                        <div className="transactionItemImgContainer purchaseItemImgContainer">
-                                            <Image
-                                                src={purchase.item.img}
-                                                width={100}
-                                                height={100}
-                                                alt="item"
-                                                className="transactionItemImg purchaseItemImg"
-                                            />
-                                        </div>
-                                        <span className="transactionItemText">
-                                            {purchase.item.name}
-                                        </span>
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        {purchase.gamemode}
-                                    </div>
-                                    <div className="transactionItemContainer purchaseItemContainer">
-                                        <div className="transactionItemImgContainer purchaseGemImgContainer">
-                                            <Image
-                                                src={"/assets/img/gems/gem-1.png"}
-                                                width={100}
-                                                height={100}
-                                                alt="gem"
-                                                className="transactionItemImg"
-                                            />
-                                            <Image
-                                                src={"/assets/img/gems/gemBack.png"}
-                                                width={100}
-                                                height={100}
-                                                alt="gem"
-                                                className="transactionItemImgBack"
-                                            />
-                                        </div>
-                                        <span className="transactionItemText">
-                                            {purchase.price}
-                                        </span>
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        <div className="baseUser">
-                                            <div className="baseUserPhoto">
-                                                <Image
-                                                    src={purchase.recipient.img}
-                                                    width={32}
-                                                    height={32}
-                                                    alt={purchase.recipient.name}
-                                                />
-                                            </div>
-                                            <span>{purchase.recipient.name}</span>
-                                        </div>
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        <div className="baseUser">
-                                            <div className="baseUserPhoto">
-                                                <Image
-                                                    src={purchase.buyer.img}
-                                                    width={32}
-                                                    height={32}
-                                                    alt={purchase.buyer.name}
-                                                />
-                                            </div>
-                                            <span>{purchase.buyer.name}</span>
-                                        </div>
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        {purchase.time}
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+                        {loading
+                            ? Array.from({ length: 12 }).map((_, i) => (
+                                  <Skeleton key={i} className="transactionSkeleton" />
+                              ))
+                            : purchasesData.map((purchase) => (
+                                  <div
+                                      className="leaderboardResultsStatsContainer"
+                                      key={purchase.id}
+                                  >
+                                      <div className="leaderboardResultsNum">{purchase.id}</div>
+                                      <div className="leaderboardResultsStats purchaseItem">
+                                          <div className="transactionItemContainer purchaseResultsStat">
+                                              <div className="transactionItemImgContainer purchaseItemImgContainer">
+                                                  <Image
+                                                      src={purchase.item.img}
+                                                      width={100}
+                                                      height={100}
+                                                      alt="item"
+                                                      className="transactionItemImg purchaseItemImg"
+                                                  />
+                                              </div>
+                                              <span className="transactionItemText">
+                                                  {purchase.item.name}
+                                              </span>
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              {purchase.gamemode}
+                                          </div>
+                                          <div className="transactionItemContainer purchaseItemContainer">
+                                              <div className="transactionItemImgContainer purchaseGemImgContainer">
+                                                  <Image
+                                                      src={"/assets/img/gems/gem-1.png"}
+                                                      width={100}
+                                                      height={100}
+                                                      alt="gem"
+                                                      className="transactionItemImg"
+                                                  />
+                                                  <Image
+                                                      src={"/assets/img/gems/gemBack.png"}
+                                                      width={100}
+                                                      height={100}
+                                                      alt="gem"
+                                                      className="transactionItemImgBack"
+                                                  />
+                                              </div>
+                                              <span className="transactionItemText">
+                                                  {purchase.price}
+                                              </span>
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              <div className="baseUser">
+                                                  <div className="baseUserPhoto">
+                                                      <Image
+                                                          src={purchase.recipient.img}
+                                                          width={32}
+                                                          height={32}
+                                                          alt={purchase.recipient.name}
+                                                      />
+                                                  </div>
+                                                  <span>{purchase.recipient.name}</span>
+                                              </div>
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              <div className="baseUser">
+                                                  <div className="baseUserPhoto">
+                                                      <Image
+                                                          src={purchase.buyer.img}
+                                                          width={32}
+                                                          height={32}
+                                                          alt={purchase.buyer.name}
+                                                      />
+                                                  </div>
+                                                  <span>{purchase.buyer.name}</span>
+                                              </div>
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              {purchase.time}
+                                          </div>
+                                      </div>
+                                  </div>
+                              ))}
                     </div>
                 </>
             )}
@@ -613,6 +659,12 @@ function Submission({ isMobile }: { isMobile: boolean }) {
     const [activeBtn, setActiveBtn] = useState<string>("Job Application");
     const [applicationPopupOpen, setApplicationPopupOpen] = useState(false);
     const buttons = ["Job Application", "Staff Application"];
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
@@ -670,6 +722,137 @@ function Submission({ isMobile }: { isMobile: boolean }) {
             </div>
             {activeBtn === "Job Application" ? (
                 isMobile ? (
+                    loading ? (
+                        Array.from({ length: 12 }).map((_, i) => (
+                            <Skeleton key={i} className="transactionMobileSkeleton" />
+                        ))
+                    ) : (
+                        jobApplicationData.map((application) => (
+                            <div
+                                className="purchaseContainerMobile submissionContainerMobile"
+                                key={application.id}
+                            >
+                                <div className="purchaseMobileItemInfoContainer">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">
+                                            Job position
+                                        </span>
+                                        <span className="purchaseMobileItemInfoText">
+                                            {application.jobPosition}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="purchaseMobileItemInfoContainer">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">
+                                            Steam Account
+                                        </span>
+                                        <span className="purchaseMobileItemInfoText">
+                                            {application.steamAccount}
+                                        </span>
+                                    </div>
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">
+                                            Discord Name/ID
+                                        </span>
+                                        <span className="purchaseMobileItemInfoText">
+                                            {application.discordName}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="purchaseMobileItemInfoContainer">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">
+                                            Experience/Portfolio
+                                        </span>
+                                        <span className="purchaseMobileItemInfoText purchaseMobileItemInfoTextSlice">
+                                            {application.experience}
+                                        </span>
+                                    </div>
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">
+                                            Availability
+                                        </span>
+                                        <span className="purchaseMobileItemInfoText">
+                                            {application.availability}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="purchaseMobileItemInfoContainer">
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">Status</span>
+                                        <span className="purchaseMobileItemInfoText submissionStatusRejected">
+                                            {application.status}
+                                        </span>
+                                    </div>
+                                    <div className="purchaseMobileItemInfo">
+                                        <span className="purchaseMobileItemInfoHeader">Time</span>
+                                        <span className="purchaseMobileItemInfoText">
+                                            {application.time}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    )
+                ) : (
+                    <div className="leaderboardResults">
+                        <div className="leaderboardResultsStatsContainer">
+                            <div className="leaderboardResultsNum">#</div>
+                            <div className="leaderboardResultsStatsNames">
+                                <div className="leaderboardResultsStat">JOB POSITION</div>
+                                <div className="leaderboardResultsStat">STEAM ACCOUNT</div>
+                                <div className="leaderboardResultsStat">DISCORD NAME/ID</div>
+                                <div className="leaderboardResultsStat">EXPERIENCE</div>
+                                <div className="leaderboardResultsStat">AVAILABILITY</div>
+                                <div className="leaderboardResultsStat">STATUS</div>
+                                <div className="leaderboardResultsStat">TIME</div>
+                            </div>
+                        </div>
+
+                        {loading
+                            ? Array.from({ length: 12 }).map((_, i) => (
+                                  <Skeleton key={i} className="transactionSkeleton" />
+                              ))
+                            : jobApplicationData.map((application) => (
+                                  <div
+                                      className="leaderboardResultsStatsContainer"
+                                      key={application.id}
+                                  >
+                                      <div className="leaderboardResultsNum">{application.id}</div>
+                                      <div className="leaderboardResultsStats">
+                                          <div className="transactionItemContainer">
+                                              {application.jobPosition}
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              {application.steamAccount}
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              {application.discordName}
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2 transactionItemContainerSlice">
+                                              {application.experience}
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              {application.availability}
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2 submissionStatusRejected">
+                                              {application.status}
+                                          </div>
+                                          <div className="transactionItemContainer transactionItemContainer2">
+                                              {application.time}
+                                          </div>
+                                      </div>
+                                  </div>
+                              ))}
+                    </div>
+                )
+            ) : isMobile ? (
+                loading ? (
+                    Array.from({ length: 12 }).map((_, i) => (
+                        <Skeleton key={i} className="transactionMobileSkeleton" />
+                    ))
+                ) : (
                     jobApplicationData.map((application) => (
                         <div
                             className="purchaseContainerMobile submissionContainerMobile"
@@ -687,42 +870,6 @@ function Submission({ isMobile }: { isMobile: boolean }) {
                             </div>
                             <div className="purchaseMobileItemInfoContainer">
                                 <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">
-                                        Steam Account
-                                    </span>
-                                    <span className="purchaseMobileItemInfoText">
-                                        {application.steamAccount}
-                                    </span>
-                                </div>
-                                <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">
-                                        Discord Name/ID
-                                    </span>
-                                    <span className="purchaseMobileItemInfoText">
-                                        {application.discordName}
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="purchaseMobileItemInfoContainer">
-                                <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">
-                                        Experience/Portfolio
-                                    </span>
-                                    <span className="purchaseMobileItemInfoText purchaseMobileItemInfoTextSlice">
-                                        {application.experience}
-                                    </span>
-                                </div>
-                                <div className="purchaseMobileItemInfo">
-                                    <span className="purchaseMobileItemInfoHeader">
-                                        Availability
-                                    </span>
-                                    <span className="purchaseMobileItemInfoText">
-                                        {application.availability}
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="purchaseMobileItemInfoContainer">
-                                <div className="purchaseMobileItemInfo">
                                     <span className="purchaseMobileItemInfoHeader">Status</span>
                                     <span className="purchaseMobileItemInfoText submissionStatusRejected">
                                         {application.status}
@@ -735,89 +882,15 @@ function Submission({ isMobile }: { isMobile: boolean }) {
                                     </span>
                                 </div>
                             </div>
+                            <button
+                                className="submissionLink submissionLinkMobile"
+                                onClick={() => setApplicationPopupOpen(true)}
+                            >
+                                <SliderArrowIcon className="baseIconSize" />
+                            </button>
                         </div>
                     ))
-                ) : (
-                    <div className="leaderboardResults">
-                        <div className="leaderboardResultsStatsContainer">
-                            <div className="leaderboardResultsNum">#</div>
-                            <div className="leaderboardResultsStatsNames">
-                                <div className="leaderboardResultsStat">JOB POSITION</div>
-                                <div className="leaderboardResultsStat">STEAM ACCOUNT</div>
-                                <div className="leaderboardResultsStat">DISCORD NAME/ID</div>
-                                <div className="leaderboardResultsStat">EXPERIENCE</div>
-                                <div className="leaderboardResultsStat">AVAILABILITY</div>
-                                <div className="leaderboardResultsStat">STATUS</div>
-                                <div className="leaderboardResultsStat">TIME</div>
-                            </div>
-                        </div>
-
-                        {jobApplicationData.map((application) => (
-                            <div className="leaderboardResultsStatsContainer" key={application.id}>
-                                <div className="leaderboardResultsNum">{application.id}</div>
-                                <div className="leaderboardResultsStats">
-                                    <div className="transactionItemContainer">
-                                        {application.jobPosition}
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        {application.steamAccount}
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        {application.discordName}
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2 transactionItemContainerSlice">
-                                        {application.experience}
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        {application.availability}
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2 submissionStatusRejected">
-                                        {application.status}
-                                    </div>
-                                    <div className="transactionItemContainer transactionItemContainer2">
-                                        {application.time}
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
                 )
-            ) : isMobile ? (
-                jobApplicationData.map((application) => (
-                    <div
-                        className="purchaseContainerMobile submissionContainerMobile"
-                        key={application.id}
-                    >
-                        <div className="purchaseMobileItemInfoContainer">
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Job position</span>
-                                <span className="purchaseMobileItemInfoText">
-                                    {application.jobPosition}
-                                </span>
-                            </div>
-                        </div>
-                        <div className="purchaseMobileItemInfoContainer">
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Status</span>
-                                <span className="purchaseMobileItemInfoText submissionStatusRejected">
-                                    {application.status}
-                                </span>
-                            </div>
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Time</span>
-                                <span className="purchaseMobileItemInfoText">
-                                    {application.time}
-                                </span>
-                            </div>
-                        </div>
-                        <button
-                            className="submissionLink submissionLinkMobile"
-                            onClick={() => setApplicationPopupOpen(true)}
-                        >
-                            <SliderArrowIcon className="baseIconSize" />
-                        </button>
-                    </div>
-                ))
             ) : (
                 <div className="leaderboardResults">
                     <div className="leaderboardResultsStatsContainer">
@@ -835,28 +908,35 @@ function Submission({ isMobile }: { isMobile: boolean }) {
                         </div>
                     </div>
 
-                    {staffApplicationData.map((application) => (
-                        <div className="leaderboardResultsStatsContainer" key={application.id}>
-                            <div className="leaderboardResultsNum">{application.id}</div>
-                            <div className="leaderboardResultsStats">
-                                <div className="transactionItemContainer">
-                                    Application #{application.number}
-                                </div>
-                                <div className="transactionItemContainer transactionItemContainer2 submissionStatusRejected">
-                                    {application.status}
-                                </div>
-                                <div className="transactionItemContainer transactionItemContainer2">
-                                    {application.time}
-                                </div>
-                                <button
-                                    className="submissionLink"
-                                    onClick={() => setApplicationPopupOpen(true)}
-                                >
-                                    <SliderArrowIcon className="baseIconSize" />
-                                </button>
-                            </div>
-                        </div>
-                    ))}
+                    {loading
+                        ? Array.from({ length: 12 }).map((_, i) => (
+                              <Skeleton key={i} className="transactionSkeleton" />
+                          ))
+                        : staffApplicationData.map((application) => (
+                              <div
+                                  className="leaderboardResultsStatsContainer"
+                                  key={application.id}
+                              >
+                                  <div className="leaderboardResultsNum">{application.id}</div>
+                                  <div className="leaderboardResultsStats">
+                                      <div className="transactionItemContainer">
+                                          Application #{application.number}
+                                      </div>
+                                      <div className="transactionItemContainer transactionItemContainer2 submissionStatusRejected">
+                                          {application.status}
+                                      </div>
+                                      <div className="transactionItemContainer transactionItemContainer2">
+                                          {application.time}
+                                      </div>
+                                      <button
+                                          className="submissionLink"
+                                          onClick={() => setApplicationPopupOpen(true)}
+                                      >
+                                          <SliderArrowIcon className="baseIconSize" />
+                                      </button>
+                                  </div>
+                              </div>
+                          ))}
                 </div>
             )}
 
@@ -1036,6 +1116,12 @@ function Subscriptions() {
 function Sessions({ isMobile }: { isMobile: boolean }) {
     const [popupOpen, setPopupOpen] = useState(false);
     const [popupText, setPopupText] = useState("");
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
 
     const openPopup = (text: string) => {
         setPopupText(text);
@@ -1060,48 +1146,62 @@ function Sessions({ isMobile }: { isMobile: boolean }) {
                 <div className="currentSession">Current session</div>
                 {sessionsData.map((session) =>
                     isMobile ? (
-                        <div
-                            key={session.id}
-                            className={`leaderboardResultsStats sessionItem ${session.current === true ? "sessionItemCurrent" : ""}`}
-                        >
-                            <div className="transactionItemContainer">
-                                <div className="sessionItemImg">{session.device.img}</div>
-                                <div className="sessionItemContentDevice">
-                                    <span className="sessionItemDevice">{session.device.os}</span>
-                                    <span className="sessionItemIp">{session.device.ip}</span>
+                        loading ? (
+                            Array.from({ length: 12 }).map((_, i) => (
+                                <Skeleton key={i} className="transactionMobileSkeleton" />
+                            ))
+                        ) : (
+                            <div
+                                key={session.id}
+                                className={`leaderboardResultsStats sessionItem ${session.current === true ? "sessionItemCurrent" : ""}`}
+                            >
+                                <div className="transactionItemContainer">
+                                    <div className="sessionItemImg">{session.device.img}</div>
+                                    <div className="sessionItemContentDevice">
+                                        <span className="sessionItemDevice">
+                                            {session.device.os}
+                                        </span>
+                                        <span className="sessionItemIp">{session.device.ip}</span>
+                                    </div>
                                 </div>
+                                <div className="purchaseMobileItemInfo">
+                                    <span className="purchaseMobileItemInfoHeader">Browser</span>
+                                    <span className="purchaseMobileItemInfoText">
+                                        {session.browser}
+                                    </span>
+                                </div>
+                                <div className="purchaseMobileItemInfo">
+                                    <span className="purchaseMobileItemInfoHeader">Location:</span>
+                                    <span className="purchaseMobileItemInfoText">
+                                        {session.location}
+                                    </span>
+                                </div>
+                                <div className="purchaseMobileItemInfo">
+                                    <span className="purchaseMobileItemInfoHeader">
+                                        Last active:
+                                    </span>
+                                    <span className="purchaseMobileItemInfoText">
+                                        {session.lastActive}
+                                    </span>
+                                </div>
+                                {session.current === true ? (
+                                    ""
+                                ) : (
+                                    <button
+                                        className="sessionTerminateBtn"
+                                        onClick={() =>
+                                            openPopup(`Are you sure you want to end this sessions?`)
+                                        }
+                                    >
+                                        <TerminateIcon className="baseIconSize" />
+                                    </button>
+                                )}
                             </div>
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Browser</span>
-                                <span className="purchaseMobileItemInfoText">
-                                    {session.browser}
-                                </span>
-                            </div>
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Location:</span>
-                                <span className="purchaseMobileItemInfoText">
-                                    {session.location}
-                                </span>
-                            </div>
-                            <div className="purchaseMobileItemInfo">
-                                <span className="purchaseMobileItemInfoHeader">Last active:</span>
-                                <span className="purchaseMobileItemInfoText">
-                                    {session.lastActive}
-                                </span>
-                            </div>
-                            {session.current === true ? (
-                                ""
-                            ) : (
-                                <button
-                                    className="sessionTerminateBtn"
-                                    onClick={() =>
-                                        openPopup(`Are you sure you want to end this sessions?`)
-                                    }
-                                >
-                                    <TerminateIcon className="baseIconSize" />
-                                </button>
-                            )}
-                        </div>
+                        )
+                    ) : loading ? (
+                        Array.from({ length: 1 }).map((_, i) => (
+                            <Skeleton key={i} className="transactionSkeleton" />
+                        ))
                     ) : (
                         <div className="leaderboardResultsStatsContainer" key={session.id}>
                             <div className="leaderboardResultsNum sessionMobile">{session.id}</div>
@@ -1160,6 +1260,12 @@ function Sessions({ isMobile }: { isMobile: boolean }) {
 function MyBases() {
     const [popupOpen, setPopupOpen] = useState(false);
     const [popupText, setPopupText] = useState("");
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
 
     const openPopup = (text: string) => {
         setPopupText(text);
@@ -1169,22 +1275,29 @@ function MyBases() {
         <div className="myBasesContainer">
             <h2 className="profileHeader profileHeaderPd">MY BASES</h2>
             <div className="resultsBaseContainer myBases">
-                {bases.map((base, idx) => (
-                    <Base
-                        key={idx}
-                        href={base.href}
-                        imageSrc={base.imageSrc}
-                        materials={base.materials}
-                        tags={base.tags}
-                        name={base.name}
-                        userPhoto={base.userPhoto}
-                        userName={base.userName}
-                        timeAgo={base.timeAgo}
-                        isMy={base.isMy}
-                        onDelete={() => openPopup(`Are you sure you want to Delete this base?`)}
-                    />
-                ))}
+                {loading
+                    ? Array.from({ length: 6 }).map((_, i) => (
+                          <Skeleton key={i} className="baseSimilarSkeleton" />
+                      ))
+                    : bases.map((base, idx) => (
+                          <Base
+                              key={idx}
+                              href={base.href}
+                              imageSrc={base.imageSrc}
+                              materials={base.materials}
+                              tags={base.tags}
+                              name={base.name}
+                              userPhoto={base.userPhoto}
+                              userName={base.userName}
+                              timeAgo={base.timeAgo}
+                              isMy={base.isMy}
+                              onDelete={() =>
+                                  openPopup(`Are you sure you want to Delete this base?`)
+                              }
+                          />
+                      ))}
             </div>
+
             <Confirm text={popupText} popupOpen={popupOpen} onClose={() => setPopupOpen(false)} />
         </div>
     );
@@ -1243,46 +1356,64 @@ function VerifiedPopup({ popupOpen, onClose }: { popupOpen: boolean; onClose: ()
                             <DoneIcon />
                         </div>
                     </div>
+
                     <div className="subscriptionConditionContainer verifiedConditionContainer">
                         <span className="subscriptionConditionNumber">02</span>
                         <div className="subscriptionCondition">
                             <GroupIcon className="subscriptionConditionIcon" />
                             <div className="subscriptionConditionContent">
                                 <span className="subscriptionConditionContentHeader">
-                                    Join our steam group
+                                    Join our Steam group
                                 </span>
                             </div>
-                            <Link href={"/"} className="subscriptionConditionRightIcon">
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="subscriptionConditionRightIcon"
+                            >
                                 <SliderArrowIcon className="subscriptionConditionRightIcon" />
-                            </Link>
+                            </a>
                         </div>
                     </div>
+
                     <div className="subscriptionConditionContainer verifiedConditionContainer">
                         <span className="subscriptionConditionNumber">03</span>
                         <div className="subscriptionCondition">
                             <DiscordIcon className="subscriptionConditionIcon" />
                             <div className="subscriptionConditionContent">
                                 <span className="subscriptionConditionContentHeader">
-                                    Link your discord account
+                                    Link your Discord account
                                 </span>
                             </div>
-                            <Link href={"/"} className="subscriptionConditionRightIcon">
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="subscriptionConditionRightIcon"
+                            >
                                 <SliderArrowIcon className="subscriptionConditionRightIcon" />
-                            </Link>
+                            </a>
                         </div>
                     </div>
+
                     <div className="subscriptionConditionContainer verifiedConditionContainer">
                         <span className="subscriptionConditionNumber">04</span>
                         <div className="subscriptionCondition">
                             <DiscordGroupIcon className="subscriptionConditionIcon" />
                             <div className="subscriptionConditionContent">
                                 <span className="subscriptionConditionContentHeader">
-                                    Join our discord server
+                                    Join our Discord server
                                 </span>
                             </div>
-                            <Link href={"/"} className="subscriptionConditionRightIcon">
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="subscriptionConditionRightIcon"
+                            >
                                 <SliderArrowIcon className="subscriptionConditionRightIcon" />
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 </div>

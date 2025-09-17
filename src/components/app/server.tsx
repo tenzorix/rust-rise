@@ -45,11 +45,11 @@ export default function Server({
                     <p className="serverText">{description}</p>
                 </div>
                 <div className="serverLinks">
-                    <Link href={discordUrl} className="serverLink">
+                    <a href="#" target="_blank" rel="noopener noreferrer" className="serverLink">
                         <DiscordIcon className="baseIconSize" />
                         <span>Discord</span>
-                    </Link>
-                    <Link href={storeUrl} className="serverLink">
+                    </a>
+                    <Link href="/store" className="serverLink">
                         <GiShopIcon color="white" />
                         <span>Store</span>
                     </Link>
@@ -93,7 +93,9 @@ function Join({ currentPlayers, maxPlayers, flag, name }: JoinProps) {
                     </div>
                 </div>
             </div>
-            <button className="joinBtn">Join</button>
+            <button className="joinBtn">
+                <span>Join</span>
+            </button>
         </div>
     );
 }

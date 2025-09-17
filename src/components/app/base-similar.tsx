@@ -1,23 +1,39 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 import Base from "./base";
+import { Skeleton } from "./skeleton";
 
 export default function BaseSimilar() {
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <div className="baseSimilar">
             <h1 className="baseSimilarHeader">Similar Bases</h1>
             <div className="basesSimilarContainer">
-                {bases.map((base, idx) => (
-                    <Base
-                        key={idx}
-                        href={base.href}
-                        imageSrc={base.imageSrc}
-                        materials={base.materials}
-                        tags={base.tags}
-                        name={base.name}
-                        userPhoto={base.userPhoto}
-                        userName={base.userName}
-                        timeAgo={base.timeAgo}
-                    />
-                ))}
+                {loading
+                    ? Array.from({ length: bases.length }).map((_, i) => (
+                          <Skeleton key={i} className="baseSimilarSkeleton" />
+                      ))
+                    : bases.map((base, idx) => (
+                          <Base
+                              key={idx}
+                              href={base.href}
+                              imageSrc={base.imageSrc}
+                              materials={base.materials}
+                              tags={base.tags}
+                              name={base.name}
+                              userPhoto={base.userPhoto}
+                              userName={base.userName}
+                              timeAgo={base.timeAgo}
+                          />
+                      ))}
             </div>
         </div>
     );

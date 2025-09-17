@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 import Base from "./base";
+import { Skeleton } from "./skeleton";
+
+import { handleErrorToast, handleSuccessToast } from "@/utils/toasts";
 
 import ArrowDownIcon from "~/arrowDown";
 import CloseIcon from "~/close";
@@ -17,6 +20,7 @@ export default function ResultsBrowser() {
     const [popupOpen, setPopupOpen] = useState(false);
     const [tagsOpen, setTagsOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
 
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -33,6 +37,10 @@ export default function ResultsBrowser() {
         handleResize();
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
+    }, []);
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
     }, []);
 
     return (
@@ -164,19 +172,23 @@ export default function ResultsBrowser() {
                         </div>
                     </div>
                     <div className="resultsBaseContainer">
-                        {filteredBases.map((base, idx) => (
-                            <Base
-                                key={idx}
-                                href={base.href}
-                                imageSrc={base.imageSrc}
-                                materials={base.materials}
-                                tags={base.tags}
-                                name={base.name}
-                                userPhoto={base.userPhoto}
-                                userName={base.userName}
-                                timeAgo={base.timeAgo}
-                            />
-                        ))}
+                        {loading
+                            ? Array.from({ length: 8 }).map((_, idx) => (
+                                  <Skeleton key={idx} className="resultBaseSkeleton" />
+                              ))
+                            : filteredBases.map((base, idx) => (
+                                  <Base
+                                      key={idx}
+                                      href={base.href}
+                                      imageSrc={base.imageSrc}
+                                      materials={base.materials}
+                                      tags={base.tags}
+                                      name={base.name}
+                                      userPhoto={base.userPhoto}
+                                      userName={base.userName}
+                                      timeAgo={base.timeAgo}
+                                  />
+                              ))}
                     </div>
                 </div>
             </div>
@@ -202,19 +214,77 @@ const bases = Array.from({ length: 32 }, () => ({
 
 function Publish({ onClose, popupOpen }: { onClose: () => void; popupOpen: boolean }) {
     const [activeTags, setActiveTags] = useState<string[]>([]);
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+    const [isFocused, setIsFocused] = useState(false);
+    const [isFocused2, setIsFocused2] = useState(false);
+
+    const searchInputRef = useRef<HTMLInputElement>(null);
+    const searchInputRef2 = useRef<HTMLTextAreaElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const tags = ["Duo", "Solo", "Farm", "Scrap", "Gears", "Price: max", "Price: min"];
 
     const toggleTag = (tag: string) => {
         setActiveTags((prev) =>
             prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
         );
     };
-    const [isFocused, setIsFocused] = useState(false);
-    const [isFocused2, setIsFocused2] = useState(false);
 
-    const searchInputRef = useRef<HTMLInputElement>(null);
-    const searchInputRef2 = useRef<HTMLTextAreaElement>(null);
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setSelectedImage(reader.result as string);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
-    const tags = ["Duo", "Solo", "Farm", "Scrap", "Gears", "Price: max", "Price: min"];
+    const handleImageClick = () => {
+        fileInputRef.current?.click();
+    };
+
+    const handlePublish = async () => {
+        const title = searchInputRef.current?.value.trim();
+        const description = searchInputRef2.current?.value.trim();
+
+        if (!title) {
+            handleErrorToast("Enter a database title");
+            return;
+        }
+        if (!description) {
+            handleErrorToast("Enter a database description");
+            return;
+        }
+        if (!selectedImage) {
+            handleErrorToast("Add a database image");
+            return;
+        }
+        if (activeTags.length === 0) {
+            handleErrorToast("Add at least one database tag");
+            return;
+        }
+
+        try {
+            const isOk = Math.random() > 0.5;
+            if (!isOk) throw new Error("Server error");
+
+            handleSuccessToast("Database published successfully");
+
+            if (searchInputRef.current) searchInputRef.current.value = "";
+            if (searchInputRef2.current) searchInputRef2.current.value = "";
+            setSelectedImage(null);
+            setActiveTags([]);
+            setIsFocused(false);
+            setIsFocused2(false);
+            onClose();
+        } catch (err) {
+            handleErrorToast("Failed to publish database. Please try again later.");
+            console.error(err);
+        }
+    };
 
     return (
         <div
@@ -225,13 +295,35 @@ function Publish({ onClose, popupOpen }: { onClose: () => void; popupOpen: boole
                 <button className="publishPopupClose" onClick={onClose}>
                     <CloseIcon />
                 </button>
-                <div className="publishAddImg">
-                    <PhotoIcon />
-                    <div className="publishAddImgContent">
-                        <span className="publishAddImgContentHeader">Add a photo</span>
-                        <span className="publishAddImgContentText">The maximum size is 5 MB</span>
-                    </div>
+
+                <div className="publishAddImg" onClick={handleImageClick}>
+                    {selectedImage ? (
+                        <img
+                            src={selectedImage}
+                            alt="Preview"
+                            className="publishPreviewImg"
+                            style={{ width: "100px", height: "100px", objectFit: "cover" }}
+                        />
+                    ) : (
+                        <>
+                            <PhotoIcon />
+                            <div className="publishAddImgContent">
+                                <span className="publishAddImgContentHeader">Add a photo</span>
+                                <span className="publishAddImgContentText">
+                                    The maximum size is 5 MB
+                                </span>
+                            </div>
+                        </>
+                    )}
+                    <input
+                        type="file"
+                        accept="image/*"
+                        style={{ display: "none" }}
+                        ref={fileInputRef}
+                        onChange={handleImageChange}
+                    />
                 </div>
+
                 <div className="publishInputContainer">
                     <span>Title</span>
                     <div
@@ -256,22 +348,11 @@ function Publish({ onClose, popupOpen }: { onClose: () => void; popupOpen: boole
                                 }
                             }}
                         >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="8"
-                                height="8"
-                                viewBox="0 0 8 8"
-                                fill="none"
-                            >
-                                <path
-                                    d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
-                                        M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
-                                    className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                                />
-                            </svg>
+                            ✖
                         </button>
                     </div>
                 </div>
+
                 <div className="publishInputContainer">
                     <span>Description</span>
                     <div
@@ -292,7 +373,6 @@ function Publish({ onClose, popupOpen }: { onClose: () => void; popupOpen: boole
                                 target.style.height = `${target.scrollHeight}px`;
                             }}
                         />
-
                         <button
                             className={`resultSearchClear ${isFocused2 ? "active" : ""}`}
                             onClick={(e) => {
@@ -304,22 +384,11 @@ function Publish({ onClose, popupOpen }: { onClose: () => void; popupOpen: boole
                                 }
                             }}
                         >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="8"
-                                height="8"
-                                viewBox="0 0 8 8"
-                                fill="none"
-                            >
-                                <path
-                                    d="M0.4697 0.4698C0.7443 0.1952 1.1791 0.1778 1.4736 0.4181L1.5303 0.4698L7.5303 6.4698L7.582 6.5265C7.8223 6.8211 7.8049 7.2558 7.5303 7.5304C7.2557 7.805 6.8209 7.8225 6.5264 7.5822L6.4697 7.5304L0.4697 1.5304L0.418 1.4738C0.1777 1.1792 0.1951 0.7444 0.4697 0.4698Z
-                                        M6.4697 0.4697C6.7626 0.1768 7.2374 0.1768 7.5303 0.4697C7.8232 0.7626 7.8232 1.2373 7.5303 1.5302L1.5303 7.5302C1.2374 7.8231 0.7626 7.8231 0.4697 7.5302C0.1768 7.2373 0.1768 6.7626 0.4697 6.4697L6.4697 0.4697Z"
-                                    className={`resultSearchClear ${isFocused2 ? "active" : ""}`}
-                                />
-                            </svg>
+                            ✖
                         </button>
                     </div>
                 </div>
+
                 <div className="publishSelectTags">
                     <span>Select a tag</span>
                     <div className="baseTags publishTags">
@@ -336,7 +405,8 @@ function Publish({ onClose, popupOpen }: { onClose: () => void; popupOpen: boole
                         ))}
                     </div>
                 </div>
-                <button className="resultPublish publishBtn" onClick={onClose}>
+
+                <button className="resultPublish publishBtn" onClick={handlePublish}>
                     <span>Publish a base</span>
                 </button>
             </div>

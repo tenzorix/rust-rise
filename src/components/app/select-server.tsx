@@ -1,36 +1,51 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { Skeleton } from "./skeleton";
 import Link from "next/link";
 
 import LogoIcon from "~/logo";
 
 export default function SelectServer() {
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
     return (
         <div className="selectServerSuperContainer">
             <h1 className="selectServerHeader">SELECT SERVER</h1>
             <div className="selectServerContainer">
-                <Server
-                    header="SERVER CARD"
-                    text="visualizations will be created at the request of the client, based on the
-                    concepts of the servers."
-                    link="/store/server"
-                />
-                <Server
-                    header="SERVER CARD"
-                    text="visualizations will be created at the request of the client, based on the
-                    concepts of the servers."
-                    link="/store/server"
-                />
-                <Server
-                    header="SERVER CARD"
-                    text="visualizations will be created at the request of the client, based on the
-                    concepts of the servers."
-                    link="/store/server"
-                />
-                <Server
-                    header="SERVER CARD"
-                    text="visualizations will be created at the request of the client, based on the
-                    concepts of the servers."
-                    link="/store/server"
-                />
+                {loading ? (
+                    Array.from({ length: 4 }).map((_, i) => (
+                        <Skeleton key={i} className="selectServer" />
+                    ))
+                ) : (
+                    <>
+                        <Server
+                            header="SERVER CARD"
+                            text="visualizations will be created at the request of the client, based on the concepts of the servers."
+                            link="/store/server"
+                        />
+                        <Server
+                            header="SERVER CARD"
+                            text="visualizations will be created at the request of the client, based on the concepts of the servers."
+                            link="/store/server"
+                        />
+                        <Server
+                            header="SERVER CARD"
+                            text="visualizations will be created at the request of the client, based on the concepts of the servers."
+                            link="/store/server"
+                        />
+                        <Server
+                            header="SERVER CARD"
+                            text="visualizations will be created at the request of the client, based on the concepts of the servers."
+                            link="/store/server"
+                        />
+                    </>
+                )}
             </div>
         </div>
     );

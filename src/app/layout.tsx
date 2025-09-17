@@ -2,12 +2,13 @@ import { ToastContainer } from "react-toastify";
 
 import Header from "@/components/app/header";
 import Preloader from "@/components/app/preloader";
+import AnimationWrapper from "@/components/app/transition-wrapper";
 
 import "public/shared/styles/globals.scss";
 import "public/shared/styles/shared.css";
 import "react-toastify/dist/ReactToastify.css";
 
-const title = "";
+const title = "RUST RISE";
 const description = "";
 const url = "";
 const siteName = "";
@@ -16,10 +17,10 @@ export const metadata = {
     title: title,
     description: description,
     icons: {
-        icon: "/favicon.svg",
+        icon: "/assets/img/favicon.png",
     },
     openGraph: {
-        images: "/SEO.png",
+        images: "/assets/img/seo.png",
         title: title,
         description: description,
         url: url,
@@ -29,7 +30,7 @@ export const metadata = {
         card: "summary_large_image",
         title: title,
         description: description,
-        images: ["/SEO.png"],
+        images: ["/assets/img/seo.png"],
     },
 };
 
@@ -39,8 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body>
                 <Header />
                 <ToastContainer />
-                <Preloader />
-                {children}
+                {/* <Preloader /> */}
+                <AnimationWrapper>{children}</AnimationWrapper>
+                <ToastContainer />
             </body>
         </html>
     );

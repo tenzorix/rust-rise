@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { Skeleton } from "./skeleton";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,6 +11,8 @@ import Subtract from "public/assets/svg/subtract";
 import gsap from "gsap";
 
 import { usePreloader } from "@/store/use-preloader";
+
+import { handleErrorToast, handleSuccessToast } from "@/utils/toasts";
 
 import ArrowDownIcon from "~/arrowDown";
 import BaseIcon from "~/base";
@@ -47,6 +50,7 @@ export default function Header() {
     const [popupText, setPopupText] = useState("");
     const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
     const isLoaded = usePreloader((state) => state.isLoaded);
+    const [loading, setLoading] = useState(true);
 
     const openPopup = (text: string) => {
         setPopupText(text);
@@ -54,6 +58,11 @@ export default function Header() {
     };
 
     const headerRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 2000);
+        return () => clearTimeout(timer);
+    }, []);
 
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
@@ -69,7 +78,8 @@ export default function Header() {
         if (isLoaded && headerRef.current) {
             gsap.fromTo(
                 headerRef.current,
-                { y: "-100%" },
+                // { y: "-100%" },
+                { y: "0%" },
                 { y: "0%", duration: 2.5, ease: "power2.inOut", delay: 0.3 },
             );
         }
@@ -96,479 +106,504 @@ export default function Header() {
     const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
     return (
-        <div className="headerContainer" ref={headerRef}>
-            <header className={`header ${mobileMenuOpen ? "headerBr" : ""}`}>
-                <div className="subtractLeft">
-                    <Subtract />
-                </div>
-                <div className="subtractRight">
-                    <Subtract />
-                </div>
-                <div className="headerContent">
-                    <div className="headerContentLeft">
-                        <Link href="/" className="logo">
-                            <Image
-                                width={200}
-                                height={200}
-                                src="/assets/img/logo.png"
-                                alt="logo"
-                                className="logoRustRiseSize"
-                            />
-                        </Link>
-
-                        <div className="headerContentLeftMobile">
-                            <button
-                                className="headerContentMobileMenu"
-                                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            >
-                                <MenuIcon />
-                            </button>
-                            <Link href="/">
-                                <LogoIcon className="logoMobileIcon" />
+        <>
+            <div className="headerContainer" ref={headerRef}>
+                <header className={`header ${mobileMenuOpen ? "headerBr" : ""}`}>
+                    <div className="subtractLeft">
+                        <Subtract />
+                    </div>
+                    <div className="subtractRight">
+                        <Subtract />
+                    </div>
+                    <div className="headerContent">
+                        <div className="headerContentLeft">
+                            <Link href="/" className="logo">
+                                <Image
+                                    width={200}
+                                    height={200}
+                                    src="/assets/img/logo.png"
+                                    alt="logo"
+                                    className="logoRustRiseSize"
+                                />
                             </Link>
-                        </div>
 
-                        {mobileMenuOpen ? (
-                            <nav className="nav">
-                                <Link
-                                    href="/trade"
-                                    className={`navBtn ${isActive("/trade") ? "navBtnActive navBtnActiveHeader" : ""}`}
-                                    onClick={() => {
-                                        if (isMobile) setMobileMenuOpen(false);
-                                    }}
+                            <div className="headerContentLeftMobile">
+                                <button
+                                    className="headerContentMobileMenu"
+                                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                                 >
-                                    <SwapHorizIcon className="baseIconSize" />
-                                    <span className="navBtnText">Trade</span>
+                                    <MenuIcon />
+                                </button>
+                                <Link href="/">
+                                    <LogoIcon className="logoMobileIcon" />
                                 </Link>
-                                <Link
-                                    href="/base-browser"
-                                    className={`navBtn ${isActive("/base-browser") ? "navBtnActive navBtnActiveHeader" : ""}`}
-                                    onClick={() => {
-                                        if (isMobile) setMobileMenuOpen(false);
-                                    }}
-                                >
-                                    <BaseIcon />
-                                    <span className="navBtnText">Base Browser</span>
-                                </Link>
-                                <Link
-                                    href="/servers"
-                                    className={`navBtn ${isActive("/servers") ? "navBtnActive navBtnActiveHeader" : ""}`}
-                                    onClick={() => {
-                                        if (isMobile) setMobileMenuOpen(false);
-                                    }}
-                                >
-                                    <PlanetIcon />
-                                    <span className="navBtnText">Servers</span>
-                                </Link>
-                                <Link
-                                    href="/store"
-                                    className={`navBtn ${isActive("/store") ? "navBtnActive navBtnActiveHeader" : ""}`}
-                                    onClick={() => {
-                                        if (isMobile) setMobileMenuOpen(false);
-                                    }}
-                                >
-                                    <GiShopIcon />
-                                    <span className="navBtnText">Store</span>
-                                </Link>
-                                <Link
-                                    href="/schedule"
-                                    className={`navBtn ${isActive("/schedule") ? "navBtnActive navBtnActiveHeader" : ""}`}
-                                    onClick={() => {
-                                        if (isMobile) setMobileMenuOpen(false);
-                                    }}
-                                >
-                                    <CalendarIcon />
-                                    <span className="navBtnText">Schedule</span>
-                                </Link>
+                            </div>
 
-                                <div className="navWrapper navWrapperHeader">
-                                    <button
-                                        className={`navBtn ${
-                                            isActive("/application") ? "navBtnActive" : ""
-                                        } ${isMobile ? "navBtnSpace" : ""}`}
+                            {mobileMenuOpen ? (
+                                <nav className="nav">
+                                    <Link
+                                        href="/trade"
+                                        className={`navBtn ${isActive("/trade") ? "navBtnActive navBtnActiveHeader" : ""}`}
                                         onClick={() => {
-                                            if (!isMobile) {
-                                                toggleDropdown("application");
-                                            } else {
-                                                setOpenMobileDropdown(
-                                                    openMobileDropdown === "application"
-                                                        ? null
-                                                        : "application",
-                                                );
-                                            }
+                                            if (isMobile) setMobileMenuOpen(false);
                                         }}
                                     >
-                                        {isMobile ? (
-                                            <>
-                                                <div className="navBtnContentMobile">
+                                        <SwapHorizIcon className="baseIconSize" />
+                                        <span className="navBtnText">Trade</span>
+                                    </Link>
+                                    <Link
+                                        href="/base-browser"
+                                        className={`navBtn ${isActive("/base-browser") ? "navBtnActive navBtnActiveHeader" : ""}`}
+                                        onClick={() => {
+                                            if (isMobile) setMobileMenuOpen(false);
+                                        }}
+                                    >
+                                        <BaseIcon />
+                                        <span className="navBtnText">Base Browser</span>
+                                    </Link>
+                                    <Link
+                                        href="/servers"
+                                        className={`navBtn ${isActive("/servers") ? "navBtnActive navBtnActiveHeader" : ""}`}
+                                        onClick={() => {
+                                            if (isMobile) setMobileMenuOpen(false);
+                                        }}
+                                    >
+                                        <PlanetIcon />
+                                        <span className="navBtnText">Servers</span>
+                                    </Link>
+                                    <Link
+                                        href="/store"
+                                        className={`navBtn ${isActive("/store") ? "navBtnActive navBtnActiveHeader" : ""}`}
+                                        onClick={() => {
+                                            if (isMobile) setMobileMenuOpen(false);
+                                        }}
+                                    >
+                                        <GiShopIcon />
+                                        <span className="navBtnText">Store</span>
+                                    </Link>
+                                    <Link
+                                        href="/schedule"
+                                        className={`navBtn ${isActive("/schedule") ? "navBtnActive navBtnActiveHeader" : ""}`}
+                                        onClick={() => {
+                                            if (isMobile) setMobileMenuOpen(false);
+                                        }}
+                                    >
+                                        <CalendarIcon />
+                                        <span className="navBtnText">Schedule</span>
+                                    </Link>
+
+                                    <div className="navWrapper navWrapperHeader">
+                                        <button
+                                            className={`navBtn ${
+                                                isActive("/application") ? "navBtnActive" : ""
+                                            } ${isMobile ? "navBtnSpace" : ""}`}
+                                            onClick={() => {
+                                                if (!isMobile) {
+                                                    toggleDropdown("application");
+                                                } else {
+                                                    setOpenMobileDropdown(
+                                                        openMobileDropdown === "application"
+                                                            ? null
+                                                            : "application",
+                                                    );
+                                                }
+                                            }}
+                                        >
+                                            {isMobile ? (
+                                                <>
+                                                    <div className="navBtnContentMobile">
+                                                        <CaseIcon />
+                                                        <span className="navBtnText">
+                                                            Application
+                                                        </span>
+                                                    </div>
+                                                    <ArrowDownIcon />
+                                                </>
+                                            ) : (
+                                                <>
                                                     <CaseIcon />
                                                     <span className="navBtnText">Application</span>
-                                                </div>
-                                                <ArrowDownIcon />
-                                            </>
-                                        ) : (
-                                            <>
-                                                <CaseIcon />
-                                                <span className="navBtnText">Application</span>
-                                                <ArrowDownIcon />
-                                            </>
-                                        )}
-                                    </button>
+                                                    <ArrowDownIcon />
+                                                </>
+                                            )}
+                                        </button>
 
-                                    {!isMobile && openDropdown === "application" && (
-                                        <div
-                                            className="navDropdown"
-                                            onClick={() => setOpenDropdown(null)}
-                                        >
+                                        {!isMobile && openDropdown === "application" && (
+                                            <div
+                                                className="navDropdown"
+                                                onClick={() => setOpenDropdown(null)}
+                                            >
+                                                <button
+                                                    className={`navDropdownBtn ${
+                                                        isActive("/application/job")
+                                                            ? "navBtnActive"
+                                                            : ""
+                                                    }`}
+                                                    onClick={() => setJobApplicationPopupOpen(true)}
+                                                >
+                                                    Job Application
+                                                </button>
+                                                <button
+                                                    className={`navDropdownBtn ${
+                                                        isActive("/application/staff")
+                                                            ? "navBtnActive"
+                                                            : ""
+                                                    }`}
+                                                    onClick={() =>
+                                                        setStaffApplicationPopupOpen(true)
+                                                    }
+                                                >
+                                                    Staff Application
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {isMobile && openMobileDropdown === "application" && (
+                                        <div className="navDropDownMobile">
                                             <button
-                                                className={`navDropdownBtn ${
+                                                className={`navDropdownBtnMobile ${
                                                     isActive("/application/job")
                                                         ? "navBtnActive"
                                                         : ""
                                                 }`}
-                                                onClick={() => setJobApplicationPopupOpen(true)}
+                                                onClick={() => {
+                                                    setMobileMenuOpen(false);
+                                                    setJobApplicationPopupOpen(true);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 Job Application
                                             </button>
                                             <button
-                                                className={`navDropdownBtn ${
+                                                className={`navDropdownBtnMobile ${
                                                     isActive("/application/staff")
                                                         ? "navBtnActive"
                                                         : ""
                                                 }`}
-                                                onClick={() => setStaffApplicationPopupOpen(true)}
+                                                onClick={() => {
+                                                    setMobileMenuOpen(false);
+                                                    setStaffApplicationPopupOpen(true);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 Staff Application
                                             </button>
                                         </div>
                                     )}
-                                </div>
 
-                                {isMobile && openMobileDropdown === "application" && (
-                                    <div className="navDropDownMobile">
+                                    <div className="navWrapper navWrapperHeader">
                                         <button
-                                            className={`navDropdownBtnMobile ${
-                                                isActive("/application/job") ? "navBtnActive" : ""
-                                            }`}
+                                            className={`navBtn ${
+                                                isActive("/leaderboard")
+                                                    ? "navBtnActive navBtnActiveHeader"
+                                                    : ""
+                                            } ${isMobile ? "navBtnSpace" : ""}`}
                                             onClick={() => {
-                                                setMobileMenuOpen(false);
-                                                setJobApplicationPopupOpen(true);
-                                                setOpenMobileDropdown(null);
+                                                if (!isMobile) {
+                                                    toggleDropdown("leaderboard");
+                                                } else {
+                                                    setOpenMobileDropdown(
+                                                        openMobileDropdown === "leaderboard"
+                                                            ? null
+                                                            : "leaderboard",
+                                                    );
+                                                }
                                             }}
                                         >
-                                            Job Application
-                                        </button>
-                                        <button
-                                            className={`navDropdownBtnMobile ${
-                                                isActive("/application/staff") ? "navBtnActive" : ""
-                                            }`}
-                                            onClick={() => {
-                                                setMobileMenuOpen(false);
-                                                setStaffApplicationPopupOpen(true);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            Staff Application
-                                        </button>
-                                    </div>
-                                )}
-
-                                <div className="navWrapper navWrapperHeader">
-                                    <button
-                                        className={`navBtn ${
-                                            isActive("/leaderboard")
-                                                ? "navBtnActive navBtnActiveHeader"
-                                                : ""
-                                        } ${isMobile ? "navBtnSpace" : ""}`}
-                                        onClick={() => {
-                                            if (!isMobile) {
-                                                toggleDropdown("leaderboard");
-                                            } else {
-                                                setOpenMobileDropdown(
-                                                    openMobileDropdown === "leaderboard"
-                                                        ? null
-                                                        : "leaderboard",
-                                                );
-                                            }
-                                        }}
-                                    >
-                                        {isMobile ? (
-                                            <>
-                                                <div className="navBtnContentMobile">
+                                            {isMobile ? (
+                                                <>
+                                                    <div className="navBtnContentMobile">
+                                                        <TrophyIcon className="baseIconSize" />
+                                                        <span className="navBtnText">
+                                                            Leaderboard
+                                                        </span>
+                                                    </div>
+                                                    <ArrowDownIcon />
+                                                </>
+                                            ) : (
+                                                <>
                                                     <TrophyIcon className="baseIconSize" />
                                                     <span className="navBtnText">Leaderboard</span>
-                                                </div>
-                                                <ArrowDownIcon />
-                                            </>
-                                        ) : (
-                                            <>
-                                                <TrophyIcon className="baseIconSize" />
-                                                <span className="navBtnText">Leaderboard</span>
-                                                <ArrowDownIcon />
-                                            </>
-                                        )}
-                                    </button>
+                                                    <ArrowDownIcon />
+                                                </>
+                                            )}
+                                        </button>
 
-                                    {!isMobile && openDropdown === "leaderboard" && (
-                                        <div
-                                            className="navDropdown"
-                                            onClick={() => setOpenDropdown(null)}
-                                        >
+                                        {!isMobile && openDropdown === "leaderboard" && (
+                                            <div
+                                                className="navDropdown"
+                                                onClick={() => setOpenDropdown(null)}
+                                            >
+                                                <Link
+                                                    href="/leaderboard?tab=10X+Players"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    10X Player
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=Bedwars"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    Bedwars
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=EU+RustFortress+-+Players"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    EU Rust Fortress - Players
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=FFA+AK+47"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    FFA AK47
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=FFA+Large"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    FFA Large
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=FFA+Primitive"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    FFA Primitive
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=FFA+T2"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    FFA T2
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=FFA+Walls"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    FFA Walls
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=GunGame"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    GunGame
+                                                </Link>
+                                                <Link
+                                                    href="/leaderboard?tab=Scrims"
+                                                    className="navDropdownBtn"
+                                                >
+                                                    Scrims
+                                                </Link>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {isMobile && openMobileDropdown === "leaderboard" && (
+                                        <div className="navDropDownMobile">
                                             <Link
                                                 href="/leaderboard?tab=10X+Players"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 10X Player
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=Bedwars"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 Bedwars
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=EU+RustFortress+-+Players"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 EU Rust Fortress - Players
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=FFA+AK+47"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 FFA AK47
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=FFA+Large"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 FFA Large
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=FFA+Primitive"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 FFA Primitive
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=FFA+T2"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 FFA T2
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=FFA+Walls"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 FFA Walls
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=GunGame"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 GunGame
                                             </Link>
                                             <Link
                                                 href="/leaderboard?tab=Scrims"
-                                                className="navDropdownBtn"
+                                                className="navDropdownBtnMobile"
+                                                onClick={() => {
+                                                    if (isMobile) setMobileMenuOpen(false);
+                                                    setOpenMobileDropdown(null);
+                                                }}
                                             >
                                                 Scrims
                                             </Link>
                                         </div>
                                     )}
-                                </div>
+                                </nav>
+                            ) : (
+                                ""
+                            )}
+                        </div>
 
-                                {isMobile && openMobileDropdown === "leaderboard" && (
-                                    <div className="navDropDownMobile">
-                                        <Link
-                                            href="/leaderboard?tab=10X+Players"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            10X Player
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=Bedwars"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            Bedwars
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=EU+RustFortress+-+Players"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            EU Rust Fortress - Players
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=FFA+AK+47"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            FFA AK47
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=FFA+Large"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            FFA Large
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=FFA+Primitive"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            FFA Primitive
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=FFA+T2"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            FFA T2
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=FFA+Walls"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            FFA Walls
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=GunGame"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            GunGame
-                                        </Link>
-                                        <Link
-                                            href="/leaderboard?tab=Scrims"
-                                            className="navDropdownBtnMobile"
-                                            onClick={() => {
-                                                if (isMobile) setMobileMenuOpen(false);
-                                                setOpenMobileDropdown(null);
-                                            }}
-                                        >
-                                            Scrims
-                                        </Link>
-                                    </div>
-                                )}
-                            </nav>
-                        ) : (
-                            ""
-                        )}
-                    </div>
-
-                    {isLogin ? (
-                        <div className="profileInfoContainer">
-                            <div className="profileInfo">
-                                <div className="profileInfoCreditImgContainer">
-                                    <Image
-                                        src={"/assets/img/gems/gem-1.png"}
-                                        width={100}
-                                        height={100}
-                                        alt="credits"
-                                        className="profileInfoCreditImg"
-                                    />
-                                    <Image
-                                        src={"/assets/img/gems/gem-1.png"}
-                                        width={100}
-                                        height={100}
-                                        alt="credits"
-                                        className="profileInfoCreditImgBack"
-                                    />
-                                </div>
-                                <span>0.00</span>
-                                <Link href={"/credits-shop"} className="profileInfoAddCredit">
-                                    <PlusIcon />
-                                </Link>
-                            </div>
-                            <div className="profileInfo profileInfo2">
-                                <div className="leaderboardResultsPrimeCard profilePrime">
-                                    <LogoIcon className="primeLogoHeader" />
-                                    <span>PRIME</span>
-                                </div>
-                                <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect profileDropdownContainer">
-                                    <button
-                                        className="profileInfoImgContainer"
-                                        onClick={() => toggleDropdown("profile")}
-                                    >
+                        {isLogin ? (
+                            <div className="profileInfoContainer">
+                                <div className="profileInfo">
+                                    <div className="profileInfoCreditImgContainer">
                                         <Image
-                                            src={"/assets/img/base.png"}
+                                            src={"/assets/img/gems/gem-1.png"}
                                             width={100}
                                             height={100}
-                                            alt="profile"
-                                            className="profileInfoImg"
+                                            alt="credits"
+                                            className="profileInfoCreditImg"
                                         />
-                                    </button>
+                                        <Image
+                                            src={"/assets/img/gems/gem-1.png"}
+                                            width={100}
+                                            height={100}
+                                            alt="credits"
+                                            className="profileInfoCreditImgBack"
+                                        />
+                                    </div>
+                                    {loading ? (
+                                        <Skeleton className="headerCreditsSkeleton" />
+                                    ) : (
+                                        <span>0.00</span>
+                                    )}
 
-                                    {openDropdown === "profile" && (
-                                        <div className="navDropdown scheduleDropdown jobApplicationPopupSelect profileDropdown">
-                                            {tabs.map((tab) => (
-                                                <Link
-                                                    href={`/profile?tab=${tab.id}`}
-                                                    key={tab.id}
-                                                    onClick={() => setOpenDropdown(null)}
-                                                    className="navDropdownBtn profileDropdownBtn"
-                                                >
-                                                    {tab.icon}
-                                                    <span>{tab.label}</span>
-                                                </Link>
-                                            ))}
-                                            <button
-                                                className="profileDownVerificationBtn profileDownLogOutBtn profileDropdownBtnLogout"
-                                                onClick={() => {
-                                                    openPopup(
-                                                        `Are you sure you want to log out of your account?`,
-                                                    );
-                                                    setOpenDropdown(null);
-                                                }}
-                                            >
-                                                <LogoutIcon />
-                                                <span>Log Out</span>
-                                            </button>
+                                    <Link href={"/credits-shop"} className="profileInfoAddCredit">
+                                        <PlusIcon />
+                                    </Link>
+                                </div>
+                                <div className="profileInfo profileInfo2">
+                                    {loading ? (
+                                        <Skeleton className="leaderboardResultsPrimeCard profilePrime" />
+                                    ) : (
+                                        <div className="leaderboardResultsPrimeCard profilePrime">
+                                            <LogoIcon className="primeLogoHeader" />
+                                            <span>PRIME</span>
                                         </div>
                                     )}
+                                    <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect profileDropdownContainer">
+                                        <button
+                                            className="profileInfoImgContainer"
+                                            onClick={() => toggleDropdown("profile")}
+                                        >
+                                            {loading ? (
+                                                <Skeleton className="profileInfoImg" />
+                                            ) : (
+                                                <Image
+                                                    src={"/assets/img/base.png"}
+                                                    width={100}
+                                                    height={100}
+                                                    alt="profile"
+                                                    className="profileInfoImg"
+                                                />
+                                            )}
+                                        </button>
+
+                                        {openDropdown === "profile" && (
+                                            <div className="navDropdown scheduleDropdown jobApplicationPopupSelect profileDropdown">
+                                                {tabs.map((tab) => (
+                                                    <Link
+                                                        href={`/profile?tab=${tab.id}`}
+                                                        key={tab.id}
+                                                        onClick={() => setOpenDropdown(null)}
+                                                        className="navDropdownBtn profileDropdownBtn"
+                                                    >
+                                                        {tab.icon}
+                                                        <span>{tab.label}</span>
+                                                    </Link>
+                                                ))}
+                                                <button
+                                                    className="profileDownVerificationBtn profileDownLogOutBtn profileDropdownBtnLogout"
+                                                    onClick={() => {
+                                                        openPopup(
+                                                            `Are you sure you want to log out of your account?`,
+                                                        );
+                                                        setOpenDropdown(null);
+                                                    }}
+                                                >
+                                                    <LogoutIcon />
+                                                    <span>Log Out</span>
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ) : (
-                        <button className="logIn" onClick={() => setIsLogin(true)}>
-                            <SteamIcon className="baseIconSize" />
-                            <span className="logInText">Log In</span>
-                        </button>
-                    )}
-                </div>
-            </header>
+                        ) : (
+                            <button className="logIn" onClick={() => setIsLogin(true)}>
+                                <SteamIcon className="baseIconSize" />
+                                <span className="logInText">Log In</span>
+                            </button>
+                        )}
+                    </div>
+                </header>
+            </div>
             <JobApplicationPopup
                 popupOpen={jobApplicationPopupOpen}
                 onClose={() => setJobApplicationPopupOpen(false)}
@@ -578,7 +613,7 @@ export default function Header() {
                 onClose={() => setStaffApplicationPopupOpen(false)}
             />
             <Confirm text={popupText} popupOpen={popupOpen} onClose={() => setPopupOpen(false)} />
-        </div>
+        </>
     );
 }
 
@@ -596,6 +631,24 @@ function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClo
 
     const toggleDropdown = () => {
         setIsOpen((prev) => !prev);
+    };
+
+    const handleSubmit = async () => {
+        try {
+            const isOk = Math.random() > 0.75;
+            if (!isOk) throw new Error("Server error");
+
+            handleSuccessToast("Job application submitted successfully!");
+            inputRefs.current.forEach((input) => {
+                if (input) input.value = "";
+            });
+            setFocusedIndex(null);
+            setIsOpen(false);
+            onClose();
+        } catch (err) {
+            handleErrorToast("Failed to submit application. Please try again later.");
+            console.error(err);
+        }
     };
 
     return (
@@ -703,8 +756,8 @@ function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClo
                         )}
                     </div>
                 ))}
-                <button className="applicationPopupBtn" onClick={onClose}>
-                    Join
+                <button className="applicationPopupBtn" onClick={handleSubmit}>
+                    <span>Join</span>
                 </button>
             </div>
         </div>
@@ -752,6 +805,24 @@ function StaffApplicationPopup({
         }
         setFocusedIndex(null);
     }, []);
+
+    const handleSubmit = async () => {
+        try {
+            const isOk = Math.random() > 0.75;
+            if (!isOk) throw new Error("Server error");
+
+            handleSuccessToast("Staff application submitted successfully!");
+
+            fieldRefs.current.forEach((ref) => {
+                if (ref) ref.value = "";
+            });
+            setFocusedIndex(null);
+            onClose();
+        } catch (err) {
+            handleErrorToast("Failed to submit application. Please try again later.");
+            console.error(err);
+        }
+    };
 
     const handleTextareaInput = useCallback((e: React.FormEvent<HTMLTextAreaElement>) => {
         const t = e.currentTarget;
@@ -959,8 +1030,8 @@ function StaffApplicationPopup({
 
                 {fields.map((f, i) => renderField(f, i))}
 
-                <button className="applicationPopupBtn" onClick={onClose}>
-                    Join
+                <button className="applicationPopupBtn" onClick={handleSubmit}>
+                    <span>Join</span>
                 </button>
             </div>
         </div>
