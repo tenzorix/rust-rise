@@ -26,7 +26,7 @@ export default function MainBackground() {
 
         const tl = gsap.timeline({
             delay: 0.3,
-            defaults: { duration: 2.5, ease: "power2.inOut" },
+            defaults: { duration: 2.5, force3D: true, ease: "power2.inOut" },
         });
 
         if (smoke2Ref.current) {

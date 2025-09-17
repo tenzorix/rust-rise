@@ -637,6 +637,22 @@ $strokeDiv-light: 1px solid #523b3b;
     transform: translateY(-100%);
 }
 
+.mainBack-tower,
+.mainBack-rocket-1,
+.mainBack-rocket-2,
+.mainBack-rocket-3,
+.mainBack-bird-1,
+.mainBack-bird-2,
+.mainBack-bird-3,
+.mainBack-smoke-1,
+.mainBack-smoke-2,
+.mainBack-fire {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+}
+
 /////////////////
 
 .baseBrowserContainer {
