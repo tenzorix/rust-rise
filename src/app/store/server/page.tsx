@@ -1,4 +1,4 @@
-import ServerStore from "@/components/app/server-store";
+import ServerStore from "@/components/app/server-store/server-store";
 
 export default function ServerStorePage() {
     return (

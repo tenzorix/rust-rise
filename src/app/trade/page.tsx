@@ -1,4 +1,4 @@
-import Trade from "@/components/app/trade";
+import Trade from "@/components/app/trade/trade";
 
 export default function TradePage() {
     return (

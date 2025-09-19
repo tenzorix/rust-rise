@@ -7,8 +7,8 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import gsap from "gsap";
 import Lenis from "lenis";
 
-import Main from "@/components/app/main";
-import MainBackground from "@/components/app/main-background";
+import Main from "@/components/app/main/main";
+import MainBackground from "@/components/app/main/main-background";
 
 import { useResize } from "@/hooks/useResize";
 

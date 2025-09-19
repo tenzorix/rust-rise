@@ -1,4 +1,4 @@
-import Schedule from "@/components/app/schedule";
+import Schedule from "@/components/app/schedule/schedule";
 
 export default function SchedulePage() {
     return (

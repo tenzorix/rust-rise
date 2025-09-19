@@ -1,4 +1,4 @@
-import CreditsShop from "@/components/app/credits-shop";
+import CreditsShop from "@/components/app/server-store/credits-shop";
 
 export default function CreditsShopPage() {
     return (

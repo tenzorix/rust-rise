@@ -1,4 +1,4 @@
-import Leaderboard from "@/components/app/leaderboard";
+import Leaderboard from "@/components/app/leaderboard/leaderboard";
 
 export default function LeaderboardPage() {
     return (

@@ -1,4 +1,4 @@
-import Servers from "@/components/app/servers";
+import Servers from "@/components/app/servers/servers";
 
 export default function ServersPage() {
     return (

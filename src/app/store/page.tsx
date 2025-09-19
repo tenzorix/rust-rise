@@ -1,4 +1,4 @@
-import SelectServer from "@/components/app/select-server";
+import SelectServer from "@/components/app/server-store/select-server";
 
 export default function StorePage() {
     return (

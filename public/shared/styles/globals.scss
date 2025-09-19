@@ -265,6 +265,13 @@ $strokeDiv-light: 1px solid #523b3b;
     height: 100%;
     gap: 4.167rem;
 }
+.headerInputHide {
+    display: none;
+}
+.headerPopupTextarea {
+    resize: none;
+    overflow: hidden;
+}
 
 .subtractLeft {
     position: absolute;
@@ -733,6 +740,12 @@ $strokeDiv-light: 1px solid #523b3b;
     justify-content: space-between;
     height: 3rem;
 }
+.filterMaterialArrow {
+    transition: 0.3s;
+    width: 2rem;
+    height: 2rem;
+    transform-origin: "50% 50%";
+}
 
 .filterInputContainer {
     display: flex;
@@ -800,12 +813,14 @@ $strokeDiv-light: 1px solid #523b3b;
 .filterInputMoveTouch {
     position: absolute;
     left: -2%;
+    top: -2px;
     transform: translateY(-40%);
     z-index: 3;
 }
 .filterInputMoveTouch2 {
     position: absolute;
     left: 68%;
+    top: -2px;
     transform: translateY(-40%);
     z-index: 3;
 }
@@ -1450,6 +1465,9 @@ $strokeDiv-light: 1px solid #523b3b;
     display: flex;
     align-items: center;
     gap: 0.59932rem;
+}
+.starBtn {
+    cursor: pointer;
 }
 .baseReviewText {
     font-size: $txt-2;
@@ -4325,7 +4343,11 @@ $strokeDiv-light: 1px solid #523b3b;
     align-items: center;
     gap: 0.85616rem;
 }
-
+.publishPreviewImg {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
 ///////////////////////
 
 .confirmPopup {
@@ -4771,6 +4793,8 @@ $strokeDiv-light: 1px solid #523b3b;
 .baseIconSize {
     width: 2rem;
     height: 2rem;
+    transition: 0.3s;
+    transform-origin: 50% 50%;
 }
 .iconSize20x20 {
     width: 1.667rem;
@@ -4943,7 +4967,10 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 2.4rem;
     height: 1.5rem;
 }
-.headerImgSkeleton {
+.creditsItemSkeleton {
+    flex: 1 1 35.10274rem;
+    min-width: 35.10274rem;
+    height: 29.64rem;
 }
 
 @keyframes pulse {
@@ -6008,6 +6035,12 @@ $strokeDiv-light: 1px solid #523b3b;
         top: 18px;
         font-size: $system-H3-2-px;
     }
+    .creditsItemSkeleton {
+        min-height: 268.5px;
+        width: 100%;
+        flex: 0;
+        min-width: 100%;
+    }
     .scheduleContainer {
         display: flex;
         flex-direction: column;
@@ -7038,6 +7071,9 @@ $strokeDiv-light: 1px solid #523b3b;
     }
     .transactionSkeleton {
         height: 56px;
+    }
+    .Toastify__toast {
+        font-size: 16px;
     }
 }
 
