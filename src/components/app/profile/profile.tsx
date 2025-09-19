@@ -29,9 +29,9 @@ export default function Profile() {
     };
 
     useEffect(() => {
-        if (tab && tab !== activeTab) {
-            setActiveTab(tab as string);
-        }
+        if (!tab) return;
+
+        setActiveTab((prev) => (prev === tab ? prev : tab));
     }, [tab]);
 
     return (

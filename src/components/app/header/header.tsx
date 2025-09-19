@@ -51,7 +51,7 @@ export default function Header() {
         if (isLoaded && headerRef.current) {
             gsap.fromTo(
                 headerRef.current,
-                { y: "0%" },
+                { y: "-100%" },
                 { y: "0%", duration: 2.5, ease: "power2.inOut", delay: 0.3 },
             );
         }

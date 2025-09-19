@@ -59,9 +59,8 @@ function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClo
             setFocusedIndex(null);
             setIsOpen(false);
             onClose();
-        } catch (err) {
+        } catch {
             handleErrorToast("Failed to submit application. Please try again later.");
-            console.error(err);
         }
     };
 
@@ -238,9 +237,8 @@ function StaffApplicationPopup({
             });
             setFocusedIndex(null);
             onClose();
-        } catch (err) {
+        } catch {
             handleErrorToast("Failed to submit application. Please try again later.");
-            console.error(err);
         }
     };
 

@@ -34,9 +34,8 @@ export default function ServerBuyPopup({ popupOpen, onClose, item }: ServerBuyPo
 
             handleSuccessToast(`You successfully bought ${item.name}!`);
             onClose();
-        } catch (err) {
+        } catch {
             handleErrorToast("Failed to complete purchase. Please try again later.");
-            console.error(err);
         }
     };
 

@@ -76,9 +76,8 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
             setIsFocused(false);
             setIsFocused2(false);
             onClose();
-        } catch (error) {
+        } catch {
             handleErrorToast("Failed to publish database. Please try again later.");
-            console.error(error);
         }
     };
 

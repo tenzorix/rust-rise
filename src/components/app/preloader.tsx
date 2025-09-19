@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { gsap } from "gsap";
 
 import { usePreloader } from "@/store/use-preloader";
 
 export default function Preloader() {
-    const preloaderTimeline = gsap.timeline({});
+    const preloaderTimeline = useMemo(() => gsap.timeline({}), []);
 
     useEffect(() => {
         gsap.to("html", { overflowY: "hidden" });
@@ -36,7 +36,7 @@ export default function Preloader() {
         }, 50);
 
         return () => clearInterval(readyCheckInterval);
-    }, [setLoaded]);
+    }, [setLoaded, preloaderTimeline]);
 
     return (
         <div className="preloader">

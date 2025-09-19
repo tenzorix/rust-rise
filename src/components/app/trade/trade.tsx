@@ -46,9 +46,8 @@ export default function Trade() {
             handleSuccessToast("Trade completed successfully!");
 
             clearAll();
-        } catch (err) {
+        } catch {
             handleErrorToast("Trade failed. Please try again later.");
-            console.error(err);
         }
     };
 
