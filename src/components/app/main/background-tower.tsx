@@ -1,22 +1,16 @@
 "use client";
 
-import type { RefObject } from "react";
-
 import Image from "next/image";
 
-type BackgroundTowerProps = {
-    towerRef: RefObject<HTMLImageElement>;
-};
-
-export default function BackgroundTower({ towerRef }: BackgroundTowerProps) {
+export default function BackgroundTower() {
     return (
         <Image
-            ref={towerRef}
-            src={"/assets/img/main-background/main.png"}
-            width={6600}
-            height={6600}
+            src={"/assets/img/main-background/main.svg"}
+            width={12000}
+            height={12000}
             alt="tower"
             className="mainBack-tower"
+            priority
         />
     );
 }
