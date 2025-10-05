@@ -7,7 +7,11 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import gsap from "gsap";
 import Lenis from "lenis";
 
+import LandingReviews from "@/components/app/landing-reviews";
+import LandingServers from "@/components/app/landing-servers";
+import MainDown from "@/components/app/main-down";
 import Main from "@/components/app/main/main";
+import PlayToEarn from "@/components/app/play-to-earn";
 
 import { usePreloader } from "@/store/use-preloader";
 
@@ -19,12 +23,25 @@ export default function Home() {
 
     const introCtxRef = useRef<gsap.Context | null>(null);
     const introTimelineRef = useRef<gsap.core.Timeline | null>(null);
+    const lenisRef = useRef<Lenis | null>(null);
 
     const { windowWidth, windowHeight } = useResize();
     const isLoaded = usePreloader((s) => s.isLoaded);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
+    }, []);
+
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+
+        const { scrollRestoration } = window.history;
+        window.history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+
+        return () => {
+            window.history.scrollRestoration = scrollRestoration ?? "auto";
+        };
     }, []);
 
     const initScrollAnimations = useCallback(() => {
@@ -124,10 +141,119 @@ export default function Home() {
                             duration: 1,
                         },
                         "main",
-                    );
+                    )
+                    .add("second")
+                    .to(
+                        ".mainBack-tower",
+                        {
+                            y: 30 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-bird-1",
+                        {
+                            y: -10 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-bird-2",
+                        {
+                            y: -90 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-bird-3",
+                        {
+                            y: -10 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "second",
+                    )
+                    .to(".mainCard-1", { y: -150 * vh, duration: 1 }, "second")
+                    .to(".mainCard-2", { y: -150 * vh, duration: 0.95 }, "second")
+                    .to(".mainCard-3", { y: -150 * vh, duration: 0.85 }, "second")
+                    .to(".mainCard-4", { y: -150 * vh, duration: 0.75 }, "second")
+                    .to(".mainCardCredit", { y: -150 * vh, duration: 0.9 }, "second")
+                    .to(
+                        ".mainBack-rocket-1",
+                        { x: -25 * vw, y: 20 * vh, duration: 1, opacity: 0 },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-rocket-2",
+                        { x: -50 * vw, y: 70 * vh, duration: 1, opacity: 0 },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-rocket-3",
+                        { x: -30 * vw, y: 70 * vh, duration: 1, opacity: 0 },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-fire",
+                        { x: -20 * vw, y: -40 * vh, duration: 1, opacity: 0 },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-smoke-1",
+                        { x: -50 * vw, y: -30 * vh, duration: 1, opacity: 0 },
+                        "second",
+                    )
+                    .to(
+                        ".mainBack-smoke-2",
+                        { x: -75 * vw, y: -60 * vh, duration: 1, opacity: 0 },
+                        "second",
+                    )
+                    .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "second");
             } else {
                 // mobile-only
             }
+
+            const landingTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".landingServersContainer",
+                    start: "top top",
+                    end: windowWidth > 850 ? "+=250%" : "+=200%",
+                    scrub: 1,
+                    pin: windowWidth > 850,
+                    anticipatePin: 1,
+                },
+                defaults: { ease: "power1.out" },
+            });
+
+            landingTimeline
+                .add("landing-intro")
+                .from(".landingServersText", { y: 20 * vh, duration: 1 }, "landing-intro")
+                .from(
+                    ".landingServersImg",
+                    { y: 110 * vh, rotate: 0, duration: 1 },
+                    "landing-intro",
+                )
+                .from(".landingServersBigCard", { y: 210 * vh, duration: 1 }, "landing-intro")
+                .from(".landingServersSmallCard1", { y: 200 * vh, duration: 1 }, "landing-intro")
+                .from(".landingServersSmallCard2", { y: 100 * vh, duration: 1 }, "landing-intro")
+                .add("landing-cards")
+                .to(
+                    ".landingServersImg",
+                    { y: -20 * vh, scale: 1.05, rotate: 15, duration: 1 },
+                    "landing-cards",
+                )
+                .to(".landingServersBigCard", { y: -100 * vh, duration: 1 }, "landing-cards")
+                .to(".landingServersSmallCard1", { y: -140 * vh, duration: 1 }, "landing-cards")
+                .to(".landingServersSmallCard2", { y: -140 * vh, duration: 0.6 }, "landing-cards")
+                .from(".landingServersBigCard2", { y: 210 * vh, duration: 1 }, "landing-cards")
+                .from(".landingServersSmallCard3", { y: 200 * vh, duration: 1 }, "landing-cards")
+                .from(".landingServersSmallCard4", { y: 100 * vh, duration: 1 }, "landing-cards");
         }, scope);
     }, [windowHeight, windowWidth]);
 
@@ -154,6 +280,14 @@ export default function Home() {
             });
             introTimelineRef.current = tl;
 
+            lenisRef.current?.stop();
+            lenisRef.current?.scrollTo(0, { immediate: true });
+
+            tl.eventCallback("onComplete", () => {
+                lenisRef.current?.start();
+                ScrollTrigger.refresh();
+            });
+
             const add = (target: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
                 tl.fromTo(target, from, to, 0);
             };
@@ -174,12 +308,17 @@ export default function Home() {
         return () => {
             introCtxRef.current?.revert();
             introTimelineRef.current?.kill();
+            lenisRef.current?.start();
         };
     }, [isLoaded]);
 
     // Lenis
     useEffect(() => {
         const lenis = new Lenis({ smoothWheel: true });
+        lenisRef.current = lenis;
+
+        lenis.stop();
+        lenis.scrollTo(0, { immediate: true });
         const updateScrollTrigger = () => ScrollTrigger.update();
         lenis.on("scroll", updateScrollTrigger);
 
@@ -192,13 +331,18 @@ export default function Home() {
         return () => {
             lenis.off("scroll", updateScrollTrigger);
             lenis.destroy();
+            lenisRef.current = null;
         };
     }, []);
 
     return (
-        <>
+        <div className="animation-block">
             <Main />
-            <div className="gsapExam"></div>
-        </>
+            <LandingServers />
+            <div className="gsapSpace"></div>
+            {/* <PlayToEarn />
+            <LandingReviews />
+            <MainDown /> */}
+        </div>
     );
 }

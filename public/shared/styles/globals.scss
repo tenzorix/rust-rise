@@ -501,9 +501,14 @@ $strokeDiv-light: 1px solid #523b3b;
 
 /////////////////
 
+.gsapSpace {
+    height: 700vh;
+}
+
 .mainContainer {
     width: 100vw;
     height: 100vh;
+    position: relative;
 }
 
 .mainHeader {
@@ -656,8 +661,17 @@ $strokeDiv-light: 1px solid #523b3b;
 .mainBack-bird-3,
 .mainBack-smoke-1,
 .mainBack-smoke-2,
+.mainBack-fire,
 .mainSlogan,
-.mainCards,
+.mainCard,
+.mainCardCredit,
+.landingServersContainer,
+.landingServersText,
+.landingServersImg,
+.landingServersBigCard,
+.landingServersSmallCard1,
+.landingServersSmallCard2,
+.landingServersContainer,
 .mainBack-fire {
     transform: translateZ(0);
     backface-visibility: hidden;
@@ -742,6 +756,460 @@ $strokeDiv-light: 1px solid #523b3b;
     top: 18rem;
     z-index: 3;
     transform: rotate(-122deg);
+}
+
+////////////////
+
+.landingServersContainer {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.landingServersImg {
+    width: 113.61301rem;
+    height: 113.5274rem;
+    position: absolute;
+    right: -20vw;
+    z-index: 2;
+    top: -22.5vh;
+}
+.landingServersText {
+    font-family: "Buyan";
+    font-size: $H1;
+    font-weight: 700;
+    line-height: 92%;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    position: absolute;
+    left: 2.5rem;
+    bottom: 0;
+}
+.landingServersText2 {
+    color: rgba(255, 255, 255, 0.26);
+}
+.landingServersBigCard {
+    display: flex;
+    width: 44.52055rem;
+    height: 55.13699rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.36986rem;
+    position: absolute;
+    bottom: 87.5%;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    z-index: 1;
+}
+.landingServersBigCard2 {
+    display: flex;
+    width: 44.52055rem;
+    height: 55.13699rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.36986rem;
+    position: absolute;
+    bottom: 87.5%;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    z-index: 1;
+}
+.landingServersBigCardName {
+    font-size: 2.39726rem;
+    font-weight: 500;
+    line-height: normal;
+}
+.landingServersBigCardContent {
+    display: flex;
+    padding: 2.05479rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 0 0;
+    align-self: stretch;
+    border-radius: 16.4px;
+    background: rgba(24, 16, 16, 0.8);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+.landingServersBigCardContentImgContainer {
+    display: flex;
+    width: 40.41096rem;
+    padding: 5.56507rem 4.62329rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+}
+.landingServersBigCardContentImg {
+    width: 100%;
+    height: 100%;
+}
+.landingServersBigCardContentText {
+    color: $txt-third;
+    font-size: $system-H4;
+    font-weight: 500;
+    line-height: normal;
+}
+.landingServersSmallCard {
+    display: flex;
+    width: 21.40411rem;
+    height: 32.61986rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.36986rem;
+    position: absolute;
+    z-index: 3;
+}
+.landingServersSmallCard1 {
+    left: 10%;
+    top: 15%;
+}
+.landingServersSmallCard2 {
+    right: 10%;
+    top: 52.5%;
+}
+.landingServersSmallCard3 {
+    left: 10%;
+    top: 52.5%;
+}
+.landingServersSmallCard4 {
+    right: 10%;
+    top: 15%;
+}
+.landingServersSmallCardName {
+    font-size: $txt-2;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.landingServersSmallCardContentImgContainer {
+    display: flex;
+    padding: 5.56507rem 1.8rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85616rem;
+    flex: 1 0 0;
+}
+
+////////////////
+
+.pteContainer {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+.pteMainContainer {
+    width: 146.75505rem;
+    height: 156.13219rem;
+    position: absolute;
+    left: -24vw;
+    top: -35vh;
+    z-index: 2;
+    pointer-events: none;
+}
+.pteMainImg {
+    width: 100%;
+    height: 100%;
+}
+.pteWordsContainer {
+    width: 318.14803rem;
+    position: absolute;
+    z-index: 1;
+    top: 32vh;
+    left: -32.5vw;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.pteWordsImg {
+    height: 100%;
+    width: 100%;
+}
+.pteWords {
+    text-align: center;
+    font-size: $system-H4;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    width: 47.17466rem;
+    margin-top: 0.68rem;
+}
+.pteLogIn {
+    width: 18.92123rem;
+    height: 4.45205rem;
+    margin-top: 3.42rem;
+    position: relative;
+    z-index: 4;
+}
+.pteWordsImgContainer {
+    position: relative;
+    overflow: hidden;
+}
+.pteDollar1Img {
+    width: 14.01875rem;
+    height: 14.21378rem;
+    position: absolute;
+    left: 41%;
+    top: -20%;
+}
+.pteDollar2Img {
+    width: 14.01875rem;
+    height: 14.21378rem;
+    position: absolute;
+    left: 60%;
+    bottom: -20%;
+}
+.pteMainDollar1Img {
+    width: 14.01875rem;
+    height: 14.21378rem;
+    position: absolute;
+    left: 40%;
+    bottom: 22.5%;
+}
+.pteMainDollar2Img {
+    width: 15rem;
+    height: 15rem;
+    position: absolute;
+    left: 45%;
+    top: 50%;
+}
+.pteMainDollar3Img {
+    width: 12.61798rem;
+    height: 13.28776rem;
+    position: absolute;
+    right: 25%;
+    top: 37.5%;
+}
+.pteMainCredit1Img {
+    width: 17.8042rem;
+    height: 14.14486rem;
+    transform: rotate(-156.739deg);
+    position: absolute;
+    left: 32%;
+    bottom: 32.5%;
+}
+.pteMainCredit2Img {
+    width: 15rem;
+    height: 16rem;
+    flex-shrink: 0;
+    position: absolute;
+    left: 32.25%;
+    top: 45.25%;
+}
+.pteMainCredit3Img {
+    width: 10.13433rem;
+    height: 8.05146rem;
+    transform: rotate(75deg);
+    position: absolute;
+    left: 45%;
+    bottom: 30%;
+}
+.pteMainCredit4Img {
+    width: 10.13433rem;
+    height: 8.05146rem;
+    transform: rotate(-90deg);
+    position: absolute;
+    right: 30%;
+    bottom: 31%;
+}
+.pteMainCredit5Img {
+    width: 10.13433rem;
+    height: 8.05146rem;
+    transform: rotate(75deg);
+    position: absolute;
+    right: 31%;
+    top: 34%;
+}
+.pteMainCredit6Img {
+    width: 16.85437rem;
+    height: 15.64118rem;
+    position: absolute;
+    right: 22%;
+    bottom: 30%;
+}
+
+/////////////////
+
+.landingReviewsContainer {
+    width: 100vw;
+    height: 200vh;
+    position: relative;
+    display: flex;
+    gap: 0.86rem;
+    padding: 0 0.86rem;
+}
+.landingReview {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 45.71918rem;
+    padding: 2.56849rem 2.56849rem 1.36986rem 2.56849rem;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10.2px;
+    background: $frameBg-secondary;
+}
+.landingReviewStars {
+    display: flex;
+    align-items: center;
+    gap: 0.42808rem;
+}
+.landingReviewName {
+    font-family: "Buyan";
+    font-size: $system-H1;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.landingReviewUp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85616rem;
+    align-self: stretch;
+}
+.landingReviewDate {
+    color: $txt-secondary;
+    text-align: right;
+    align-self: flex-end;
+    font-size: $txt-3;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.landingReviewsColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.86rem;
+}
+.landingReviewsColumn2 {
+    margin-top: 12.16rem;
+}
+.landingReviewsInteract {
+    display: flex;
+    width: 31.93493rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.71233rem;
+    margin-bottom: 2.56rem;
+}
+.landingReviewsInteractText {
+    font-size: 2.05479rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.landingReviewsInteractRate {
+    text-shadow: 0 0 154px rgba(255, 255, 255, 0.35);
+    font-family: "Buyan";
+    font-size: $H1;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 92%;
+}
+.landingReviewsInteractBtn {
+    display: flex;
+    width: 18.92123rem;
+    height: 4.45205rem;
+    position: relative;
+    z-index: 1;
+}
+.landingReviewBack {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 27.4458rem;
+    height: 21.43733rem;
+}
+
+////////////////
+
+.mainDown {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+.mainDownBack {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%),
+        url(/assets/img/main-down/main-down-back.svg) lightgray 50% / cover no-repeat;
+}
+.mainDownBackLogoImg {
+    width: 216.26712rem;
+    height: 216.26712rem;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    opacity: 40%;
+    transform: translateX(-50%) translateY(-50%);
+}
+.mainDownBackSmoke1 {
+    width: 100%;
+    height: 59.33219rem;
+    position: absolute;
+    bottom: 0;
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 4;
+    transform: scaleX(-1);
+}
+.mainDownBackSmoke2 {
+    width: 60.35959rem;
+    height: 107.19178rem;
+    transform: rotate(-96.007deg);
+    position: absolute;
+    bottom: 0;
+    z-index: 5;
+    bottom: -50vh;
+    left: 10vw;
+    opacity: 50%;
+}
+.mainDownBackSmoke3 {
+    width: 60.35959rem;
+    height: 107.19178rem;
+    transform: rotate(-96.007deg);
+    position: absolute;
+    bottom: 0;
+    z-index: 5;
+    bottom: -50vh;
+    right: 0;
+    opacity: 50%;
+    z-index: 3;
+}
+.mainDownBackDoor {
+    width: 80rem;
+    height: 126rem;
+    position: absolute;
+    z-index: 2;
+    left: -6vw;
+    bottom: -25vh;
+}
+.mainDownBackMan {
+    width: 81.07928rem;
+    height: 104.36678rem;
+    transform: rotate(-2.982deg);
+    position: absolute;
+    z-index: 2;
+    left: 6vw;
+    bottom: -25vh;
+}
+.mainDownContent {
+    bottom: 10.6rem;
+    right: 13.7rem;
+    position: absolute;
+    z-index: 5;
 }
 
 /////////////////
@@ -5167,10 +5635,6 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .animatePulse {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.gsapExam {
-    height: 100vh;
 }
 
 @media (max-width: 1700px) {

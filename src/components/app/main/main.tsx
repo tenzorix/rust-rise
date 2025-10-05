@@ -38,7 +38,7 @@ const links = [
 
 export default function Main() {
     return (
-        <div className="mainContainer animation-block">
+        <div className="mainContainer">
             <div className="mainContent">
                 <h1 className="mainHeader">
                     Ready to play.
