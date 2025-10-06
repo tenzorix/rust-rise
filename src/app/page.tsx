@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import gsap from "gsap";
 import Lenis from "lenis";
 
+import Footer from "@/components/app/footer";
 import LandingReviews from "@/components/app/landing-reviews";
 import LandingServers from "@/components/app/landing-servers";
 import MainDown from "@/components/app/main-down";
@@ -51,8 +52,8 @@ export default function Home() {
         const vh = windowHeight / 100;
 
         // ScrollTrigger end
-        let scrollTimelineEnd = "top -100%";
-        if (navigator.userAgent.match(/firefox|fxios/i)) scrollTimelineEnd = "top -150%";
+        let scrollTimelineEnd = "top -600%";
+        if (navigator.userAgent.match(/firefox|fxios/i)) scrollTimelineEnd = "top -650%";
         if (window.outerWidth < 850) scrollTimelineEnd = "top -1000px";
 
         const scrollTimelineTrigger = `.animation-block`;
@@ -77,12 +78,13 @@ export default function Home() {
             const timeline = scrollTimelineRef.current;
             if (!timeline) return;
 
-            gsap.set(".mainBack-tower", { transformOrigin: "50% 0%" });
+            gsap.set(".mainDownBackground", { autoAlpha: 0 });
+            gsap.set(".mainDownBackLogoImg", { autoAlpha: 0 });
 
             if (windowWidth > 850) {
                 timeline
                     .add("main")
-                    .to(".mainContent", { y: -40 * vh, duration: 1 }, "main")
+                    .to(".mainContent", { y: -60 * vh, duration: 1 }, "main")
                     .to(".mainBack-bird-1", { x: 20 * vw, duration: 1, scale: 0.33 }, "main")
                     .to(
                         ".mainBack-bird-2",
@@ -137,7 +139,6 @@ export default function Home() {
                             x: -42 * vw,
                             y: 45 * vh,
                             transformOrigin: "50% 0%",
-                            force3D: true,
                             duration: 1,
                         },
                         "main",
@@ -214,46 +215,109 @@ export default function Home() {
                         { x: -75 * vw, y: -60 * vh, duration: 1, opacity: 0 },
                         "second",
                     )
-                    .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "second");
+                    .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "second")
+                    .add("landing-intro")
+                    .from(".landingServersText", { y: 20 * vh, duration: 1 }, "landing-intro")
+                    .from(
+                        ".landingServersImg",
+                        { y: 110 * vh, rotate: 0, duration: 1 },
+                        "landing-intro",
+                    )
+                    .from(".landingServersBigCard", { y: 210 * vh, duration: 1 }, "landing-intro")
+                    .from(
+                        ".landingServersSmallCard1",
+                        { y: 200 * vh, duration: 1 },
+                        "landing-intro",
+                    )
+                    .from(
+                        ".landingServersSmallCard2",
+                        { y: 100 * vh, duration: 1 },
+                        "landing-intro",
+                    )
+                    .add("landing-cards")
+                    .to(
+                        ".landingServersImg",
+                        { y: -10 * vh, scale: 1.1, rotate: 15, duration: 1 },
+                        "landing-cards",
+                    )
+                    .to(".landingServersBigCard", { y: -100 * vh, duration: 1 }, "landing-cards")
+                    .to(".landingServersSmallCard1", { y: -140 * vh, duration: 1 }, "landing-cards")
+                    .to(
+                        ".landingServersSmallCard2",
+                        { y: -140 * vh, duration: 0.6 },
+                        "landing-cards",
+                    )
+                    .from(".landingServersBigCard2", { y: 210 * vh, duration: 1 }, "landing-cards")
+                    .from(
+                        ".landingServersSmallCard3",
+                        { y: 200 * vh, duration: 1 },
+                        "landing-cards",
+                    )
+                    .from(
+                        ".landingServersSmallCard4",
+                        { y: 100 * vh, duration: 1 },
+                        "landing-cards",
+                    )
+                    .add("pte")
+                    .to(".landingServersText", { y: -100 * vh, duration: 0.75 }, "pte")
+                    .to(".landingServersImg", { y: -120 * vh, duration: 1 }, "pte")
+                    .to(".landingServersBigCard2", { y: -100 * vh, duration: 1 }, "pte")
+                    .to(".landingServersSmallCard3", { y: -100 * vh, duration: 0.4 }, "pte")
+                    .to(".landingServersSmallCard4", { y: -100 * vh, duration: 0.4 }, "pte")
+                    .to(".pteWordsContainer", { y: -100 * vh, duration: 1 }, "pte")
+                    .to(".pteMainDollar1Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteMainDollar2Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteMainDollar3Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteDollar1Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteDollar2Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteMainContainer", { y: -100 * vh, duration: 1 }, "pte")
+                    .add("reviews")
+                    .to(".pteMainContainer", { y: -220 * vh, duration: 0.8 }, "reviews")
+                    .to(".pteWordsContainer", { y: -200 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainDollar1Img", { y: 20 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainDollar2Img", { y: 10 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainDollar3Img", { y: -10 * vh, duration: 1 }, "reviews")
+                    .to(".pteDollar1Img", { y: 10 * vh, duration: 1 }, "reviews")
+                    .to(".pteDollar2Img", { y: -5 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainCredit6Img", { y: 30 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainCredit1Img", { y: -10 * vh, x: -5 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainCredit2Img", { y: 10 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainCredit3Img", { y: -20 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainCredit4Img", { y: -5 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainCredit5Img", { y: 10 * vh, duration: 1 }, "reviews")
+                    .to(".landingReviewsContainer", { y: 10 * vh, duration: 1 }, "reviews")
+                    .to(
+                        ".landingReviewsColumn2",
+                        { paddingTop: `${27}rem`, duration: 1 },
+                        "reviews",
+                    )
+                    .add("reviews-second")
+                    .to(".landingReviewsContainer", { y: -125 * vh, duration: 1 }, "reviews-second")
+                    .add("main-down")
+                    .to(".landingReviewsContainer", { y: -220 * vh, duration: 1 }, "main-down")
+                    .to(".mainDownBackground", { autoAlpha: 1, duration: 1 }, "main-down")
+                    .to(
+                        ".mainDownBackLogoImg",
+                        { autoAlpha: 0.4, y: -110 * vh, duration: 1 },
+                        "main-down",
+                    )
+                    .to(".mainDownBack", { y: -100 * vh, duration: 1 }, "main-down")
+                    .to(".mainDownBackDoor", { y: 0 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackMan", { y: 0 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownContent", { y: 0 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackSmoke2", { y: 0 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackSmoke3", { y: 0 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .add("footer")
+                    .to(".mainDownBackSmoke2", { y: -10 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackSmoke3", { y: -10 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackLogoImg", { y: -170 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackDoor", { y: -25 * vh, x: 0 * vw, duration: 1 }, "footer")
+                    .to(".mainDownBackMan", { y: -25 * vh, x: 0 * vw, duration: 1 }, "footer")
+                    .to(".mainDownContent", { y: -25 * vh, x: 0 * vw, duration: 1 }, "footer")
+                    .to(".footerContainer", { y: 0 * vh, x: 0 * vw, duration: 1 }, "footer");
             } else {
                 // mobile-only
             }
-
-            const landingTimeline = gsap.timeline({
-                scrollTrigger: {
-                    trigger: ".landingServersContainer",
-                    start: "top top",
-                    end: windowWidth > 850 ? "+=250%" : "+=200%",
-                    scrub: 1,
-                    pin: windowWidth > 850,
-                    anticipatePin: 1,
-                },
-                defaults: { ease: "power1.out" },
-            });
-
-            landingTimeline
-                .add("landing-intro")
-                .from(".landingServersText", { y: 20 * vh, duration: 1 }, "landing-intro")
-                .from(
-                    ".landingServersImg",
-                    { y: 110 * vh, rotate: 0, duration: 1 },
-                    "landing-intro",
-                )
-                .from(".landingServersBigCard", { y: 210 * vh, duration: 1 }, "landing-intro")
-                .from(".landingServersSmallCard1", { y: 200 * vh, duration: 1 }, "landing-intro")
-                .from(".landingServersSmallCard2", { y: 100 * vh, duration: 1 }, "landing-intro")
-                .add("landing-cards")
-                .to(
-                    ".landingServersImg",
-                    { y: -20 * vh, scale: 1.05, rotate: 15, duration: 1 },
-                    "landing-cards",
-                )
-                .to(".landingServersBigCard", { y: -100 * vh, duration: 1 }, "landing-cards")
-                .to(".landingServersSmallCard1", { y: -140 * vh, duration: 1 }, "landing-cards")
-                .to(".landingServersSmallCard2", { y: -140 * vh, duration: 0.6 }, "landing-cards")
-                .from(".landingServersBigCard2", { y: 210 * vh, duration: 1 }, "landing-cards")
-                .from(".landingServersSmallCard3", { y: 200 * vh, duration: 1 }, "landing-cards")
-                .from(".landingServersSmallCard4", { y: 100 * vh, duration: 1 }, "landing-cards");
         }, scope);
     }, [windowHeight, windowWidth]);
 
@@ -265,7 +329,7 @@ export default function Home() {
         };
     }, [initScrollAnimations]);
 
-    // Intro-анимации (фон + контент) — по классам
+    // Intro-анимации
     useEffect(() => {
         if (!isLoaded) return;
 
@@ -312,7 +376,6 @@ export default function Home() {
         };
     }, [isLoaded]);
 
-    // Lenis
     useEffect(() => {
         const lenis = new Lenis({ smoothWheel: true });
         lenisRef.current = lenis;
@@ -339,10 +402,11 @@ export default function Home() {
         <div className="animation-block">
             <Main />
             <LandingServers />
-            <div className="gsapSpace"></div>
-            {/* <PlayToEarn />
+            <PlayToEarn />
             <LandingReviews />
-            <MainDown /> */}
+            <MainDown />
+            <Footer />
+            <div className="gsapSpace"></div>
         </div>
     );
 }

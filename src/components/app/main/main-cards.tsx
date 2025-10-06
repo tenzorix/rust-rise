@@ -101,15 +101,6 @@ export default function MainCards() {
                     </div>
                 </div>
             </div>
-            <div className="mainCardCredit">
-                <Image
-                    src={"/assets/img/main-background/rust-info-credit.svg"}
-                    width={1000}
-                    height={1000}
-                    alt="advantage"
-                    className="mainCardImg"
-                />
-            </div>
             <div className="mainCard mainCard-2">
                 <Image
                     src={"/assets/img/main-background/rust-info-2.svg"}
@@ -131,6 +122,15 @@ export default function MainCards() {
             <div className="mainCard mainCard-4">
                 <Image
                     src={"/assets/img/main-background/rust-info-4.svg"}
+                    width={1000}
+                    height={1000}
+                    alt="advantage"
+                    className="mainCardImg"
+                />
+            </div>
+            <div className="mainCardCredit">
+                <Image
+                    src={"/assets/img/main-background/rust-info-credit.svg"}
                     width={1000}
                     height={1000}
                     alt="advantage"

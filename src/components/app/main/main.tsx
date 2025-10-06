@@ -1,7 +1,6 @@
 "use client";
 
 import MainBackground from "./main-background";
-import MainCards from "./main-cards";
 import Link from "next/link";
 
 import DiscordIcon from "~/discord";
@@ -18,7 +17,7 @@ const links = [
     },
     {
         href: "https://discord.com/",
-        icon: <DiscordIcon />,
+        icon: <DiscordIcon className="baseIconSize" />,
         className: "mainLink",
         target: "_blank" as const,
     },
@@ -30,7 +29,7 @@ const links = [
     },
     {
         href: "https://store.steampowered.com",
-        icon: <SteamIcon />,
+        icon: <SteamIcon className="baseIconSize" />,
         className: "mainLink",
         target: "_blank" as const,
     },

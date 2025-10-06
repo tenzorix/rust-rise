@@ -80,8 +80,8 @@ export default function PlayToEarn() {
             <div className="pteWordsContainer">
                 <div className="pteWordsImgContainer">
                     <Image
-                        src={"/assets/img/pte/pte-words.svg"}
-                        width={4000}
+                        src={"/assets/img/pte/pte-words.png"}
+                        width={16000}
                         height={2000}
                         alt="pte-main"
                         className="pteWordsImg"

@@ -69,7 +69,11 @@ function JobApplicationPopup({ popupOpen, onClose }: { popupOpen: boolean; onClo
             className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
             onClick={onClose}
         >
-            <div className="jobApplicationPopup" onClick={(e) => e.stopPropagation()}>
+            <div
+                className="jobApplicationPopup"
+                onClick={(e) => e.stopPropagation()}
+                data-lenis-prevent
+            >
                 <button className="confirmPopupClose" onClick={onClose}>
                     <CloseIcon />
                 </button>
@@ -423,7 +427,11 @@ function StaffApplicationPopup({
             className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
             onClick={onClose}
         >
-            <div className="staffApplicationPopup" onClick={(e) => e.stopPropagation()}>
+            <div
+                className="staffApplicationPopup"
+                onClick={(e) => e.stopPropagation()}
+                data-lenis-prevent
+            >
                 <button className="confirmPopupClose" onClick={onClose}>
                     <CloseIcon />
                 </button>
@@ -462,7 +470,11 @@ function Confirm({
             className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
             onClick={onClose}
         >
-            <div className="confirmPopup" onClick={(e) => e.stopPropagation()}>
+            <div
+                className="confirmPopup"
+                onClick={(e) => e.stopPropagation()}
+                data-lenis-prevent
+            >
                 <button className="confirmPopupClose" onClick={onClose}>
                     <CloseIcon />
                 </button>

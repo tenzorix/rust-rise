@@ -5,12 +5,15 @@ import StarIcon from "~/star";
 export default function LandingReviews() {
     return (
         <div className="landingReviewsContainer">
-            <div className="landingReviewsColumn">
+            <div className="landingReviewsColumn1">
                 <Review />
                 <Review />
                 <Review />
             </div>
-            <div className="landingReviewsColumn">
+            <div className="landingReviewsColumn2">
+                <Review />
+                <Review />
+                <Review />
                 <div className="landingReviewsInteract">
                     <span className="landingReviewsInteractText">Reviews about us</span>
                     <span className="landingReviewsInteractRate">4.9</span>
@@ -18,11 +21,8 @@ export default function LandingReviews() {
                         <span className="logInText">Leave a review</span>
                     </button>
                 </div>
-                <Review />
-                <Review />
-                <Review />
             </div>
-            <div className="landingReviewsColumn landingReviewsColumn2">
+            <div className="landingReviewsColumn3">
                 <Review />
                 <Review />
                 <Review />

@@ -11,6 +11,7 @@ export default function MainDown() {
     return (
         <div className="mainDown">
             <div className="mainDownBack">
+                <div className="mainDownBackground"></div>
                 <Image
                     src={"/assets/img/main-down/main-down-smoke-1.svg"}
                     fill
@@ -48,8 +49,7 @@ export default function MainDown() {
                 <LogoIcon color="#0C0808" className="mainDownBackLogoImg" />
                 <div className="mainDownContent">
                     <h1 className="mainHeader">
-                        Ready to play.
-                        <br /> Always
+                        Ready to <br /> play. Always
                         <br /> reliable.
                     </h1>
 

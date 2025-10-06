@@ -502,7 +502,8 @@ $strokeDiv-light: 1px solid #523b3b;
 /////////////////
 
 .gsapSpace {
-    height: 700vh;
+    height: 600vh;
+    pointer-events: none;
 }
 
 .mainContainer {
@@ -578,6 +579,7 @@ $strokeDiv-light: 1px solid #523b3b;
     z-index: 1;
     top: 0;
     left: 0;
+    pointer-events: none;
 }
 
 .mainBack-tower {
@@ -664,6 +666,7 @@ $strokeDiv-light: 1px solid #523b3b;
 .mainBack-fire,
 .mainSlogan,
 .mainCard,
+.mainCards,
 .mainCardCredit,
 .landingServersContainer,
 .landingServersText,
@@ -672,6 +675,8 @@ $strokeDiv-light: 1px solid #523b3b;
 .landingServersSmallCard1,
 .landingServersSmallCard2,
 .landingServersContainer,
+.mainDownBack,
+.footerContainer,
 .mainBack-fire {
     transform: translateZ(0);
     backface-visibility: hidden;
@@ -717,14 +722,14 @@ $strokeDiv-light: 1px solid #523b3b;
 }
 .mainCardTradeContainer {
     position: absolute;
-    top: 13.5rem;
+    top: 11rem;
     left: 50%;
     transform: translateX(-50%);
 }
 .mainCardTradeChoices {
     width: 26.62671rem !important;
     padding: 1.36986rem !important;
-    height: 27.25rem !important;
+    height: 33.4rem !important;
     overflow: hidden;
 }
 .mainCardTradeChoice {
@@ -763,9 +768,10 @@ $strokeDiv-light: 1px solid #523b3b;
 .landingServersContainer {
     width: 100vw;
     height: 100vh;
-    position: absolute;
+    position: fixed;
     left: 0;
     top: 0;
+    pointer-events: none;
 }
 .landingServersImg {
     width: 113.61301rem;
@@ -773,7 +779,8 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     right: -20vw;
     z-index: 2;
-    top: -22.5vh;
+    top: -15vh;
+    transform: scale(1.1);
 }
 .landingServersText {
     font-family: "Buyan";
@@ -899,7 +906,10 @@ $strokeDiv-light: 1px solid #523b3b;
 .pteContainer {
     width: 100vw;
     height: 100vh;
-    position: relative;
+    position: fixed;
+    transform: translateY(100%);
+    left: 0;
+    top: 0;
 }
 .pteMainContainer {
     width: 146.75505rem;
@@ -909,6 +919,7 @@ $strokeDiv-light: 1px solid #523b3b;
     top: -35vh;
     z-index: 2;
     pointer-events: none;
+    transform: translateY(50%);
 }
 .pteMainImg {
     width: 100%;
@@ -954,6 +965,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     left: 41%;
     top: -20%;
+    transform: translateY(-100%);
 }
 .pteDollar2Img {
     width: 14.01875rem;
@@ -961,6 +973,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     left: 60%;
     bottom: -20%;
+    transform: translateY(100%);
 }
 .pteMainDollar1Img {
     width: 14.01875rem;
@@ -968,6 +981,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     left: 40%;
     bottom: 22.5%;
+    transform: translateY(100%);
 }
 .pteMainDollar2Img {
     width: 15rem;
@@ -975,6 +989,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     left: 45%;
     top: 50%;
+    transform: translateY(-100%);
 }
 .pteMainDollar3Img {
     width: 12.61798rem;
@@ -982,6 +997,7 @@ $strokeDiv-light: 1px solid #523b3b;
     position: absolute;
     right: 25%;
     top: 37.5%;
+    transform: translateY(100%);
 }
 .pteMainCredit1Img {
     width: 17.8042rem;
@@ -1036,10 +1052,14 @@ $strokeDiv-light: 1px solid #523b3b;
 .landingReviewsContainer {
     width: 100vw;
     height: 200vh;
-    position: relative;
+    position: fixed;
     display: flex;
     gap: 0.86rem;
     padding: 0 0.86rem;
+    top: 0;
+    left: 0;
+    transform: translateY(85%);
+    z-index: 2;
 }
 .landingReview {
     position: relative;
@@ -1048,10 +1068,11 @@ $strokeDiv-light: 1px solid #523b3b;
     height: 45.71918rem;
     padding: 2.56849rem 2.56849rem 1.36986rem 2.56849rem;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 15rem;
     align-items: center;
     border-radius: 10.2px;
     background: $frameBg-secondary;
+    z-index: 2;
 }
 .landingReviewStars {
     display: flex;
@@ -1081,13 +1102,23 @@ $strokeDiv-light: 1px solid #523b3b;
     font-weight: 500;
     line-height: normal;
 }
-.landingReviewsColumn {
+.landingReviewsColumn1 {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.86rem;
 }
 .landingReviewsColumn2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.86rem;
+}
+.landingReviewsColumn3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.86rem;
     margin-top: 12.16rem;
 }
 .landingReviewsInteract {
@@ -1097,6 +1128,9 @@ $strokeDiv-light: 1px solid #523b3b;
     align-items: center;
     gap: 1.71233rem;
     margin-bottom: 2.56rem;
+    position: absolute;
+    top: 0;
+    z-index: 1;
 }
 .landingReviewsInteractText {
     font-size: 2.05479rem;
@@ -1132,7 +1166,11 @@ $strokeDiv-light: 1px solid #523b3b;
 .mainDown {
     width: 100vw;
     height: 100vh;
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateY(100%);
+    z-index: 1;
 }
 
 .mainDownBack {
@@ -1140,7 +1178,11 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 100vw;
     height: 100vh;
     position: absolute;
-    overflow: hidden;
+}
+.mainDownBackground {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
     background:
         linear-gradient(180deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%),
         url(/assets/img/main-down/main-down-back.svg) lightgray 50% / cover no-repeat;
@@ -1153,7 +1195,7 @@ $strokeDiv-light: 1px solid #523b3b;
     top: 50%;
     z-index: 1;
     opacity: 40%;
-    transform: translateX(-50%) translateY(-50%);
+    transform: translateX(-50%) translateY(-35%);
 }
 .mainDownBackSmoke1 {
     width: 100%;
@@ -1175,6 +1217,7 @@ $strokeDiv-light: 1px solid #523b3b;
     bottom: -50vh;
     left: 10vw;
     opacity: 50%;
+    transform: rotate(-90deg) translateY(15vh) translateX(-5vw);
 }
 .mainDownBackSmoke3 {
     width: 60.35959rem;
@@ -1187,6 +1230,7 @@ $strokeDiv-light: 1px solid #523b3b;
     right: 0;
     opacity: 50%;
     z-index: 3;
+    transform: translateY(10vh) translateX(5vw);
 }
 .mainDownBackDoor {
     width: 80rem;
@@ -1195,11 +1239,12 @@ $strokeDiv-light: 1px solid #523b3b;
     z-index: 2;
     left: -6vw;
     bottom: -25vh;
+    transform: translateY(50%) translateX(5vw);
 }
 .mainDownBackMan {
     width: 81.07928rem;
     height: 104.36678rem;
-    transform: rotate(-2.982deg);
+    transform: rotate(-2.982deg) translateY(60%) translateX(10vw);
     position: absolute;
     z-index: 2;
     left: 6vw;
@@ -1210,6 +1255,7 @@ $strokeDiv-light: 1px solid #523b3b;
     right: 13.7rem;
     position: absolute;
     z-index: 5;
+    transform: translateY(75%);
 }
 
 /////////////////
@@ -4754,7 +4800,7 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.35);
-    z-index: 11;
+    z-index: 12;
     transition: 0.3s;
     transform: translateY(20px);
     opacity: 0;
@@ -5533,9 +5579,8 @@ $strokeDiv-light: 1px solid #523b3b;
     bottom: 0;
     max-width: 1920px;
     width: 100%;
-    z-index: 10;
-    transition: 0.3s;
     z-index: 11;
+    transform: translateY(50vh);
 }
 .footer {
     width: 100%;
@@ -5544,7 +5589,6 @@ $strokeDiv-light: 1px solid #523b3b;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     position: relative;
-    z-index: 11;
 }
 .footerContent {
     height: 100%;
@@ -5735,6 +5779,39 @@ $strokeDiv-light: 1px solid #523b3b;
     }
     .mainSlogan {
         font-size: 31rem;
+    }
+    .pteMainContainer {
+        transform: scale(0.9) translateY(25%);
+        left: -30vw;
+        top: -50vh;
+    }
+    .pteWordsContainer {
+        top: 30vh;
+        left: -47vw;
+        transform: scale(0.9);
+    }
+    .mainDownBackDoor {
+        transform: scale(0.9) translateY(50%) translateX(5vw);
+        left: -11vw;
+        bottom: -45vh;
+    }
+    .mainDownBackMan {
+        transform: rotate(-2.982deg) scale(0.9) translateY(60%) translateX(10vw);
+        left: 2vw;
+        bottom: -42.5vh;
+    }
+    .mainDownContent {
+        right: 10rem;
+    }
+    .landingServersImg {
+        right: -20vw;
+        z-index: 2;
+        top: -22.5vh;
+        transform: scale(1);
+    }
+    .mainCardTradeChoices {
+        height: 29.75rem !important;
+        overflow: hidden;
     }
 }
 @media (max-width: 850px) {

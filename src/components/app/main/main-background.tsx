@@ -5,7 +5,6 @@ import BackgroundEffects from "./background-effects";
 import BackgroundRockets from "./background-rockets";
 import BackgroundTower from "./background-tower";
 import MainCards from "./main-cards";
-import Image from "next/image";
 
 export default function MainBackground() {
     return (

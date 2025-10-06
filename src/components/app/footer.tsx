@@ -63,85 +63,87 @@ export default function Footer() {
     };
 
     return (
-        <div className="footerContainer">
-            <footer className="footer">
-                <div className="subtractLeftFooter">
-                    <Subtract />
-                </div>
-                <div className="subtractRightFooter">
-                    <Subtract />
-                </div>
-                <div className="footerContent">
-                    <div className="footerInfoContainer">
-                        <Link href="/" className="logoFooter">
-                            <Image
-                                width={1000}
-                                height={1000}
-                                src="/assets/img/logoFooter.png"
-                                alt="logo"
-                                className="logoFooter"
-                            />
-                        </Link>
-                        <div className="footerInfo">
-                            <span>
-                                © 2025 Rust Rise
-                                <br />
-                                ALL RIGHTS RESERVED.
-                            </span>
-                            <Link href="/" className="footerInfoText">
-                                Privacy Policy
-                            </Link>
-                        </div>
+        <>
+            <div className="footerContainer">
+                <footer className="footer">
+                    <div className="subtractLeftFooter">
+                        <Subtract />
                     </div>
-
-                    <div className="footerLinksContainer">
-                        <div className="footerLinks">
-                            <span className="footerLinksHeader">RUST RISE</span>
-                            {RUST_RISE_ITEMS.map(({ label, href }) => (
-                                <Link key={href} href={href} className="footerLink">
-                                    {label}
-                                </Link>
-                            ))}
-                        </div>
-
-                        <div className="footerLinks">
-                            <span className="footerLinksHeader">Application</span>
-                            {APPLICATION_ITEMS.map(({ label, href, key }) => (
-                                <button
-                                    key={href}
-                                    className="footerLink"
-                                    onClick={() => {
-                                        handleApplicationAction(key ?? "");
-                                    }}
-                                >
-                                    {label}
-                                </button>
-                            ))}
-                        </div>
-
-                        {leaderboardChunks.map((chunk, idx) => (
-                            <div className="footerLinks" key={idx}>
-                                <span
-                                    className={`footerLinksHeader ${
-                                        idx > 0 ? "footerLinksHeaderHide" : ""
-                                    }`}
-                                >
-                                    LEADERBOARD
+                    <div className="subtractRightFooter">
+                        <Subtract />
+                    </div>
+                    <div className="footerContent">
+                        <div className="footerInfoContainer">
+                            <Link href="/" className="logoFooter">
+                                <Image
+                                    width={1000}
+                                    height={1000}
+                                    src="/assets/img/logoFooter.png"
+                                    alt="logo"
+                                    className="logoFooter"
+                                />
+                            </Link>
+                            <div className="footerInfo">
+                                <span>
+                                    © 2025 Rust Rise
+                                    <br />
+                                    ALL RIGHTS RESERVED.
                                 </span>
-                                {chunk.map(({ label, tab }) => (
-                                    <Link
-                                        key={tab}
-                                        href={`/leaderboard?tab=${tab}`}
-                                        className="footerLink"
-                                    >
+                                <Link href="/" className="footerInfoText">
+                                    Privacy Policy
+                                </Link>
+                            </div>
+                        </div>
+
+                        <div className="footerLinksContainer">
+                            <div className="footerLinks">
+                                <span className="footerLinksHeader">RUST RISE</span>
+                                {RUST_RISE_ITEMS.map(({ label, href }) => (
+                                    <Link key={href} href={href} className="footerLink">
                                         {label}
                                     </Link>
                                 ))}
                             </div>
-                        ))}
+
+                            <div className="footerLinks">
+                                <span className="footerLinksHeader">Application</span>
+                                {APPLICATION_ITEMS.map(({ label, href, key }) => (
+                                    <button
+                                        key={href}
+                                        className="footerLink"
+                                        onClick={() => {
+                                            handleApplicationAction(key ?? "");
+                                        }}
+                                    >
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {leaderboardChunks.map((chunk, idx) => (
+                                <div className="footerLinks" key={idx}>
+                                    <span
+                                        className={`footerLinksHeader ${
+                                            idx > 0 ? "footerLinksHeaderHide" : ""
+                                        }`}
+                                    >
+                                        LEADERBOARD
+                                    </span>
+                                    {chunk.map(({ label, tab }) => (
+                                        <Link
+                                            key={tab}
+                                            href={`/leaderboard?tab=${tab}`}
+                                            className="footerLink"
+                                        >
+                                            {label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </footer>
+                </footer>
+            </div>
             <ApplicationPopups
                 jobApplicationOpen={jobApplicationPopupOpen}
                 onCloseJobApplication={() => setJobApplicationPopupOpen(false)}
@@ -151,6 +153,6 @@ export default function Footer() {
                 confirmText={popupText}
                 onCloseConfirm={() => setPopupOpen(false)}
             />
-        </div>
+        </>
     );
 }
