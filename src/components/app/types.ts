@@ -1,4 +1,10 @@
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import type {
+    Dispatch,
+    HTMLAttributeAnchorTarget,
+    ReactNode,
+    RefObject,
+    SetStateAction,
+} from "react";
 
 import type { SliderConfigId } from "@/constants/filter-browser";
 
@@ -122,6 +128,94 @@ export type ReviewsSectionProps = {
     title?: string;
 };
 
+export type LandingReviewColumn = {
+    key: string;
+    className: string;
+    reviewsCount: number;
+    includeInteract?: boolean;
+};
+
+export type LandingServerBigCard = {
+    containerClassName: string;
+    cardClassName: string;
+    name: string;
+    description: string;
+};
+
+export type LandingServerSmallCard = {
+    className: string;
+    name: string;
+};
+
+export type LandingServerSmallCardGroup = {
+    containerClassName: string;
+    cards: LandingServerSmallCard[];
+};
+
+export type MainLinkConfig = {
+    href: string;
+    icon: ReactNode;
+    className: string;
+    label?: string;
+    target?: HTMLAttributeAnchorTarget;
+};
+
+export type MainBackgroundImageConfig = {
+    src: string;
+    width: number;
+    height: number;
+    className: string;
+    alt: string;
+};
+
+export type MainCardImageConfig = {
+    key: string;
+    wrapperClassName: string;
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    imageClassName?: string;
+};
+
+export type MainTradeChoiceConfig = {
+    key: "my" | "rise";
+    title: string;
+    className: string;
+};
+
+export type MainTradeItems = {
+    readonly my: readonly TradeItemProps[];
+    readonly rise: readonly TradeItemProps[];
+};
+
+export type MainConstants = {
+    readonly links: readonly MainLinkConfig[];
+    readonly backgroundBirds: readonly MainBackgroundImageConfig[];
+    readonly backgroundEffects: readonly MainBackgroundImageConfig[];
+    readonly backgroundRockets: readonly MainBackgroundImageConfig[];
+    readonly cardImages: readonly MainCardImageConfig[];
+    readonly tradeChoices: readonly MainTradeChoiceConfig[];
+    readonly tradeItems: MainTradeItems;
+};
+
+export type PlayToEarnImageConfig = {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    className: string;
+};
+
+export type PlayToEarnResponsiveImageConfig = {
+    desktopSrc: string;
+    mobileSrc: string;
+    width: number;
+    height: number;
+    alt: string;
+    className: string;
+};
+
 export type FilterBrowserSliderFilterProps = {
     id: string;
     name: string;
@@ -191,6 +285,19 @@ export type HeaderApplicationPopupsProps = {
     confirmOpen: boolean;
     confirmText: string;
     onCloseConfirm: () => void;
+};
+
+export type MainDownBackgroundImage = {
+    src: string;
+    className: string;
+};
+
+export type MainDownLink = {
+    href: string;
+    icon: ReactNode;
+    className: string;
+    label?: string;
+    target?: HTMLAttributeAnchorTarget;
 };
 
 export type TradeFilterBlockProps = {

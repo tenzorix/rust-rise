@@ -187,6 +187,7 @@ $txt-1: 1.5rem;
 $txt-2: 1.333rem;
 $txt-3: 1.19863rem;
 $H1-px: 178px;
+$system-H1-mobile-px: 64px;
 $system-H1-px: 55px;
 $system-H1-2-px: 44px;
 $system-H2-px: 36px;
@@ -538,7 +539,6 @@ $strokeDiv-light: 1px solid #523b3b;
     padding-top: 12.667rem;
     padding-left: 13.333rem;
     transform: translateY(100vh);
-    transition: 0.1s;
     position: relative;
     z-index: 5;
 }
@@ -781,6 +781,21 @@ $strokeDiv-light: 1px solid #523b3b;
     z-index: 2;
     top: -15vh;
     transform: scale(1.1);
+}
+.landingServersBackImg1 {
+    width: 68.94683rem;
+    height: 53.85274rem;
+    position: fixed;
+    bottom: 0;
+    left: -100vw;
+}
+.landingServersBackImg2 {
+    width: 68.94683rem;
+    height: 53.85274rem;
+    position: fixed;
+    top: 0;
+    right: -100vw;
+    transform: scaleX(-1) scaleY(-1);
 }
 .landingServersText {
     font-family: "Buyan";
@@ -1058,7 +1073,7 @@ $strokeDiv-light: 1px solid #523b3b;
     padding: 0 0.86rem;
     top: 0;
     left: 0;
-    transform: translateY(85%);
+    transform: translateY(75%);
     z-index: 2;
 }
 .landingReview {
@@ -1183,6 +1198,7 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 100vw;
     height: 100vh;
     position: absolute;
+    bottom: 20vh;
     background:
         linear-gradient(180deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%),
         url(/assets/img/main-down/main-down-back.svg) lightgray 50% / cover no-repeat;
@@ -1212,7 +1228,6 @@ $strokeDiv-light: 1px solid #523b3b;
     height: 107.19178rem;
     transform: rotate(-96.007deg);
     position: absolute;
-    bottom: 0;
     z-index: 5;
     bottom: -50vh;
     left: 10vw;
@@ -1224,7 +1239,6 @@ $strokeDiv-light: 1px solid #523b3b;
     height: 107.19178rem;
     transform: rotate(-96.007deg);
     position: absolute;
-    bottom: 0;
     z-index: 5;
     bottom: -50vh;
     right: 0;
@@ -5580,7 +5594,7 @@ $strokeDiv-light: 1px solid #523b3b;
     max-width: 1920px;
     width: 100%;
     z-index: 11;
-    transform: translateY(50vh);
+    transform: translateY(120vh);
 }
 .footer {
     width: 100%;
@@ -5972,13 +5986,6 @@ $strokeDiv-light: 1px solid #523b3b;
     .profileInfo2 {
         gap: 13px;
     }
-    .profilePrime {
-        width: 52px;
-        height: 24px;
-        padding: 2px 4px;
-        gap: 3px;
-        font-size: 12px;
-    }
     .primeLogoHeader {
         width: 8px;
         height: 10px;
@@ -6011,6 +6018,512 @@ $strokeDiv-light: 1px solid #523b3b;
         gap: 12px;
         font-size: $txt-2-px;
     }
+
+    ////
+
+    .mainContent {
+        padding: 84px 16px 0px;
+        position: fixed;
+    }
+    .mainHeader {
+        font-size: $system-H1-mobile-px;
+    }
+    .mainText {
+        font-size: $system-H3-px;
+        margin-top: 20px;
+    }
+    .mainLinks {
+        gap: 10px;
+        margin-top: 50px;
+        height: 62px;
+    }
+    .mainLinksBtn {
+        height: 100%;
+        width: 100%;
+        font-size: $txt-3-px;
+        justify-content: center;
+        gap: 10px;
+    }
+    .mainLink {
+        padding: 0 20px;
+    }
+    .mainBack-tower {
+        width: 2667px;
+        height: 2741.68px;
+        top: -19vh;
+        left: -250vw;
+        // transform: translateY(100%);
+    }
+    .mainBack-rocket-1 {
+        height: 350px;
+        width: 400px;
+        top: 5vh;
+        left: -31vw;
+    }
+    .mainBack-rocket-2 {
+        height: 677px;
+        width: 677px;
+        top: 35vh;
+        right: -45vw;
+    }
+    .mainBack-rocket-3 {
+        height: 125px;
+        width: 125px;
+        top: 5vh;
+        right: -17vw;
+        z-index: 4;
+    }
+    .mainBack-bird-1 {
+        height: 43.59px;
+        width: 85.72px;
+        top: 9vh;
+        left: -20vw;
+    }
+    .mainBack-bird-2 {
+        height: 167.21px;
+        width: 162.02px;
+        bottom: 40vh;
+        left: -15vw;
+    }
+    .mainBack-bird-3 {
+        height: 85.67px;
+        width: 102.57px;
+        top: 10vh;
+        right: -7vw;
+    }
+    .mainBack-fire {
+        width: 938px;
+        height: 212px;
+    }
+    .mainBack-smoke-1 {
+        width: 1175.52px;
+        height: 594.23px;
+        top: -30vh;
+        left: -70vw;
+    }
+    .mainBack-smoke-2 {
+        width: 1213px;
+        height: 444px;
+        top: -10vh;
+        left: -50vw;
+    }
+    .mainCards {
+        gap: 12px;
+        height: 520px;
+        width: 384vw;
+        padding: 0 16px;
+    }
+    .mainCardCredit {
+        width: 128.21px;
+        height: 101.86px;
+        left: 110vw;
+        top: 27vh;
+    }
+    .mainCardTradeContainer {
+        width: 100%;
+        height: 417px;
+        z-index: 2;
+        top: 159px;
+    }
+    .mainCardTradeChoice {
+        height: 193.8px !important;
+        padding: 16px;
+        gap: 7px !important;
+    }
+    .tradeOfferInfo {
+        height: 28px;
+    }
+    .mainCardTradeOfferInfoMini {
+        gap: 3px !important;
+    }
+    .mainCardInventoryItem {
+        height: 126.8px !important;
+        width: 49%;
+        gap: 2px;
+    }
+    .mainCardInventoryItemImg {
+        height: 64px !important;
+        width: auto !important;
+    }
+    .mainCardTradeBtn {
+        height: 52px;
+        width: 281px;
+        font-size: $system-btn-px;
+        gap: 10px;
+        top: 185px !important;
+    }
+    .mainCardTradeColor {
+        color: white !important;
+    }
+
+    .landingServersContainer {
+        top: 150%;
+    }
+    .landingServersImg {
+        width: 812px;
+        height: 812px;
+        right: -83vw;
+        z-index: 2;
+        top: -50vh;
+    }
+    .landingServersText {
+        gap: 8px;
+        position: absolute;
+        left: 16px;
+        width: 330px;
+        bottom: 16px;
+        font-size: $system-H1-mobile-px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .landingServersText > span {
+        white-space: nowrap;
+    }
+
+    .landingServersText > span:nth-child(3) {
+        flex-basis: 100%;
+    }
+    .landingServersBigCardName {
+        font-size: $system-H4-px;
+    }
+    .landingServersBigCard {
+        padding: 0 16px;
+        width: 100%;
+        z-index: 2;
+        bottom: auto;
+        top: 84px;
+    }
+    .landingServersBigCard2 {
+        padding: 0 16px;
+        width: 100%;
+        z-index: 2;
+        bottom: auto;
+        top: 84px;
+    }
+    .landingServersBigCardContentText {
+        font-size: $txt-1-px;
+    }
+    .landingServersBigCardContent {
+        padding: 24px;
+    }
+    .landingServersBigCardContentImgContainer {
+        padding: 65px 0;
+    }
+    .landingServersBigCardContentImg {
+        width: 70px;
+        height: 70px;
+    }
+    .landingServersSmallCardContainer {
+        padding: 0 16px;
+        width: 100%;
+        height: 184px;
+        display: flex;
+        gap: 8px;
+        z-index: 4;
+        position: relative;
+    }
+    .landingServersSmallCardContainer2 {
+        padding: 0 16px;
+        width: 100%;
+        height: 184px;
+        display: flex;
+        gap: 8px;
+        z-index: 4;
+        position: relative;
+    }
+    .landingServersSmallCard {
+        width: 100%;
+        z-index: 4;
+        position: relative;
+        gap: 16px;
+    }
+    .landingServersSmallCard1 {
+        left: 0;
+        top: 30vh;
+    }
+    .landingServersSmallCard2 {
+        right: 0;
+        top: 50vh;
+    }
+    .landingServersSmallCard3 {
+        left: 0;
+        top: 50vh;
+    }
+    .landingServersSmallCard4 {
+        right: 0;
+        top: 30vh;
+    }
+    .landingServersSmallCardName {
+        font-size: $txt-2-px;
+    }
+    .landingServersBackImg1 {
+        width: 100vw;
+        height: 292.9px;
+        bottom: 150vh;
+    }
+    .landingServersBackImg2 {
+        width: 100vw;
+        height: 292.9px;
+        top: -150vh;
+    }
+    .pteContainer {
+        transform: translateY(150%);
+    }
+    .pteMainCredit1Img {
+        width: 92.44px;
+        height: 73.44px;
+        left: 57.5%;
+        bottom: -25%;
+    }
+    .pteMainCredit2Img {
+        width: 95.77px;
+        height: 98.07px;
+        left: 55%;
+        top: 79.5%;
+    }
+    .pteMainCredit3Img {
+        width: 52.62px;
+        height: 41.81px;
+        left: 82.5%;
+        bottom: -30%;
+    }
+    .pteMainCredit4Img {
+        width: 52.62px;
+        height: 41.81px;
+        right: -27%;
+        bottom: -28%;
+    }
+    .pteMainCredit5Img {
+        width: 52.62px;
+        height: 41.81px;
+        right: -28%;
+        top: 64%;
+    }
+    .pteMainCredit6Img {
+        width: 88.19px;
+        height: 81.95px;
+        right: -47.5%;
+        bottom: -35%;
+    }
+    .pteMainDollar1Img {
+        width: 72.79px;
+        height: 73.8px;
+        left: 75%;
+        bottom: -42.5%;
+    }
+    .pteMainDollar2Img {
+        width: 51.08px;
+        height: 61.11px;
+        left: 90%;
+        top: 90%;
+    }
+    .pteMainDollar3Img {
+        width: 65.52px;
+        height: 68.99px;
+        right: -40%;
+        top: 65%;
+    }
+    .pteMainImg {
+        width: 762px;
+        height: 810px;
+    }
+    .pteWordsImg {
+        width: 3715px;
+        height: 186px;
+    }
+    .pteWordsContainer {
+        top: -2vh;
+        left: 50%;
+        transform: scale(1) translateX(-50%);
+    }
+    .pteMainContainer {
+        left: -52vw;
+        top: -70vh;
+        transform: scale(1) translateY(25%);
+    }
+    .pteWords {
+        font-size: $system-H4-2-px;
+        width: 90vw;
+        margin-top: 8px;
+    }
+    .pteLogIn {
+        width: 221px;
+        height: 52px;
+        margin-top: 20px;
+        font-size: $txt-3-px;
+        transition: 0s !important;
+    }
+    .pteDollar1Img {
+        display: none;
+    }
+    .pteDollar2Img {
+        display: none;
+    }
+
+    .landingReviewsColumn1 {
+        display: none;
+    }
+    .landingReviewsColumn2 {
+        padding-top: 221px;
+        gap: 10px;
+    }
+    .landingReviewsColumn3 {
+        display: none;
+    }
+    .landingReviewsInteractText {
+        font-size: $system-H3-px;
+    }
+    .landingReviewsInteractRate {
+        font-size: $system-H1-mobile-px;
+    }
+    .landingReviewsInteract {
+        width: 100%;
+        gap: 20px;
+        margin: 0;
+    }
+    .landingReviewsInteractBtn {
+        width: 221px;
+        height: 52px;
+    }
+    .landingReviewsInteractBtnText {
+        font-size: $txt-3-px;
+    }
+    .landingReviewUp {
+        gap: 10px;
+    }
+    .landingReview {
+        padding: 16px;
+        height: auto;
+        gap: 50px;
+    }
+    .landingReviewStars {
+        gap: 5px;
+    }
+    .landingReviewName {
+        font-size: $system-H1-2-px;
+    }
+    .landingReviewBack {
+        width: 80%;
+        height: 60%;
+    }
+    .landingReviewDate {
+        font-size: 12px;
+    }
+    .landingBaseReview {
+        gap: 20px !important;
+    }
+    .landingReviewsContainer {
+        padding: 0 16px !important;
+        transform: translateY(50%);
+    }
+
+    .mainDownContent {
+        top: 94px;
+        left: 16px;
+    }
+    .mainDownBackMan {
+        width: 388.55px;
+        height: 521.03px;
+        transform: rotate(-2.982deg) scale(1) translateY(60%) translateX(10vw);
+        left: 2vw;
+        bottom: -40vh;
+    }
+    .mainDownBackDoor {
+        width: 370px !important;
+        height: 501.02px !important;
+        transform: scale(1) translateY(50%) translateX(5vw);
+        left: -25vw;
+        bottom: -40vh;
+    }
+    .mainDownBackSmoke1 {
+        width: 1070px !important;
+        height: 655px !important;
+        top: auto !important;
+        bottom: -60vh !important;
+        left: -95% !important;
+    }
+    .mainDownBackSmoke2 {
+        width: 180.12px;
+        height: 319.59px;
+        bottom: -5vh;
+        left: 10vw;
+    }
+    .mainDownBackSmoke3 {
+        width: 180.12px;
+        height: 319.59px;
+        bottom: -10vh;
+        right: -5vw;
+        transform: rotate(90deg) !important;
+    }
+    .mainDownBackLogoImg {
+        width: 972px;
+        height: 972px;
+        left: 50%;
+        top: 102%;
+        transform: translateX(-50%) translateY(0);
+    }
+    .mainDown {
+        transform: translateY(30vh); ////////////f///
+    }
+
+    .footerContainer {
+        padding: 0;
+    }
+    .footer {
+        height: 690px;
+        width: 100%;
+    }
+    .footerContent {
+        padding: 20px 16px;
+        gap: 33px;
+        width: 100%;
+        flex-direction: column;
+    }
+    .subtractLeftFooter {
+        display: none;
+    }
+    .subtractRightFooter {
+        display: none;
+    }
+    .logoFooter {
+        width: 100%;
+        height: auto;
+    }
+    .footerInfoContainer {
+        gap: 20px;
+    }
+    .footerInfo {
+        justify-content: space-between;
+        font-size: $system-H4-2-px;
+    }
+    .footerInfoText {
+        font-size: $txt-2-px;
+    }
+    .footerLinksContainer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(16px, 4vw, 40px);
+        row-gap: 40px;
+    }
+    .footerLinks {
+        width: 100%;
+        gap: 15px;
+    }
+    .footerLinksHeader {
+        font-size: $system-H3-2-px;
+    }
+    .footerLink {
+        font-size: $txt-2-px;
+    }
+    .gsapSpace {
+        height: 4000px;
+    }
+    .headerContainer {
+        z-index: 12;
+    }
+
+    ////
 
     .baseBrowserContainer {
         padding: 84px 0px 0px;
@@ -6921,6 +7434,9 @@ $strokeDiv-light: 1px solid #523b3b;
     .leaderboardResults {
         gap: 10px;
     }
+    .leaderboardPrimeSkeleton {
+        display: none;
+    }
     .tradeFilterContainer {
         display: none;
     }
@@ -7819,6 +8335,19 @@ $strokeDiv-light: 1px solid #523b3b;
     }
     .Toastify__toast {
         font-size: 16px;
+    }
+    .profilePrime {
+        width: 52px;
+        height: 24px;
+        padding: 2px 4px;
+        gap: 3px;
+        font-size: 12px;
+    }
+    .mainCardTradeChoices {
+        display: flex;
+        height: 417.61px !important;
+        width: 100% !important;
+        gap: 30px;
     }
 }
 

@@ -1,111 +1,64 @@
+"use client";
+
+import {
+    PLAY_TO_EARN_MAIN_IMAGES,
+    PLAY_TO_EARN_WORDS_IMAGE,
+    PLAY_TO_EARN_WORDS_OVERLAY_IMAGES,
+} from "./../../constants/play-to-earn";
 import Image from "next/image";
+
+import { useResize } from "@/hooks/useResize";
 
 import SteamIcon from "~/steam";
 
 export default function PlayToEarn() {
+    const { isMobile } = useResize();
+    const wordsImageSrc = isMobile
+        ? PLAY_TO_EARN_WORDS_IMAGE.mobileSrc
+        : PLAY_TO_EARN_WORDS_IMAGE.desktopSrc;
+
     return (
         <div className="pteContainer">
             <div className="pteMainContainer">
-                <Image
-                    src={"/assets/img/pte/pte-main.svg"}
-                    width={2000}
-                    height={2000}
-                    alt="pte-main"
-                    className="pteMainImg"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-dollar-1.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainDollar1Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-dollar-2.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainDollar2Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-dollar-3.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainDollar3Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-credit-1.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainCredit1Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-credit-2.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainCredit2Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-credit-3.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainCredit3Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-credit-4.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainCredit4Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-credit-5.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainCredit5Img"
-                />
-                <Image
-                    src={"/assets/img/pte/pte-credit-6.svg"}
-                    width={500}
-                    height={500}
-                    alt="pte-main"
-                    className="pteMainCredit6Img"
-                />
+                {PLAY_TO_EARN_MAIN_IMAGES.map(({ src, width, height, alt, className }) => (
+                    <Image
+                        key={className}
+                        src={src}
+                        width={width}
+                        height={height}
+                        alt={alt}
+                        className={className}
+                    />
+                ))}
             </div>
             <div className="pteWordsContainer">
                 <div className="pteWordsImgContainer">
                     <Image
-                        src={"/assets/img/pte/pte-words.png"}
-                        width={16000}
-                        height={2000}
-                        alt="pte-main"
-                        className="pteWordsImg"
+                        src={wordsImageSrc}
+                        width={PLAY_TO_EARN_WORDS_IMAGE.width}
+                        height={PLAY_TO_EARN_WORDS_IMAGE.height}
+                        alt={PLAY_TO_EARN_WORDS_IMAGE.alt}
+                        className={PLAY_TO_EARN_WORDS_IMAGE.className}
                     />
-                    <Image
-                        src={"/assets/img/pte/pte-dollar-1.svg"}
-                        width={500}
-                        height={500}
-                        alt="pte-main"
-                        className="pteDollar1Img"
-                    />
-                    <Image
-                        src={"/assets/img/pte/pte-dollar-2.svg"}
-                        width={500}
-                        height={500}
-                        alt="pte-main"
-                        className="pteDollar2Img"
-                    />
+                    {PLAY_TO_EARN_WORDS_OVERLAY_IMAGES.map(
+                        ({ src, width, height, alt, className }) => (
+                            <Image
+                                key={className}
+                                src={src}
+                                width={width}
+                                height={height}
+                                alt={alt}
+                                className={className}
+                            />
+                        ),
+                    )}
                 </div>
                 <p className="pteWords">
                     This ecosystem has been built to reward our player base by competing with each
                     other and be rewarded through Rise Credits that can be spent through our store
                     packages, marketplace and more to come!
                 </p>
+
                 <button className="logIn pteLogIn">
                     <SteamIcon className="baseIconSize" />
                     <span className="logInText">Log In</span>

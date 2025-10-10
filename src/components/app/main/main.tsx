@@ -3,37 +3,9 @@
 import MainBackground from "./main-background";
 import Link from "next/link";
 
-import DiscordIcon from "~/discord";
-import GiShopIcon from "~/giShop";
-import SteamIcon from "~/steam";
-import TwitterIcon from "~/twitter";
+import { MAIN_CONSTANTS } from "@/constants/main";
 
-const links = [
-    {
-        href: "/store",
-        icon: <GiShopIcon color="#fff" />,
-        className: "mainLinksBtn",
-        label: "Store",
-    },
-    {
-        href: "https://discord.com/",
-        icon: <DiscordIcon className="baseIconSize" />,
-        className: "mainLink",
-        target: "_blank" as const,
-    },
-    {
-        href: "https://x.com/",
-        icon: <TwitterIcon />,
-        className: "mainLink",
-        target: "_blank" as const,
-    },
-    {
-        href: "https://store.steampowered.com",
-        icon: <SteamIcon className="baseIconSize" />,
-        className: "mainLink",
-        target: "_blank" as const,
-    },
-];
+const { links } = MAIN_CONSTANTS;
 
 export default function Main() {
     return (

@@ -54,7 +54,7 @@ export default function Home() {
         // ScrollTrigger end
         let scrollTimelineEnd = "top -600%";
         if (navigator.userAgent.match(/firefox|fxios/i)) scrollTimelineEnd = "top -650%";
-        if (window.outerWidth < 850) scrollTimelineEnd = "top -1000px";
+        if (window.outerWidth < 850) scrollTimelineEnd = "top -4000px";
 
         const scrollTimelineTrigger = `.animation-block`;
 
@@ -80,6 +80,8 @@ export default function Home() {
 
             gsap.set(".mainDownBackground", { autoAlpha: 0 });
             gsap.set(".mainDownBackLogoImg", { autoAlpha: 0 });
+            gsap.set(".landingServersBackImg1", { autoAlpha: 0 });
+            gsap.set(".landingServersBackImg2", { autoAlpha: 0 });
 
             if (windowWidth > 850) {
                 timeline
@@ -217,6 +219,16 @@ export default function Home() {
                     )
                     .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "second")
                     .add("landing-intro")
+                    .to(
+                        ".landingServersBackImg1",
+                        { x: 100 * vw, autoAlpha: 1, duration: 1 },
+                        "landing-intro",
+                    )
+                    .to(
+                        ".landingServersBackImg2",
+                        { x: -100 * vw, autoAlpha: 1, duration: 1 },
+                        "landing-intro",
+                    )
                     .from(".landingServersText", { y: 20 * vh, duration: 1 }, "landing-intro")
                     .from(
                         ".landingServersImg",
@@ -295,6 +307,16 @@ export default function Home() {
                     .to(".landingReviewsContainer", { y: -125 * vh, duration: 1 }, "reviews-second")
                     .add("main-down")
                     .to(".landingReviewsContainer", { y: -220 * vh, duration: 1 }, "main-down")
+                    .to(
+                        ".landingServersBackImg1",
+                        { x: -100 * vw, autoAlpha: 0, duration: 1 },
+                        "main-down",
+                    )
+                    .to(
+                        ".landingServersBackImg2",
+                        { x: 100 * vw, autoAlpha: 0, duration: 1 },
+                        "main-down",
+                    )
                     .to(".mainDownBackground", { autoAlpha: 1, duration: 1 }, "main-down")
                     .to(
                         ".mainDownBackLogoImg",
@@ -316,7 +338,269 @@ export default function Home() {
                     .to(".mainDownContent", { y: -25 * vh, x: 0 * vw, duration: 1 }, "footer")
                     .to(".footerContainer", { y: 0 * vh, x: 0 * vw, duration: 1 }, "footer");
             } else {
-                // mobile-only
+                timeline
+                    .add("main")
+                    .to(".mainContent", { y: -60 * vh, duration: 1 }, "main")
+                    .to(
+                        ".mainBack-bird-1",
+                        { x: 29 * vw, y: 0 * vh, duration: 1, scale: 0.33 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-bird-2",
+                        { x: 35 * vw, y: -22 * vh, duration: 1, scale: 0.33 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-bird-3",
+                        { x: -10 * vw, y: 0 * vh, duration: 1, scale: 0.33 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-rocket-1",
+                        { x: 5 * vw, y: 0 * vh, duration: 1, scale: 0.33 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-rocket-2",
+                        { x: -50 * vw, y: 25 * vh, duration: 1, scale: 0.33 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-rocket-3",
+                        { x: -21 * vw, y: 5 * vh, duration: 1, scale: 0.33 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-fire",
+                        { x: -50 * vw, y: 0 * vh, duration: 1, scale: 0.4 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-smoke-1",
+                        { x: -50 * vw, y: 0 * vh, duration: 1, scale: 0.75 },
+                        "main",
+                    )
+                    .to(
+                        ".mainBack-smoke-2",
+                        { x: -20 * vw, y: 0 * vh, duration: 1, scale: 0.75 },
+                        "main",
+                    )
+                    .to(".mainSlogan", { y: -88 * vh, duration: 1, opacity: 0.3 }, "main")
+                    .to(".mainCards", { y: -68 * vh, duration: 1 }, "main")
+                    .to(
+                        ".mainBack-tower",
+                        {
+                            scale: 0.4,
+                            x: -22 * vw,
+                            y: 19 * vh,
+                            transformOrigin: "50% 0%",
+                            duration: 1,
+                        },
+                        "main",
+                    )
+                    .add("main-cards")
+                    .to(".mainSlogan", { y: -90 * vh, duration: 1 }, "main-cards")
+                    .to(".mainCards", { x: -283 * vw, duration: 1 }, "main-cards")
+                    .to(
+                        ".mainBack-bird-1",
+                        {
+                            x: 60 * vw,
+                            duration: 1,
+                        },
+                        "main-cards",
+                    )
+                    .to(".mainBack-rocket-1", { x: -8 * vw, y: 7 * vh, duration: 1 }, "main-cards")
+                    .to(
+                        ".mainBack-rocket-2",
+                        { x: -17 * vw, y: 27 * vh, duration: 1 },
+                        "main-cards",
+                    )
+                    .to(
+                        ".mainBack-rocket-3",
+                        { x: -30 * vw, y: 10 * vh, duration: 1 },
+                        "main-cards",
+                    )
+                    .add("main-outro")
+                    .to(".mainCards", { y: -180 * vh, duration: 1 }, "main-outro")
+                    .to(
+                        ".mainBack-tower",
+                        {
+                            y: -20 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-bird-1",
+                        {
+                            y: -20 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-bird-2",
+                        {
+                            y: -90 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-bird-3",
+                        {
+                            y: -20 * vh,
+                            opacity: 0,
+                            duration: 1,
+                        },
+                        "main-outro",
+                    )
+                    .to(".mainCardCredit", { y: -150 * vh, duration: 0.9 }, "main-outro")
+                    .to(
+                        ".mainBack-rocket-1",
+                        { x: -25 * vw, y: 20 * vh, duration: 1, opacity: 0 },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-rocket-2",
+                        { x: -50 * vw, y: 70 * vh, duration: 1, opacity: 0 },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-rocket-3",
+                        { x: -50 * vw, y: 40 * vh, duration: 1, opacity: 0 },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-fire",
+                        { x: -20 * vw, y: -40 * vh, duration: 1, opacity: 0 },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-smoke-1",
+                        { x: -50 * vw, y: -30 * vh, duration: 1, opacity: 0 },
+                        "main-outro",
+                    )
+                    .to(
+                        ".mainBack-smoke-2",
+                        { x: -75 * vw, y: -60 * vh, duration: 1, opacity: 0 },
+                        "main-outro",
+                    )
+                    .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "main-outro")
+                    .add("landing-intro")
+                    .to(".landingServersText", { y: -150 * vh, duration: 1 }, "landing-intro")
+                    .to(
+                        ".landingServersBackImg1",
+                        { x: 100 * vw, autoAlpha: 1, duration: 1 },
+                        "landing-intro",
+                    )
+                    .to(
+                        ".landingServersBackImg2",
+                        { x: -100 * vw, autoAlpha: 1, duration: 1 },
+                        "landing-intro",
+                    )
+                    .to(
+                        ".landingServersImg",
+                        { x: -5 * vw, y: -105 * vh, rotate: 0, duration: 1 },
+                        "landing-intro",
+                    )
+                    .to(".landingServersBigCard", { y: -150 * vh, duration: 1 }, "landing-intro")
+                    .to(
+                        ".landingServersSmallCardContainer",
+                        { y: -95 * vh, duration: 1 },
+                        "landing-intro",
+                    )
+                    .to(".landingServersSmallCard1", { y: -30 * vh, duration: 1 }, "landing-intro")
+                    .to(".landingServersSmallCard2", { y: -50 * vh, duration: 1 }, "landing-intro")
+                    .add("landing-cards")
+                    .to(
+                        ".landingServersImg",
+                        { y: -100 * vh, rotate: 30, duration: 1 },
+                        "landing-cards",
+                    )
+                    .to(".landingServersBigCard", { y: -285 * vh, duration: 1 }, "landing-cards")
+                    .to(
+                        ".landingServersSmallCardContainer",
+                        { y: -195 * vh, duration: 1 },
+                        "landing-cards",
+                    )
+                    .to(".landingServersSmallCard1", { y: -80 * vh, duration: 1 }, "landing-cards")
+                    .to(".landingServersSmallCard2", { y: -100 * vh, duration: 1 }, "landing-cards")
+                    .to(".landingServersBigCard2", { y: -150 * vh, duration: 1 }, "landing-cards")
+                    .to(
+                        ".landingServersSmallCardContainer2",
+                        { y: -117 * vh, duration: 1 },
+                        "landing-cards",
+                    )
+                    .to(".landingServersSmallCard3", { y: -50 * vh, duration: 1 }, "landing-cards")
+                    .to(".landingServersSmallCard4", { y: -30 * vh, duration: 1 }, "landing-cards")
+                    .add("pte")
+                    .to(".landingServersImg", { y: -200 * vh, rotate: 30, duration: 1 }, "pte")
+                    .to(".landingServersSmallCard1", { y: -80 * vh, duration: 1 }, "pte")
+                    .to(".landingServersSmallCard2", { y: -100 * vh, duration: 1 }, "pte")
+                    .to(".landingServersBigCard2", { y: -240 * vh, duration: 1 }, "pte")
+                    .to(".landingServersSmallCardContainer2", { y: -217 * vh, duration: 1 }, "pte")
+                    .to(".landingServersText", { y: -260 * vh, duration: 1 }, "pte")
+                    .to(".pteWordsContainer", { y: -100 * vh, duration: 1 }, "pte")
+                    .to(".pteMainDollar1Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteMainDollar2Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteMainDollar3Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteDollar1Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteDollar2Img", { y: 0 * vh, duration: 1 }, "pte")
+                    .to(".pteMainContainer", { y: -100 * vh, duration: 1 }, "pte")
+                    .add("reviews")
+                    .to(".pteMainContainer", { y: -190 * vh, duration: 1 }, "reviews")
+                    .to(".pteWordsContainer", { y: -180 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainDollar1Img", { y: -10 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainDollar2Img", { y: 10 * vh, duration: 1 }, "reviews")
+                    .to(".pteMainDollar3Img", { y: -5 * vh, duration: 1 }, "reviews")
+                    .to(".pteWords", { y: -20 * vh, duration: 1 }, "reviews")
+                    .to(".pteLogIn", { y: -25 * vh, duration: 1 }, "reviews")
+                    .to(".landingReviewsContainer", { y: 11 * vh, duration: 1 }, "reviews")
+                    .add("reviews-second")
+                    .to(
+                        ".landingReviewsContainer",
+                        { y: -77.5 * vh, duration: 1 },
+                        "reviews-second",
+                    )
+                    .add("main-down")
+                    .to(
+                        ".landingServersBackImg1",
+                        { x: -100 * vw, autoAlpha: 0, duration: 1 },
+                        "main-down",
+                    )
+                    .to(
+                        ".landingServersBackImg2",
+                        { x: 100 * vw, autoAlpha: 0, duration: 1 },
+                        "main-down",
+                    )
+                    .to(".landingReviewsContainer", { y: -170 * vh, duration: 1 }, "main-down")
+                    .to(".mainDownBackground", { autoAlpha: 1, duration: 1 }, "main-down")
+                    .to(
+                        ".mainDownBackLogoImg",
+                        { autoAlpha: 0.4, y: -130 * vh, duration: 1 },
+                        "main-down",
+                    )
+                    .to(".mainDownBack", { y: -10 * vh, duration: 1 }, "main-down")
+                    .to(".mainDownBackDoor", { y: -59 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackMan", { y: -50 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownContent", { y: -20 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackSmoke1", { y: -30 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackSmoke2", { y: -20 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .to(".mainDownBackSmoke3", { y: -20 * vh, x: 0 * vw, duration: 1 }, "main-down")
+                    .add("footer")
+                    .to(".mainDownBackSmoke1", { y: -80 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackSmoke2", { y: -50 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackSmoke3", { y: -55 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackLogoImg", { y: -170 * vh, duration: 1 }, "footer")
+                    .to(".mainDownBackDoor", { y: -103 * vh, x: 0 * vw, duration: 1 }, "footer")
+                    .to(".mainDownBackMan", { y: -93 * vh, x: 0 * vw, duration: 1 }, "footer")
+                    .to(".mainDownContent", { y: -66 * vh, x: 0 * vw, duration: 1 }, "footer")
+                    .to(".footerContainer", { y: 0 * vh, x: 0 * vw, duration: 1 }, "footer");
             }
         }, scope);
     }, [windowHeight, windowWidth]);
@@ -356,9 +640,6 @@ export default function Home() {
                 tl.fromTo(target, from, to, 0);
             };
 
-            add(".mainBack-smoke-2", { y: "-100vh" }, { y: "0vh" });
-            add(".mainBack-smoke-1", { y: "160vh" }, { y: "0vh" });
-            add(".mainBack-fire", { y: "-110vh" }, { y: "0vh" });
             add(".mainBack-tower", { y: "130vh" }, { y: "0vh" });
             add(".mainBack-bird-1", { y: "100vh" }, { y: "0vh" });
             add(".mainBack-bird-2", { y: "100vh" }, { y: "0vh" });
@@ -366,7 +647,11 @@ export default function Home() {
             add(".mainBack-rocket-1", { y: "-100vh", x: "100vw" }, { y: "0vh", x: "0vw" });
             add(".mainBack-rocket-2", { y: "-140vh", x: "100vw" }, { y: "0vh", x: "0vw" });
             add(".mainBack-rocket-3", { y: "-120vh", x: "100vw" }, { y: "0vh", x: "0vw" });
+            add(".mainBack-tower", { y: "130vh" }, { y: "0vh" });
             add(".mainContent", { y: "100vh" }, { y: "0vh" });
+            add(".mainBack-smoke-2", { y: "-100vh" }, { y: "0vh" });
+            add(".mainBack-smoke-1", { y: "160vh" }, { y: "0vh" });
+            add(".mainBack-fire", { y: "-110vh" }, { y: "0vh" });
         }, scope);
 
         return () => {
