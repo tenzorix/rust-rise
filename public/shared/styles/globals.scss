@@ -1198,7 +1198,6 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 100vw;
     height: 100vh;
     position: absolute;
-    bottom: 20vh;
     background:
         linear-gradient(180deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%),
         url(/assets/img/main-down/main-down-back.svg) lightgray 50% / cover no-repeat;
@@ -6119,43 +6118,6 @@ $strokeDiv-light: 1px solid #523b3b;
         left: 110vw;
         top: 27vh;
     }
-    .mainCardTradeContainer {
-        width: 100%;
-        height: 417px;
-        z-index: 2;
-        top: 159px;
-    }
-    .mainCardTradeChoice {
-        height: 193.8px !important;
-        padding: 16px;
-        gap: 7px !important;
-    }
-    .tradeOfferInfo {
-        height: 28px;
-    }
-    .mainCardTradeOfferInfoMini {
-        gap: 3px !important;
-    }
-    .mainCardInventoryItem {
-        height: 126.8px !important;
-        width: 49%;
-        gap: 2px;
-    }
-    .mainCardInventoryItemImg {
-        height: 64px !important;
-        width: auto !important;
-    }
-    .mainCardTradeBtn {
-        height: 52px;
-        width: 281px;
-        font-size: $system-btn-px;
-        gap: 10px;
-        top: 185px !important;
-    }
-    .mainCardTradeColor {
-        color: white !important;
-    }
-
     .landingServersContainer {
         top: 150%;
     }
@@ -6464,7 +6426,10 @@ $strokeDiv-light: 1px solid #523b3b;
         transform: translateX(-50%) translateY(0);
     }
     .mainDown {
-        transform: translateY(30vh); ////////////f///
+        transform: translateY(30vh);
+    }
+    .mainDownBackground {
+        bottom: 20vh;
     }
 
     .footerContainer {

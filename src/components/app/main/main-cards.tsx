@@ -1,87 +1,40 @@
-import type { TradeItemProps, TradeItemWithSide } from "../types";
+"use client";
+
+import { useEffect, useState } from "react";
+
+import type { TradeItemWithSide } from "../types";
 import Image from "next/image";
+
+import { useResize } from "@/hooks/useResize";
 
 import { MAIN_CONSTANTS } from "@/constants/main";
 
 import ItemBack from "~/itemBack";
-import SwapHorizIcon from "~/swapHoriz";
 
-const toNumber = (value: TradeItemProps["price"]): number => {
-    if (typeof value === "number") return value;
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : 0;
-};
-
-const {
-    tradeItems: { my: selectedArrayMy, rise: selectedArrayRise },
-    cardImages,
-    tradeChoices,
-} = MAIN_CONSTANTS;
+const { cardImages } = MAIN_CONSTANTS;
+const FIRST_CARD_DESKTOP_SRC = "/assets/img/main-background/rust-info-1.svg";
+const FIRST_CARD_MOBILE_SRC = "/assets/img/main-background/rust-info-1-mobile.svg";
 
 export default function MainCards() {
-    const totalPriceMy = selectedArrayMy.reduce((sum, item) => sum + toNumber(item.price), 0);
-    const totalPriceRise = selectedArrayRise.reduce((sum, item) => sum + toNumber(item.price), 0);
-    const tradeChoiceData = {
-        my: {
-            items: selectedArrayMy,
-            total: totalPriceMy,
-            side: "my" as const,
-        },
-        rise: {
-            items: selectedArrayRise,
-            total: totalPriceRise,
-            side: "rise" as const,
-        },
-    } as const;
-    const hasTradeItems = selectedArrayRise.length > 0 && selectedArrayMy.length > 0;
+    const [hasMounted, setHasMounted] = useState(false);
+    const { isMobile } = useResize();
+
+    useEffect(() => {
+        setHasMounted(true);
+    }, []);
+
+    const firstCardSrc = hasMounted && isMobile ? FIRST_CARD_MOBILE_SRC : FIRST_CARD_DESKTOP_SRC;
 
     return (
         <div className="mainCards">
             <div className="mainCard mainCard-1">
                 <Image
-                    src={"/assets/img/main-background/rust-info-1.svg"}
+                    src={firstCardSrc}
                     width={1000}
                     height={1000}
                     alt="advantage"
                     className="mainCardImg"
                 />
-                <div className="mainCardTradeContainer">
-                    <div className="tradeChoices mainCardTradeChoices">
-                        {tradeChoices.map(({ key, title, className }) => {
-                            const { items, total, side } = tradeChoiceData[key];
-                            return (
-                                <div key={key} className={className}>
-                                    <div className="tradeOfferInfo">
-                                        <span className="tradeOfferInfoHeader mainCardTradeColor">
-                                            {title}
-                                        </span>
-                                        <div className="tradeOfferInfoMini mainCardTradeOfferInfoMini">
-                                            <span className="tradeOfferInfoMiniPrice mainCardTradeColor">
-                                                ${total.toFixed(2)}
-                                            </span>
-                                            <span className="tradeOfferInfoMiniCount">
-                                                {items.length} items
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div className="tradeOfferItems">
-                                        {items.map((item) => (
-                                            <Item key={item.id} {...item} side={side} />
-                                        ))}
-                                    </div>
-                                </div>
-                            );
-                        })}
-                        <button className={`tradeBtn tradeBtnActive mainCardTradeBtn`}>
-                            <SwapHorizIcon
-                                className={`tradeBtnIcon baseIconSize ${
-                                    hasTradeItems ? "tradeBtnIconActive" : ""
-                                }`}
-                            />
-                            <span>Trade</span>
-                        </button>
-                    </div>
-                </div>
             </div>
             {cardImages.map(
                 ({
