@@ -11,7 +11,7 @@ import { GAMEMODE_OPTIONS } from "@/constants/schedule";
 import ArrowDownIcon from "~/arrowDown";
 import SliderArrowIcon from "~/slider-arrow";
 
-import styles from "./schedule.module.scss";
+import styles from "../../../../public/shared/styles/schedule.module.scss";
 import "swiper/css";
 
 export function ScheduleFilters({

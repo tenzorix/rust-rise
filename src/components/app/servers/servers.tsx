@@ -7,7 +7,7 @@ import Server from "./server";
 
 import { SERVERS } from "@/constants/servers";
 
-import styles from "./servers.module.scss";
+import styles from "../../../../public/shared/styles/servers.module.scss";
 
 export default function Servers() {
     const [loading, setLoading] = useState(true);

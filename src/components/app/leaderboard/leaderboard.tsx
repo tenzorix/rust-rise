@@ -16,7 +16,8 @@ import {
     leaderboardPlayersMap,
     leaderboardTabs,
 } from "@/constants/leaderboard";
-import styles from "./leaderboard.module.scss";
+
+import styles from "./../../../../public/shared/styles/leaderboard.module.scss";
 
 export default function Leaderboard() {
     const [activeBtn, setActiveBtn] = useState<string>("10X Players");

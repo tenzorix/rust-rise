@@ -1,7 +1,7 @@
 import type { ServerJoinProps } from "./../types";
 import Image from "next/image";
 
-import styles from "./servers.module.scss";
+import styles from "../../../../public/shared/styles/servers.module.scss";
 
 export default function JoinButton({ currentPlayers, maxPlayers, flag, name }: ServerJoinProps) {
     const fillPercent = Math.min((currentPlayers / maxPlayers) * 100, 100);

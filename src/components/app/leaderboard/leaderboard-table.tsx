@@ -8,7 +8,8 @@ import type { LeaderboardPlayer } from "./../types";
 import Image from "next/image";
 
 import LogoIcon from "~/logo";
-import styles from "./leaderboard.module.scss";
+
+import styles from "./../../../../public/shared/styles/leaderboard.module.scss";
 
 export type LeaderboardTableProps = {
     headers: string[];
@@ -96,7 +97,7 @@ function ModeTable({
                                   ? styles.leaderboardSecondPlace
                                   : player.id === 3
                                     ? styles.leaderboardThirdPlace
-                                    : ""
+                                    : "",
                         ]
                             .filter(Boolean)
                             .join(" ")}
@@ -184,15 +185,13 @@ function ModeTableMobile({
                                   ? styles.leaderboardSecondPlace
                                   : player.id === 3
                                     ? styles.leaderboardThirdPlace
-                                    : ""
+                                    : "",
                         ]
                             .filter(Boolean)
                             .join(" ")}
                     >
                         <div className={`baseUser ${styles.leaderboardUser}`}>
-                            <div
-                                className={`baseUserPhoto ${styles.leaderboardUserImgContainer}`}
-                            >
+                            <div className={`baseUserPhoto ${styles.leaderboardUserImgContainer}`}>
                                 <Image
                                     src={player.img}
                                     width={100}

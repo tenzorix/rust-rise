@@ -1,4 +1,4 @@
-@import "../../../../public/shared/styles/variables";
+@import "../styles/variables";
 
 .serversPage {
     padding: 0 8.56rem;
@@ -124,8 +124,7 @@
     gap: 1.28rem;
     flex: 1 1 0;
     background:
-        linear-gradient(270deg, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 33.26%),
-        #281b1b;
+        linear-gradient(270deg, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 33.26%), #281b1b;
     border-radius: 10.2px;
     overflow: hidden;
 

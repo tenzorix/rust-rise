@@ -1,5 +1,6 @@
 import Schedule from "@/components/app/schedule/schedule";
-import styles from "@/components/app/schedule/schedule.module.scss";
+
+import styles from "../../../public/shared/styles/schedule.module.scss";
 
 export default function SchedulePage() {
     return (

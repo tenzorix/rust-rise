@@ -7,7 +7,7 @@ import DiscordIcon from "~/discord";
 import GiShopIcon from "~/giShop";
 import LiveIcon from "~/live";
 
-import styles from "./servers.module.scss";
+import styles from "../../../../public/shared/styles/servers.module.scss";
 
 type ServerProps = ServerCardProps;
 

@@ -7,7 +7,7 @@ import { ScheduleFilters } from "./schedule-filters";
 
 import { SCHEDULE_SLIDES } from "@/constants/schedule";
 
-import styles from "./schedule.module.scss";
+import styles from "../../../../public/shared/styles/schedule.module.scss";
 
 export default function Schedule() {
     const [isOpen, setIsOpen] = useState(false);

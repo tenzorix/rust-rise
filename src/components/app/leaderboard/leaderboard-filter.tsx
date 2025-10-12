@@ -5,7 +5,8 @@ import { useRef, useState } from "react";
 import ArrowDownIcon from "~/arrowDown";
 import SearchIcon from "~/search";
 import SearchClearIcon from "~/searchClear";
-import styles from "./leaderboard.module.scss";
+
+import styles from "./../../../../public/shared/styles/leaderboard.module.scss";
 
 type LeaderboardFilterProps = {
     tabs: string[];

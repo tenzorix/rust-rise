@@ -6,7 +6,7 @@ import Image from "next/image";
 
 import { CALENDAR_ROWS, WEEK_DAYS } from "@/constants/schedule";
 
-import styles from "./schedule.module.scss";
+import styles from "../../../../public/shared/styles/schedule.module.scss";
 
 export function ScheduleCalendar({ loading }: ScheduleCalendarProps) {
     if (loading) {

@@ -4,7 +4,8 @@ import { Skeleton } from "../skeleton";
 import Image from "next/image";
 
 import { leaderboardPrimeOptions } from "@/constants/leaderboard";
-import styles from "./leaderboard.module.scss";
+
+import styles from "./../../../../public/shared/styles/leaderboard.module.scss";
 
 type LeaderboardPrimeProps = {
     loading: boolean;

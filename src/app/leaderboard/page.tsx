@@ -1,5 +1,6 @@
 import Leaderboard from "@/components/app/leaderboard/leaderboard";
-import styles from "@/components/app/leaderboard/leaderboard.module.scss";
+
+import styles from "../../../public/shared/styles/leaderboard.module.scss";
 
 export default function LeaderboardPage() {
     return (

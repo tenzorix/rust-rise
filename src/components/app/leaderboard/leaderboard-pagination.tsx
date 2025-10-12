@@ -1,7 +1,8 @@
 "use client";
 
 import { Skeleton } from "../skeleton";
-import styles from "./leaderboard.module.scss";
+
+import styles from "./../../../../public/shared/styles/leaderboard.module.scss";
 
 type LeaderboardPaginationProps = {
     currentPage: number;

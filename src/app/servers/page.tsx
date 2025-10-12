@@ -1,5 +1,6 @@
 import Servers from "@/components/app/servers/servers";
-import styles from "@/components/app/servers/servers.module.scss";
+
+import styles from "../../../public/shared/styles/servers.module.scss";
 
 export default function ServersPage() {
     return (
