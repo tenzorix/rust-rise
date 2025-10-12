@@ -1,7 +1,7 @@
 import { ToastContainer } from "react-toastify";
 
 import Header from "@/components/app/header/header";
-import Preloader from "@/components/app/preloader";
+import Preloader from "@/components/app/landing/preloader";
 import AnimationWrapper from "@/components/app/transition-wrapper";
 
 import "public/shared/styles/globals.scss";

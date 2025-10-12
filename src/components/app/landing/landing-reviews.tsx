@@ -1,4 +1,4 @@
-import type { LandingReviewColumn } from "./types";
+import type { LandingReviewColumn } from "./../types";
 import Image from "next/image";
 
 import StarIcon from "~/star";

@@ -4,7 +4,7 @@ import {
     PLAY_TO_EARN_MAIN_IMAGES,
     PLAY_TO_EARN_WORDS_IMAGE,
     PLAY_TO_EARN_WORDS_OVERLAY_IMAGES,
-} from "./../../constants/play-to-earn";
+} from "./../../../constants/play-to-earn";
 import Image from "next/image";
 
 import { useResize } from "@/hooks/useResize";

@@ -8,11 +8,11 @@ import gsap from "gsap";
 import Lenis from "lenis";
 
 import Footer from "@/components/app/footer";
-import LandingReviews from "@/components/app/landing-reviews";
-import LandingServers from "@/components/app/landing-servers";
-import MainDown from "@/components/app/main-down";
-import Main from "@/components/app/main/main";
-import PlayToEarn from "@/components/app/play-to-earn";
+import LandingReviews from "@/components/app/landing/landing-reviews";
+import LandingServers from "@/components/app/landing/landing-servers";
+import MainDown from "@/components/app/landing/main-down";
+import Main from "@/components/app/landing/main/main";
+import PlayToEarn from "@/components/app/landing/play-to-earn";
 
 import { usePreloader } from "@/store/use-preloader";
 

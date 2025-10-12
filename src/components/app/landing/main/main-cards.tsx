@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import type { TradeItemWithSide } from "../types";
+import type { TradeItemWithSide } from "../../types";
 import Image from "next/image";
 
 import { useResize } from "@/hooks/useResize";

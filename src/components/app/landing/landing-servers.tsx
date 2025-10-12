@@ -1,12 +1,12 @@
 import {
     LANDING_SERVER_BIG_CARDS,
     LANDING_SERVER_SMALL_CARD_GROUPS,
-} from "../../constants/landing-servers";
+} from "../../../constants/landing-servers";
 import type {
     LandingServerBigCard,
     LandingServerSmallCard,
     LandingServerSmallCardGroup,
-} from "./types";
+} from "./../types";
 import Image from "next/image";
 
 import LogoIcon from "~/logo";
