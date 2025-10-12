@@ -7,6 +7,8 @@ import { ScheduleFilters } from "./schedule-filters";
 
 import { SCHEDULE_SLIDES } from "@/constants/schedule";
 
+import styles from "./schedule.module.scss";
+
 export default function Schedule() {
     const [isOpen, setIsOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(1);
@@ -24,9 +26,9 @@ export default function Schedule() {
     }, []);
 
     return (
-        <div className="scheduleContainer">
-            <h1 className="scheduleHeader">SCHEDULE</h1>
-            <div className="schedule">
+        <div className={styles.scheduleContainer}>
+            <h1 className={styles.scheduleHeader}>SCHEDULE</h1>
+            <div className={styles.schedule}>
                 <ScheduleFilters
                     isOpen={isOpen}
                     onToggleDropdown={toggleDropdown}

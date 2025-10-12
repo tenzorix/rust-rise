@@ -1,0 +1,62 @@
+$icons-accent: #ed335c;
+$mainGradient: linear-gradient(to right, #5515d4, #ed335c, #ff7997);
+$mainGradient-hover: linear-gradient(to right, #5515d4 0%, #ed335c 90%, #ff7997 100%);
+$frameBg-secondary: #181010;
+$frameBg-third: #281b1b;
+$frameBg-accent: linear-gradient(to bottom, rgba(237, 51, 92, 0.2), rgba(237, 51, 92, 0));
+$txt-primary: white;
+$txt-secondary: #989795;
+$txt-third: #646464;
+$H1: 14.833rem;
+$system-H1: 4.7089rem;
+$system-H2: 3.08219rem;
+$system-H3: 2.05479rem;
+$system-H4: 1.667rem;
+$system-btn: 1.5411rem;
+$txt-1: 1.5rem;
+$txt-2: 1.333rem;
+$txt-3: 1.19863rem;
+$H1-px: 178px;
+$system-H1-mobile-px: 64px;
+$system-H1-px: 55px;
+$system-H1-2-px: 44px;
+$system-H2-px: 36px;
+$system-H2-2-px: 28px;
+$system-H3-px: 24px;
+$system-H3-2-px: 22px;
+$system-H4-px: 20px;
+$system-H4-2-px: 18px;
+$system-btn-px: 18px;
+$txt-1-px: 18px;
+$txt-2-px: 16px;
+$txt-3-px: 14px;
+$strokeDiv: 1px solid #312121;
+$strokeDiv-light: 1px solid #523b3b;
+
+@mixin gradientHover($main, $hover) {
+    position: relative;
+    background: $main;
+    overflow: hidden;
+    color: white;
+    transition: 0.3s;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: $hover;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        border-radius: inherit;
+        z-index: 0;
+    }
+
+    &:hover::after {
+        opacity: 1;
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+}

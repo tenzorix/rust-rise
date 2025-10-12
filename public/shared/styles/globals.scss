@@ -168,68 +168,7 @@ html {
     font-style: normal;
 }
 
-$icons-accent: #ed335c;
-$mainGradient: linear-gradient(to right, #5515d4, #ed335c, #ff7997);
-$mainGradient-hover: linear-gradient(to right, #5515d4 0%, #ed335c 90%, #ff7997 100%);
-$frameBg-secondary: #181010;
-$frameBg-third: #281b1b;
-$frameBg-accent: linear-gradient(to bottom, rgba(237, 51, 92, 0.2), rgba(237, 51, 92, 0));
-$txt-primary: white;
-$txt-secondary: #989795;
-$txt-third: #646464;
-$H1: 14.833rem;
-$system-H1: 4.7089rem;
-$system-H2: 3.08219rem;
-$system-H3: 2.05479rem;
-$system-H4: 1.667rem;
-$system-btn: 1.5411rem;
-$txt-1: 1.5rem;
-$txt-2: 1.333rem;
-$txt-3: 1.19863rem;
-$H1-px: 178px;
-$system-H1-mobile-px: 64px;
-$system-H1-px: 55px;
-$system-H1-2-px: 44px;
-$system-H2-px: 36px;
-$system-H2-2-px: 28px;
-$system-H3-px: 24px;
-$system-H3-2-px: 22px;
-$system-H4-px: 20px;
-$system-H4-2-px: 18px;
-$system-btn-px: 18px;
-$txt-1-px: 18px;
-$txt-2-px: 16px;
-$txt-3-px: 14px;
-$strokeDiv: 1px solid #312121;
-$strokeDiv-light: 1px solid #523b3b;
-
-@mixin gradientHover($main, $hover) {
-    position: relative;
-    background: $main;
-    overflow: hidden;
-    color: white;
-    transition: 0.3s;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: $hover;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        border-radius: inherit;
-        z-index: 0;
-    }
-
-    &:hover::after {
-        opacity: 1;
-    }
-
-    > * {
-        position: relative;
-        z-index: 1;
-    }
-}
+@import "./variables";
 
 .headerContainer {
     padding: 0 2.5rem;
@@ -2139,199 +2078,6 @@ $strokeDiv-light: 1px solid #523b3b;
 
 ///////////////////////////
 
-.serversPage {
-    padding: 0 8.56rem;
-    padding-top: 6.85rem;
-    width: 100%;
-    height: 100vh;
-}
-.serversContainer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: 3.42rem;
-    gap: 1.71233rem;
-}
-.serversHeader {
-    font-family: "Buyan";
-    font-size: $system-H1;
-    font-weight: 700;
-    line-height: normal;
-}
-.serverContainer {
-    display: flex;
-    padding: 1.71233rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.71233rem;
-    align-self: stretch;
-    position: relative;
-    overflow: hidden;
-    background: $frameBg-secondary;
-    border-radius: 16.4px;
-}
-.serverInfo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85616rem;
-    flex: 1 1 0;
-}
-.serverInfoContainer {
-    display: flex;
-    align-items: center;
-    gap: 1.71233rem;
-    align-self: stretch;
-    position: relative;
-    z-index: 3;
-}
-.serverName {
-    font-family: Buyan;
-    font-size: $system-H2;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-.serverLive {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    flex: 1 1 0;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    font-size: $txt-2;
-}
-.serverText {
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    color: $txt-secondary;
-    font-size: $txt-2;
-    width: 46.23288rem;
-}
-.serverLinks {
-    display: flex;
-    gap: 1.71rem;
-    height: 4.45rem;
-}
-.serverLink {
-    display: flex;
-    width: 13.69863rem;
-    height: 4.45205rem;
-    padding: 1.19863rem 1.28425rem;
-    justify-content: center;
-    align-items: center;
-    gap: 0.85616rem;
-    background: $frameBg-secondary;
-    border-radius: 10.2px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    font-size: $system-btn;
-    &:hover {
-        background: mix(white, $frameBg-secondary, 13%);
-    }
-}
-.serverJoinContainer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.71233rem;
-    align-self: stretch;
-    position: relative;
-    z-index: 3;
-}
-.joinContainer {
-    position: relative;
-    display: flex;
-    min-width: 30rem;
-    padding: 1.7rem;
-    align-items: center;
-    gap: 1.28rem;
-    flex: 1 1 0;
-    background:
-        linear-gradient(270deg, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 33.26%), #281b1b;
-    border-radius: 10.2px;
-    overflow: hidden;
-}
-.joinContainer::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: 10.2px;
-    background: linear-gradient(to right, transparent 0%, transparent 70%, #ed335c 100%);
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-}
-.joinContainer > * {
-    position: relative;
-    z-index: 1;
-}
-.joinImgContainer {
-    width: 3.08219rem;
-    height: 3.08219rem;
-}
-.joinImg {
-    width: 100%;
-    height: 100%;
-}
-.joinInfo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85616rem;
-    flex: 1 1 0;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-    font-size: $txt-1;
-}
-.joinWorkload {
-    border-radius: 8.2px;
-    background: #181010;
-    width: 100%;
-    height: 1.96918rem;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-.joinWorkloadFill {
-    top: 0;
-    left: 0;
-    border-radius: 8.2px;
-    position: absolute;
-    width: 8.69521rem;
-    height: 1.96918rem;
-    background: #0c0808;
-}
-.joinWorkloadText {
-    position: absolute;
-    left: 0.86rem;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    font-size: $txt-2;
-}
-.joinBtn {
-    @include gradientHover($mainGradient, $mainGradient-hover);
-
-    display: flex;
-    width: 8.90411rem;
-    padding: 1.19863rem 1.28425rem;
-    justify-content: center;
-    align-items: center;
-    gap: 0.85616rem;
-    border-radius: 10.2px;
-    color: white;
-}
-
 .serverImgWrapper {
     position: absolute;
     top: 0;
@@ -2354,47 +2100,6 @@ $strokeDiv-light: 1px solid #523b3b;
     z-index: 2;
 }
 
-/////////////////////
-
-.schedulePage {
-    padding: 0 8.56rem;
-    padding-top: 7.71rem;
-    width: 100%;
-    height: 100vh;
-}
-.scheduleHeader {
-    font-family: "Buyan";
-    font-size: $system-H1;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-.schedule {
-    display: flex;
-    width: 100%;
-    padding: 1.71233rem 0.85616rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.71233rem;
-    margin-top: 1.54rem;
-    background: $frameBg-secondary;
-    border-radius: 16.4px;
-    overflow-y: auto;
-    overflow-x: visible;
-    scrollbar-width: none;
-}
-.schedule::-webkit-scrollbar {
-    width: 0px;
-    background: transparent;
-}
-.scheduleSettings {
-    display: flex;
-    padding: 0 0 0 0.85616rem;
-    align-items: center;
-    align-self: stretch;
-    position: relative;
-    height: 6.42123rem;
-}
 .scheduleGamemodes {
     display: flex;
     padding: 1.0274rem;
@@ -2409,289 +2114,29 @@ $strokeDiv-light: 1px solid #523b3b;
     line-height: normal;
     font-size: $txt-2;
     gap: 9px;
+
     &:hover {
         border: $strokeDiv-light;
     }
 }
+
 .scheduleBtnWrapper {
     &::after {
-        height: 0px;
+        height: 0;
     }
 }
+
 .scheduleGamemodes.navBtnActive.scheduleBtnWrapper {
     background: #0c0808;
     border: $strokeDiv-light;
 }
-.scheduleTime {
-    width: 42.63699rem;
-    height: 6.42123rem;
-    border-radius: 13.3px;
-    background: $frameBg-third;
-    display: flex;
-    align-items: center;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.scheduleTimeBtn {
-    padding: 0 1.71rem;
-    display: flex;
-    align-items: center;
-    &:hover {
-        .sliderArrowActive {
-            fill: $icons-accent;
-        }
-    }
-}
-.scheduleBtnSpace {
-    opacity: 0;
-    pointer-events: none;
-}
-.scheduleTimeBtnLeft {
-    transform: scaleX(-1);
-}
-.scheduleTimeBtnRight {
-    position: absolute;
-    right: 0;
-}
-.scheduleTimeCards {
-    display: flex;
-    align-items: center;
-    width: 31.8rem;
-    overflow: auto;
-}
-.scheduleTimeCard {
-    display: flex;
-    width: 10.27397rem !important;
-    height: 4.96rem !important;
-    padding: 0.77055rem;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0.25685rem;
-    background: $frameBg-secondary;
-    border-radius: 8.2px;
-    z-index: 2;
-}
-.swiper-slide {
-    transform: none !important;
-}
-.scheduleTimeCardActive {
-    position: relative;
-    display: flex;
-    // transform: scaleX(1.25) scaleY(1.155);
-    z-index: 3;
-    padding: 0.77055rem;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(85, 21, 212, 0.3) 0%,
-            rgba(237, 51, 92, 0.3) 50%,
-            rgba(255, 121, 151, 0.3) 100%
-        ),
-        #181010;
-    gap: 0.25685rem;
-    // box-shadow: 0 4px 54px 0 #000;
-    border-radius: 8.2px;
-    overflow: hidden;
-}
 
-.scheduleTimeCardActive::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: 10px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.scheduleTimeCardDate {
-    text-align: center;
-    font-family: "Buyan";
-    font-size: 1.71233rem;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-    opacity: 0.5;
-}
-.scheduleTimeCardDateActive {
-    font-size: $system-H3;
-    opacity: 1;
-}
-.scheduleTimeCardWeek {
-    color: $txt-secondary;
-    text-align: center;
-    font-size: 1.0274rem;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    opacity: 0.5;
-}
-.scheduleTimeCardWeekActive {
-    font-size: $txt-2;
-    opacity: 1;
-    color: white;
-}
-.scheduleWrapper {
-    display: flex;
-    align-items: center;
-}
-
-//////////////////////////
-
-.scheduleDaysContainer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.59932rem;
-    align-self: stretch;
-}
-.scheduleDaysRowWeek {
-    display: flex;
-    align-items: center;
-    gap: 1.71233rem;
-    align-self: stretch;
-}
-.scheduleDaysRow {
-    display: flex;
-    align-items: center;
-    gap: 1.71233rem;
-    align-self: stretch;
-    height: 5.82rem;
-}
-.scheduleDaysTime {
-    display: flex;
-    width: 6.84932rem;
-    height: 1.5411rem;
-    justify-content: end;
-    align-items: center;
-    font-size: $txt-2;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-.scheduleDays {
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    gap: 0.59932rem;
-    flex: 1 1 0;
-    width: 100%;
-    height: 100%;
-}
-.scheduleDaysWeek {
-    height: 3.93rem;
-}
-.scheduleDayOfWeek {
-    display: flex;
-    padding: 0.85616rem;
-    align-items: center;
-    justify-content: center;
-    gap: 1.28425rem;
-    flex: 1 1 0;
-    font-size: $system-H3;
-    background: #0c0808;
-    border-radius: 10.2px;
-    width: 100%;
-    font-family: "Buyan";
-}
-.scheduleDayOfWeekActive {
-    background: $mainGradient;
-}
-.scheduleDay {
-    display: flex;
-    padding: 0.68493rem;
-    align-items: center;
-    position: relative;
-    z-index: 3;
-    gap: 0.42808rem;
-    flex: 1 1 0;
-    align-self: stretch;
-    border: 1px solid rgba(0, 0, 0, 0);
-    background: $frameBg-third;
-    border-radius: 10.2px;
-}
-.scheduleDayActive {
-    background:
-        linear-gradient(
-            90deg,
-            rgba(85, 21, 212, 0.1) 0%,
-            rgba(237, 51, 92, 0.1) 50%,
-            rgba(255, 121, 151, 0.1) 100%
-        ),
-        #281b1b;
-}
-.scheduleDayContent {
-    border: $strokeDiv-light;
-}
-.scheduleDayActive::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: 10.2px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.scheduleDayActive:not(.scheduleDayContent)::before {
-    display: none;
-}
-//
-
-.scheduleDayInfo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.42808rem;
-    flex: 1 1 0;
-}
-.scheduleDayInfoHeader {
-    font-size: $txt-1;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-}
-.scheduleDayInfoText {
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-    font-size: $txt-3;
-    color: $txt-secondary;
-}
-.scheduleFlag {
-    width: 2.05479rem;
-    height: 2.05479rem;
-}
 .scheduleDropdown {
     width: 13.18rem;
+}
+
+.swiper-slide {
+    transform: none !important;
 }
 
 ////////////////////////
@@ -5447,12 +4892,6 @@ $strokeDiv-light: 1px solid #523b3b;
     width: 0.833rem;
     height: 0.667rem;
 }
-.scheduleTimeFadeLeft {
-    display: none;
-}
-.scheduleTimeFadeRight {
-    display: none;
-}
 .tradeFiltersContainer {
     display: flex;
     align-items: center;
@@ -5536,19 +4975,6 @@ $strokeDiv-light: 1px solid #523b3b;
 .baseSimilarSkeleton {
     height: 28rem;
     flex: 1 1 0;
-}
-.serverSkeleton {
-    height: 400px;
-    width: 100%;
-    border-radius: 16.4px;
-}
-.scheduleDaysSkeleton {
-    width: 100%;
-    height: 61rem;
-}
-.scheduleTimeSkeleton {
-    width: 100%;
-    height: 5rem;
 }
 .leaderboardResultSkeleton {
     width: 100%;
@@ -5740,13 +5166,6 @@ $strokeDiv-light: 1px solid #523b3b;
     .baseName {
         font-size: $system-H2;
     }
-    .serversPage {
-        padding: 4.28rem;
-        padding-top: 6.85rem;
-    }
-    .serverJoinContainer {
-        grid-template-columns: repeat(3, 1fr);
-    }
     .storePage {
         padding: 0 4.28rem;
         padding-top: 8.56rem;
@@ -5785,10 +5204,6 @@ $strokeDiv-light: 1px solid #523b3b;
     .creditsShopPage {
         padding: 0 4.28rem;
         padding-top: 6.85rem;
-    }
-    .schedulePage {
-        padding: 0 4.28rem;
-        padding-top: 7.71rem;
     }
     .mainSlogan {
         font-size: 31rem;
@@ -6829,91 +6244,13 @@ $strokeDiv-light: 1px solid #523b3b;
     .sliderBtnLeft {
         left: 20px;
     }
-    .serversPage {
-        padding: 84px 0px 0px;
-    }
-    .serversHeader {
-        font-size: $system-H1-2-px;
-        padding-left: 16px;
-    }
-    .serverName {
-        font-size: $system-H2-2-px;
-    }
-    .serverLive {
-        font-size: $txt-3-px;
-    }
     .iconSize21x21 {
         width: 21px;
         height: 21px;
         flex-shrink: 0;
     }
-    .serverLinks {
-        height: 52px;
-        width: 100%;
-    }
-    .serverLink {
-        height: 52px;
-        padding: 14px 15px;
-        gap: 10px;
-        font-size: 14px;
-        width: 100%;
-    }
-    .serverInfoContainer {
-        flex-direction: column;
-        align-items: start;
-        gap: 10px;
-    }
-    .serverContainer {
-        padding: 20px 16px;
-        gap: 20px;
-    }
-    .serverText {
-        font-size: $txt-3-px;
-        width: 100%;
-    }
-    .serverInfo {
-        gap: 10px;
-    }
     .serverImgWrapper {
         height: 253px;
-    }
-    .serverJoinContainer {
-        grid-template-columns: repeat(1, 1fr);
-        gap: 10px;
-    }
-    .joinContainer {
-        padding: 12px;
-        gap: 15px;
-        height: 77px;
-    }
-    .joinImgContainer {
-        width: 36px;
-        height: 36px;
-    }
-    .joinInfo {
-        gap: 10px;
-        font-size: $txt-2-px;
-    }
-    .joinWorkloadText {
-        font-size: $txt-3-px;
-        left: 10px;
-    }
-    .joinWorkload {
-        height: 23px;
-    }
-    .joinWorkloadFill {
-        height: 23px;
-    }
-    .joinBtn {
-        padding: 14px 15px;
-        gap: 10px;
-        font-size: 14px;
-        flex-shrink: 0;
-        width: 57px;
-        height: 46px;
-    }
-    .serversContainer {
-        gap: 20px;
     }
     .storePage {
         padding: 84px 0px 0px;
@@ -7122,127 +6459,6 @@ $strokeDiv-light: 1px solid #523b3b;
     .storeRankBack {
         height: 100%;
     }
-    .schedulePage {
-        padding: 84px 0px 0px;
-    }
-    .schedule {
-        padding: 20px 10px;
-        gap: 16px;
-        margin: 0;
-    }
-    .scheduleHeader {
-        font-size: $system-H1-2-px;
-        padding: 0 16px;
-    }
-    .scheduleSettings {
-        flex-direction: column;
-        height: 100%;
-        padding: 0 10px;
-        gap: 10px;
-    }
-    .scheduleTime {
-        position: relative;
-        width: 100%;
-        height: 100%;
-    }
-    .scheduleWrapper {
-        width: 100%;
-        height: 100%;
-    }
-    .scheduleTimeCards {
-        width: 100%;
-        height: 75px;
-    }
-    .scheduleTimeCard {
-        width: 100% !important;
-        height: 100% !important;
-        padding: 9px;
-    }
-    .scheduleTimeCardDate {
-        font-size: 20px;
-        white-space: nowrap;
-    }
-    .scheduleTimeBtn {
-        position: absolute;
-        z-index: 10;
-    }
-    .scheduleTimeBtnLeft {
-        left: 20px;
-    }
-    .scheduleTimeBtnRight {
-        right: 20px;
-    }
-    .scheduleTimeCardWeek {
-        font-size: 12px;
-    }
-    .scheduleTimeFadeLeft {
-        display: block;
-        width: 85px;
-        height: 75px;
-        position: absolute;
-        left: 0;
-        background: linear-gradient(270deg, #181010 0%, rgba(24, 16, 16, 0) 100%);
-        transform: scaleX(-1);
-    }
-    .scheduleTimeFadeRight {
-        display: block;
-        width: 85px;
-        height: 75px;
-        position: absolute;
-        right: 0;
-        background: linear-gradient(270deg, #181010 0%, rgba(24, 16, 16, 0) 100%);
-    }
-    .scheduleDaysContainer {
-        width: 1024px;
-        gap: 7px;
-    }
-    .scheduleDaysRow {
-        height: 68px;
-        gap: 20px;
-    }
-    .scheduleDaysRowWeek {
-        gap: 20px;
-        height: 44px;
-    }
-    .scheduleDaysWeek {
-        height: 100%;
-    }
-    .scheduleDayOfWeek {
-        padding: 10px;
-        gap: 15px;
-        height: 100%;
-        font-size: $system-H3-2-px;
-        flex: 1 0 0;
-    }
-    .scheduleDaysTime {
-        font-size: $txt-3-px;
-        height: 100%;
-        width: 62px;
-    }
-    .scheduleDays {
-        gap: 7px;
-    }
-    .scheduleDayInfoHeader {
-        font-size: $txt-2-px;
-    }
-    .scheduleDayInfoText {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-        align-self: stretch;
-        overflow: hidden;
-        color: $txt-secondary;
-        text-overflow: ellipsis;
-        font-size: 12px;
-    }
-    .scheduleFlag {
-        width: 24px;
-        height: 24px;
-    }
-    .scheduleDay {
-        padding: 8px;
-        gap: 5px;
-    }
     .creditsShopPage {
         padding: 77px 0px 0px;
     }
@@ -7273,11 +6489,6 @@ $strokeDiv-light: 1px solid #523b3b;
         width: 100%;
         flex: 0;
         min-width: 100%;
-    }
-    .scheduleContainer {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
     }
     .leaderboardPrime {
         display: none;
@@ -8284,15 +7495,6 @@ $strokeDiv-light: 1px solid #523b3b;
     }
     .baseReviewSkeleton {
         height: 124px;
-    }
-    .serverSkeleton {
-        height: 977px;
-    }
-    .scheduleTimeSkeleton {
-        height: 58px;
-    }
-    .scheduleDaysSkeleton {
-        height: 719px;
     }
     .leaderboardResultSkeleton {
         width: 100%;

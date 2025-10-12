@@ -7,35 +7,37 @@ import DiscordIcon from "~/discord";
 import GiShopIcon from "~/giShop";
 import LiveIcon from "~/live";
 
+import styles from "./servers.module.scss";
+
 type ServerProps = ServerCardProps;
 
 export default function Server({ name, description, playersOnline, image, joins }: ServerProps) {
     return (
-        <div className="serverContainer">
-            <div className="serverInfoContainer">
-                <div className="serverInfo">
-                    <div className="serverInfoContainer">
-                        <h2 className="serverName">{name}</h2>
-                        <div className="serverLive">
+        <div className={styles.serverContainer}>
+            <div className={styles.serverInfoContainer}>
+                <div className={styles.serverInfo}>
+                    <div className={styles.serverInfoContainer}>
+                        <h2 className={styles.serverName}>{name}</h2>
+                        <div className={styles.serverLive}>
                             <LiveIcon />
                             <span>{playersOnline} players online</span>
                         </div>
                     </div>
-                    <p className="serverText">{description}</p>
+                    <p className={styles.serverText}>{description}</p>
                 </div>
-                <div className="serverLinks">
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="serverLink">
+                <div className={styles.serverLinks}>
+                    <a href="#" target="_blank" rel="noopener noreferrer" className={styles.serverLink}>
                         <DiscordIcon className="baseIconSize" />
                         <span>Discord</span>
                     </a>
-                    <Link href="/store" className="serverLink">
+                    <Link href="/store" className={styles.serverLink}>
                         <GiShopIcon color="white" />
                         <span>Store</span>
                     </Link>
                 </div>
             </div>
 
-            <div className="serverJoinContainer">
+            <div className={styles.serverJoinContainer}>
                 {joins.map((join) => (
                     <JoinButton key={join.id} {...join} />
                 ))}

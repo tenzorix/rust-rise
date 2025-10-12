@@ -7,6 +7,8 @@ import Server from "./server";
 
 import { SERVERS } from "@/constants/servers";
 
+import styles from "./servers.module.scss";
+
 export default function Servers() {
     const [loading, setLoading] = useState(true);
 
@@ -16,14 +18,14 @@ export default function Servers() {
     }, []);
 
     return (
-        <div className="serversContainer">
-            <h1 className="serversHeader">RISE SERVERS</h1>
+        <div className={styles.serversContainer}>
+            <h1 className={styles.serversHeader}>RISE SERVERS</h1>
 
             {loading ? (
                 <>
-                    <Skeleton className="serverSkeleton" />
-                    <Skeleton className="serverSkeleton" />
-                    <Skeleton className="serverSkeleton" />
+                    <Skeleton className={styles.serverSkeleton} />
+                    <Skeleton className={styles.serverSkeleton} />
+                    <Skeleton className={styles.serverSkeleton} />
                 </>
             ) : (
                 SERVERS.map((server, index) => <Server key={index} {...server} />)

@@ -11,6 +11,7 @@ import { GAMEMODE_OPTIONS } from "@/constants/schedule";
 import ArrowDownIcon from "~/arrowDown";
 import SliderArrowIcon from "~/slider-arrow";
 
+import styles from "./schedule.module.scss";
 import "swiper/css";
 
 export function ScheduleFilters({
@@ -24,8 +25,8 @@ export function ScheduleFilters({
     nextElRef,
 }: ScheduleFiltersProps) {
     return (
-        <div className="scheduleSettings">
-            <div className="navWrapper scheduleWrapper">
+        <div className={styles.scheduleSettings}>
+            <div className={`navWrapper ${styles.scheduleWrapper}`}>
                 <button
                     className={`scheduleGamemodes ${isOpen ? "navBtnActive scheduleBtnWrapper" : ""}`}
                     onClick={onToggleDropdown}
@@ -55,18 +56,24 @@ export function ScheduleFilters({
                     </div>
                 )}
             </div>
-            <div className="scheduleTime">
-                <div className="scheduleTimeFadeLeft"></div>
-                <div className="scheduleTimeFadeRight"></div>
-                <button className="scheduleTimeBtn scheduleTimeBtnLeft" ref={prevElRef}>
+            <div className={styles.scheduleTime}>
+                <div className={styles.scheduleTimeFadeLeft}></div>
+                <div className={styles.scheduleTimeFadeRight}></div>
+                <button
+                    className={`${styles.scheduleTimeBtn} ${styles.scheduleTimeBtnLeft}`}
+                    ref={prevElRef}
+                >
                     <SliderArrowIcon className="baseIconSize" />
                 </button>
-                <button className="scheduleTimeBtn scheduleTimeBtnRight" ref={nextElRef}>
+                <button
+                    className={`${styles.scheduleTimeBtn} ${styles.scheduleTimeBtnRight}`}
+                    ref={nextElRef}
+                >
                     <SliderArrowIcon className="baseIconSize" />
                 </button>
-                <div className="scheduleTimeCards">
+                <div className={styles.scheduleTimeCards}>
                     {loading ? (
-                        <Skeleton className="scheduleTimeSkeleton" />
+                        <Skeleton className={styles.scheduleTimeSkeleton} />
                     ) : (
                         <Swiper
                             modules={[Navigation]}
@@ -94,25 +101,27 @@ export function ScheduleFilters({
                             {scheduleData.map((item, index) => (
                                 <SwiperSlide key={index}>
                                     <div
-                                        className={`scheduleTimeCard ${
-                                            index === activeIndex ? "scheduleTimeCardActive" : ""
-                                        }`}
+                                        className={
+                                            index === activeIndex
+                                                ? `${styles.scheduleTimeCard} ${styles.scheduleTimeCardActive}`
+                                                : styles.scheduleTimeCard
+                                        }
                                     >
                                         <span
-                                            className={`scheduleTimeCardDate ${
+                                            className={
                                                 index === activeIndex
-                                                    ? "scheduleTimeCardDateActive"
-                                                    : ""
-                                            }`}
+                                                    ? `${styles.scheduleTimeCardDate} ${styles.scheduleTimeCardDateActive}`
+                                                    : styles.scheduleTimeCardDate
+                                            }
                                         >
                                             {item.date}
                                         </span>
                                         <span
-                                            className={`scheduleTimeCardWeek ${
+                                            className={
                                                 index === activeIndex
-                                                    ? "scheduleTimeCardWeekActive"
-                                                    : ""
-                                            }`}
+                                                    ? `${styles.scheduleTimeCardWeek} ${styles.scheduleTimeCardWeekActive}`
+                                                    : styles.scheduleTimeCardWeek
+                                            }
                                         >
                                             {item.week}
                                         </span>
