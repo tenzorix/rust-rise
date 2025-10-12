@@ -470,11 +470,7 @@ function Confirm({
             className={`popupContainer ${popupOpen ? "popupContainerActive" : ""}`}
             onClick={onClose}
         >
-            <div
-                className="confirmPopup"
-                onClick={(e) => e.stopPropagation()}
-                data-lenis-prevent
-            >
+            <div className="confirmPopup" onClick={(e) => e.stopPropagation()} data-lenis-prevent>
                 <button className="confirmPopupClose" onClick={onClose}>
                     <CloseIcon />
                 </button>

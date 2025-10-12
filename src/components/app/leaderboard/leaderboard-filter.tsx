@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import ArrowDownIcon from "~/arrowDown";
 import SearchIcon from "~/search";
 import SearchClearIcon from "~/searchClear";
+import styles from "./leaderboard.module.scss";
 
 type LeaderboardFilterProps = {
     tabs: string[];
@@ -28,12 +29,12 @@ export default function LeaderboardFilter({
     const handleTypesToggle = () => setIsTypesOpen((prev) => !prev);
 
     return (
-        <div className="leaderboardFilter">
-            <div className="leaderboardFilterUp">
+        <div className={styles.leaderboardFilter}>
+            <div className={styles.leaderboardFilterUp}>
                 {isMobile ? (
                     <div className="navWrapper leaderboardDropdown">
                         <button
-                            className={`scheduleGamemodes ${
+                            className={`scheduleGamemodes ${styles.leaderboardGamemodes} ${
                                 isTypesOpen ? "navBtnActive scheduleBtnWrapper" : ""
                             }`}
                             onClick={handleTypesToggle}
@@ -82,9 +83,11 @@ export default function LeaderboardFilter({
                     </div>
                 )}
 
-                <div className="navWrapper leaderboardDropdown leaderboardGamemodesDropdown">
+                <div
+                    className={`navWrapper leaderboardDropdown ${styles.leaderboardGamemodesDropdown}`}
+                >
                     <button
-                        className={`scheduleGamemodes leaderboardGamemodes ${
+                        className={`scheduleGamemodes ${styles.leaderboardGamemodes} ${
                             isSeasonOpen ? "navBtnActive scheduleBtnWrapper" : ""
                         }`}
                         onClick={handleSeasonToggle}

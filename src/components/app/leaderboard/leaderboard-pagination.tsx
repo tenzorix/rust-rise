@@ -1,6 +1,7 @@
 "use client";
 
 import { Skeleton } from "../skeleton";
+import styles from "./leaderboard.module.scss";
 
 type LeaderboardPaginationProps = {
     currentPage: number;
@@ -16,7 +17,7 @@ export default function LeaderboardPagination({
     loading,
 }: LeaderboardPaginationProps) {
     if (loading) {
-        return <Skeleton className="leaderboardSwitchPagesSkeleton" />;
+        return <Skeleton className={styles.leaderboardSwitchPagesSkeleton} />;
     }
 
     if (totalPages <= 1) {
@@ -26,7 +27,7 @@ export default function LeaderboardPagination({
     const pageNumbers = getPageNumbers(currentPage, totalPages);
 
     return (
-        <div className="leaderboardSwitchPages">
+        <div className={styles.leaderboardSwitchPages}>
             {pageNumbers.map((page, index) => {
                 if (page === "...") {
                     const prev = pageNumbers[index - 1];
@@ -37,7 +38,7 @@ export default function LeaderboardPagination({
                     return (
                         <div
                             key={`ellipsis-${prevLabel}-${nextLabel}`}
-                            className="leaderboardSwitchPage leaderboardSwitchPageDots"
+                            className={`${styles.leaderboardSwitchPage} ${styles.leaderboardSwitchPageDots}`}
                         >
                             ...
                         </div>
@@ -47,8 +48,8 @@ export default function LeaderboardPagination({
                 return (
                     <div
                         key={`page-${page}`}
-                        className={`leaderboardSwitchPage ${
-                            currentPage === page ? "leaderboardSwitchPageActive" : ""
+                        className={`${styles.leaderboardSwitchPage} ${
+                            currentPage === page ? styles.leaderboardSwitchPageActive : ""
                         }`}
                         onClick={() => onPageChange(Number(page))}
                     >

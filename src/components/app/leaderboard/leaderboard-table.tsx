@@ -8,6 +8,7 @@ import type { LeaderboardPlayer } from "./../types";
 import Image from "next/image";
 
 import LogoIcon from "~/logo";
+import styles from "./leaderboard.module.scss";
 
 export type LeaderboardTableProps = {
     headers: string[];
@@ -26,12 +27,12 @@ export default function LeaderboardTable({
         <div className="leaderboardResults">
             {isMobile ? (
                 loading ? (
-                    <Skeleton className="leaderboardResultSkeleton" />
+                    <Skeleton className={styles.leaderboardResultSkeleton} />
                 ) : (
                     <ModeTableMobile headers={headers} currentPlayers={currentPlayers} />
                 )
             ) : loading ? (
-                <Skeleton className="leaderboardResultSkeleton" />
+                <Skeleton className={styles.leaderboardResultSkeleton} />
             ) : (
                 <ModeTable headers={headers} currentPlayers={currentPlayers} />
             )}
@@ -56,13 +57,13 @@ function ModeTable({
                     {headers.map((header) => {
                         if (header === "PLAYER")
                             return (
-                                <div key={header} className="leaderboardResultsPlayer">
+                                <div key={header} className={styles.leaderboardResultsPlayer}>
                                     PLAYER
                                 </div>
                             );
                         if (header === "PRIME")
                             return (
-                                <div key={header} className="leaderboardResultsPrime">
+                                <div key={header} className={styles.leaderboardResultsPrime}>
                                     PRIME
                                 </div>
                             );
@@ -77,37 +78,47 @@ function ModeTable({
             {currentPlayers.map((player) => (
                 <div className="leaderboardResultsStatsContainer" key={player.id}>
                     <div
-                        className={`leaderboardResultsNum ${player.id === 1 ? "leaderboardFirstPlaceNum" : ""}`}
+                        className={[
+                            "leaderboardResultsNum",
+                            player.id === 1 ? styles.leaderboardFirstPlaceNum : "",
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
                     >
                         {player.id}
                     </div>
                     <div
-                        className={`leaderboardResultsStats ${
+                        className={[
+                            "leaderboardResultsStats",
                             player.id === 1
-                                ? "leaderboardFirstPlace"
+                                ? styles.leaderboardFirstPlace
                                 : player.id === 2
-                                  ? "leaderboardSecondPlace"
+                                  ? styles.leaderboardSecondPlace
                                   : player.id === 3
-                                    ? "leaderboardThirdPlace"
+                                    ? styles.leaderboardThirdPlace
                                     : ""
-                        }`}
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
                     >
-                        <div className="leaderboardResultsPlayer">
-                            <div className="baseUser leaderboardUser">
-                                <div className="baseUserPhoto leaderboardUserImgContainer">
+                        <div className={styles.leaderboardResultsPlayer}>
+                            <div className={`baseUser ${styles.leaderboardUser}`}>
+                                <div
+                                    className={`baseUserPhoto ${styles.leaderboardUserImgContainer}`}
+                                >
                                     <Image
                                         src={player.img}
                                         width={100}
                                         height={100}
                                         alt="user"
-                                        className="leaderboardUserImg"
+                                        className={styles.leaderboardUserImg}
                                     />
                                 </div>
                                 <span>{player.name}</span>
                             </div>
                         </div>
 
-                        <div className="leaderboardResultsPrime">
+                        <div className={styles.leaderboardResultsPrime}>
                             {player.isPrime && (
                                 <div className="leaderboardResultsPrimeCard">
                                     <LogoIcon />
@@ -155,33 +166,43 @@ function ModeTableMobile({
             {currentPlayers.map((player) => (
                 <div className="leaderboardResultsStatsContainer" key={player.id}>
                     <div
-                        className={`leaderboardResultsNum ${player.id === 1 ? "leaderboardFirstPlaceNum" : ""}`}
+                        className={[
+                            "leaderboardResultsNum",
+                            player.id === 1 ? styles.leaderboardFirstPlaceNum : "",
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
                     >
                         {player.id}
                     </div>
                     <div
-                        className={`leaderboardUserMobile ${
+                        className={[
+                            styles.leaderboardUserMobile,
                             player.id === 1
-                                ? "leaderboardFirstPlace"
+                                ? styles.leaderboardFirstPlace
                                 : player.id === 2
-                                  ? "leaderboardSecondPlace"
+                                  ? styles.leaderboardSecondPlace
                                   : player.id === 3
-                                    ? "leaderboardThirdPlace"
+                                    ? styles.leaderboardThirdPlace
                                     : ""
-                        }`}
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
                     >
-                        <div className="baseUser leaderboardUser">
-                            <div className="baseUserPhoto leaderboardUserImgContainer">
+                        <div className={`baseUser ${styles.leaderboardUser}`}>
+                            <div
+                                className={`baseUserPhoto ${styles.leaderboardUserImgContainer}`}
+                            >
                                 <Image
                                     src={player.img}
                                     width={100}
                                     height={100}
                                     alt="user"
-                                    className="leaderboardUserImg"
+                                    className={styles.leaderboardUserImg}
                                 />
                             </div>
                             <span>{player.name}</span>
-                            <div className="leaderboardResultsPrime">
+                            <div className={styles.leaderboardResultsPrime}>
                                 {player.isPrime && (
                                     <div className="leaderboardResultsPrimeCard">
                                         <LogoIcon />
@@ -192,23 +213,25 @@ function ModeTableMobile({
                         </div>
 
                         <div
-                            className="leaderboardUserStats"
+                            className={styles.leaderboardUserStats}
                             onScroll={(event) => handleScroll(player.id, event)}
                             style={{ overflowX: "auto" }}
                         >
                             {dataHeaders.map((headerLabel, index) => (
-                                <div className="leaderboardUserStat" key={headerLabel}>
-                                    <div className="leaderboardUserStatsName">{headerLabel}</div>
-                                    <div className="leaderboardUserStatsResult">
+                                <div className={styles.leaderboardUserStat} key={headerLabel}>
+                                    <div className={styles.leaderboardUserStatsName}>
+                                        {headerLabel}
+                                    </div>
+                                    <div className={styles.leaderboardUserStatsResult}>
                                         {player.stats[index]}
                                     </div>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="leaderboardUserStatProgress">
+                        <div className={styles.leaderboardUserStatProgress}>
                             <div
-                                className="leaderboardUserStatProgressFill"
+                                className={styles.leaderboardUserStatProgressFill}
                                 ref={(element) => {
                                     if (element) progressRefs.current.set(player.id, element);
                                 }}

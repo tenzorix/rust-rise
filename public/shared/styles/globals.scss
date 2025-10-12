@@ -2141,142 +2141,11 @@ html {
 
 ////////////////////////
 
-.leaderboardPage {
-    padding: 0 8.56rem;
-    padding-top: 7.71rem;
-    width: 100%;
-    height: 100vh;
-}
-.leaderboardContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 1.71rem;
-}
-.leaderboardMiniContainer {
-    display: flex;
-    gap: 1.88rem;
-}
-.leaderboardHeader {
-    font-family: "Buyan";
-    font-size: $system-H1;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-.leaderboard {
-    display: flex;
-    width: 100%;
-    padding: 1.71233rem 0.85616rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.71233rem;
-    background: $frameBg-secondary;
-    border-radius: 16.4px;
-    margin-bottom: 2.74rem;
-}
-.leaderboardWidth {
-    width: 100%;
-}
-.leaderboardFilter {
-    display: flex;
-    padding: 0 0.85616rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85616rem;
-    align-self: stretch;
-}
-.leaderboardFilterUp {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    align-self: stretch;
-    gap: 8px;
-}
 .leaderboardDropdown {
     height: 100%;
 }
 .leaderboardSearch {
     width: 100%;
-}
-.leaderboardPrime {
-    display: flex;
-    width: 23.15993rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.71233rem;
-}
-.leaderboardPrimeHead {
-    display: flex;
-    padding: 1.71233rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85616rem;
-    align-self: stretch;
-    border-radius: 16.4px;
-    background: $frameBg-secondary;
-}
-.leaderboardPrimePriceContainer {
-    display: flex;
-    width: 19.73527rem;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.leaderboardPrimePriceHeader {
-    font-family: "Buyan";
-    font-size: $system-H3;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-.leaderboardPrimePrice {
-    color: $icons-accent;
-}
-.leaderboardPrimeHeadBtn {
-    @include gradientHover($mainGradient, $mainGradient-hover);
-
-    display: flex;
-    height: 4.45205rem;
-    padding: 1.19863rem 1.28425rem;
-    justify-content: center;
-    align-items: center;
-    gap: 0.85616rem;
-    align-self: stretch;
-    border-radius: 10.2px;
-    color: white;
-}
-
-.leaderboardPrimeOption {
-    display: flex;
-    align-items: center;
-    gap: 0.85616rem;
-    align-self: stretch;
-}
-.leaderboardPrimeOptionImg {
-    width: 3.08219rem;
-    height: 3.08219rem;
-}
-.leaderboardPrimeOptionName {
-    flex: 1 1 0;
-    font-size: $txt-1;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-}
-.leaderboardPrimeOptionPrice {
-    display: flex;
-    width: 4.79452rem;
-    height: 2.31164rem;
-    padding: 0.34247rem;
-    justify-content: center;
-    align-items: center;
-    gap: 0.85616rem;
-    background: $frameBg-secondary;
-    border-radius: 10.2px;
-    font-size: $system-btn;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
 }
 .leaderboardResults {
     display: flex;
@@ -2330,29 +2199,8 @@ html {
     display: flex;
     justify-content: end;
 }
-.leaderboardResultsPlayer {
-    width: 18.83562rem;
-}
-.leaderboardResultsPrime {
-    width: 5.65068rem;
-}
 .leaderboardResultsStat {
     flex: 1 1 0;
-}
-.leaderboardUser {
-    gap: 1.28425rem;
-    font-size: $system-H4;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-}
-.leaderboardUserImgContainer {
-    width: 3.08219rem;
-    height: 3.08219rem;
-}
-.leaderboardUserImg {
-    width: 100%;
-    height: 100%;
 }
 .leaderboardResultsPrimeCard {
     display: flex;
@@ -2369,144 +2217,6 @@ html {
     border-radius: 5.1px;
     background: $mainGradient;
 }
-.leaderboardFirstPlaceNum {
-    color: $icons-accent;
-    font-weight: 700;
-}
-.leaderboardFirstPlace {
-    border-radius: 10.2px;
-    border: 0px;
-    position: relative;
-    z-index: 3;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 0.5) 0%,
-        rgba(237, 51, 92, 0.5) 50%,
-        rgba(255, 121, 151, 0.5) 100%
-    );
-}
-.leaderboardFirstPlace::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 3px;
-    border-radius: 10.2px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.leaderboardSecondPlace {
-    border-radius: 10.2px;
-    position: relative;
-    z-index: 3;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 0.3) 0%,
-        rgba(237, 51, 92, 0.3) 50%,
-        rgba(255, 121, 151, 0.3) 100%
-    );
-}
-.leaderboardSecondPlace::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 2px;
-    border-radius: 10.2px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.leaderboardThirdPlace {
-    border-radius: 10.2px;
-    position: relative;
-    z-index: 3;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 0.1) 0%,
-        rgba(237, 51, 92, 0.1) 50%,
-        rgba(255, 121, 151, 0.1) 100%
-    );
-}
-.leaderboardThirdPlace::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: 10.2px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 0;
-}
-.leaderboardSwitchPages {
-    display: flex;
-    padding: 0 1.71233rem;
-    align-items: flex-start;
-    gap: 0.85616rem;
-}
-.leaderboardSwitchPage {
-    width: 3.33rem;
-    height: 3.33rem;
-    display: flex;
-    padding: 0.25685rem;
-    justify-content: center;
-    align-items: center;
-    gap: 0.85616rem;
-    border-radius: 10.2px;
-    border: $strokeDiv;
-    transition: 0.3s;
-    cursor: pointer;
-    &:hover {
-        background: mix(white, $frameBg-secondary, 13%);
-        border: 1px solid transparent;
-    }
-}
-.leaderboardSwitchPageActive {
-    background: $icons-accent;
-    border: $icons-accent;
-    &:hover {
-        background: $icons-accent;
-    }
-}
-.leaderboardSwitchPageDots {
-    &:hover {
-        background: transparent;
-        border: $strokeDiv;
-        cursor: not-allowed;
-    }
-}
-
 //////////////////////////
 
 .tradePage {
@@ -4917,9 +4627,6 @@ html {
     width: 3rem;
     height: 3rem;
 }
-.leaderboardGamemodesDropdown {
-    height: auto;
-}
 
 .filterInputMoveTouch,
 .filterInputMoveTouch2 {
@@ -4975,18 +4682,6 @@ html {
 .baseSimilarSkeleton {
     height: 28rem;
     flex: 1 1 0;
-}
-.leaderboardResultSkeleton {
-    width: 100%;
-    height: 71.7rem;
-}
-.leaderboardSwitchPagesSkeleton {
-    width: 22rem;
-    height: 3.33rem;
-}
-.leaderboardPrimeSkeleton {
-    width: 23.15993rem;
-    height: 35rem;
 }
 .notificationsSkeleton {
     width: 100%;
@@ -5196,10 +4891,6 @@ html {
     }
     .tradeInventoryInfoHeader {
         font-size: $system-H3;
-    }
-    .leaderboardPage {
-        padding: 0 4.28rem;
-        padding-top: 7.71rem;
     }
     .creditsShopPage {
         padding: 0 4.28rem;
@@ -6490,46 +6181,8 @@ html {
         flex: 0;
         min-width: 100%;
     }
-    .leaderboardPrime {
-        display: none;
-    }
     .leaderboardSearch {
         height: 48px;
-    }
-    .leaderboardPage {
-        padding: 84px 0px 0px;
-    }
-    .leaderboardHeader {
-        font-size: $system-H1-2-px;
-        padding: 0px 16px;
-    }
-    .leaderboard {
-        width: 100%;
-        padding: 20px 10px;
-        gap: 16px;
-    }
-    .leaderboardFilter {
-        padding: 0px 6px;
-        gap: 10px;
-    }
-    .leaderboardGamemodes {
-        width: auto;
-        flex-shrink: 0;
-    }
-    .leaderboardGamemodesDropdown {
-        width: auto;
-        flex-shrink: 0;
-    }
-    .leaderboardSwitchPages {
-        padding: 0px 20px;
-        height: 100%;
-        gap: 5px;
-    }
-    .leaderboardSwitchPage {
-        width: 30px;
-        height: 30px;
-        border-radius: 5.2px;
-        font-size: 12px;
     }
     .leaderboardResultsNum {
         font-size: $txt-3-px;
@@ -6538,34 +6191,6 @@ html {
     .leaderboardResultsStatsContainer {
         gap: 10px;
     }
-    .leaderboardUserMobile {
-        display: flex;
-        padding: 10px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 10px;
-        flex: 1 0 0;
-        border-radius: 10px;
-        width: auto;
-        border: $strokeDiv;
-        width: 100%;
-        overflow-x: hidden;
-    }
-    .leaderboardUserImgContainer {
-        width: 36px;
-        height: 36px;
-        flex-shrink: 0;
-    }
-    .leaderboardUser {
-        font-size: $system-H4-2-px;
-        width: 172px;
-        gap: 15px;
-    }
-    .leaderboardResultsPrime {
-        width: 42px;
-        height: 17px;
-    }
     .leaderboardResultsPrimeCard {
         padding: 2px 4px;
         gap: 3px;
@@ -6573,55 +6198,8 @@ html {
         height: 17px;
         font-size: 12px;
     }
-    .leaderboardUserStats {
-        display: flex;
-        align-items: flex-start;
-        gap: 15px;
-        overflow-x: auto;
-        width: 100%;
-        scroll-behavior: smooth;
-        position: relative;
-        scrollbar-width: none;
-    }
-    .leaderboardUserStats::-webkit-scrollbar {
-        width: 0px;
-        background: transparent;
-    }
-    .leaderboardUserStat {
-        display: flex;
-        min-width: 76.667px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-        width: max-content;
-        flex-shrink: 0;
-    }
-    .leaderboardUserStatsName {
-        font-size: 12px;
-        opacity: 0.6;
-    }
-    .leaderboardUserStatsResult {
-        font-size: $txt-3-px;
-    }
-    .leaderboardUserStatProgress {
-        height: 1px;
-        width: 100%;
-        border-radius: 5px;
-        background: gray;
-        position: relative;
-    }
-    .leaderboardUserStatProgressFill {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 1px;
-        background: white;
-    }
     .leaderboardResults {
         gap: 10px;
-    }
-    .leaderboardPrimeSkeleton {
-        display: none;
     }
     .tradeFilterContainer {
         display: none;
@@ -7495,14 +7073,6 @@ html {
     }
     .baseReviewSkeleton {
         height: 124px;
-    }
-    .leaderboardResultSkeleton {
-        width: 100%;
-        height: 850px;
-    }
-    .leaderboardSwitchPagesSkeleton {
-        width: 50%;
-        height: 39px;
     }
     .notificationsSkeleton {
         height: 276px;

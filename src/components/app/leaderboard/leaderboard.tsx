@@ -16,6 +16,7 @@ import {
     leaderboardPlayersMap,
     leaderboardTabs,
 } from "@/constants/leaderboard";
+import styles from "./leaderboard.module.scss";
 
 export default function Leaderboard() {
     const [activeBtn, setActiveBtn] = useState<string>("10X Players");
@@ -61,15 +62,18 @@ export default function Leaderboard() {
     const tabs = leaderboardTabs;
 
     return (
-        <div className="leaderboardContainer">
-            <h1 className="leaderboardHeader">Leaderboard</h1>
-            <div className="leaderboardMiniContainer">
+        <div className={styles.leaderboardContainer}>
+            <h1 className={styles.leaderboardHeader}>Leaderboard</h1>
+            <div className={styles.leaderboardMiniContainer}>
                 <div
-                    className={`leaderboard ${
+                    className={[
+                        styles.leaderboard,
                         activeBtn === "Bedwars" || activeBtn === "EU RustFortress - Players"
-                            ? "leaderboardWidth"
-                            : ""
-                    }`}
+                            ? styles.leaderboardWidth
+                            : "",
+                    ]
+                        .filter(Boolean)
+                        .join(" ")}
                 >
                     <LeaderboardFilter
                         tabs={tabs}

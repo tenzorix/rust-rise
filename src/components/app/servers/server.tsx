@@ -26,7 +26,12 @@ export default function Server({ name, description, playersOnline, image, joins 
                     <p className={styles.serverText}>{description}</p>
                 </div>
                 <div className={styles.serverLinks}>
-                    <a href="#" target="_blank" rel="noopener noreferrer" className={styles.serverLink}>
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.serverLink}
+                    >
                         <DiscordIcon className="baseIconSize" />
                         <span>Discord</span>
                     </a>
