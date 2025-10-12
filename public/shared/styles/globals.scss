@@ -6050,8 +6050,7 @@ $strokeDiv-light: 1px solid #523b3b;
         width: 2667px;
         height: 2741.68px;
         top: -19vh;
-        left: -250vw;
-        // transform: translateY(100%);
+        left: -80vw;
     }
     .mainBack-rocket-1 {
         height: 350px;
@@ -6124,7 +6123,7 @@ $strokeDiv-light: 1px solid #523b3b;
     .landingServersImg {
         width: 812px;
         height: 812px;
-        right: -83vw;
+        right: -33vw;
         z-index: 2;
         top: -50vh;
     }
@@ -6300,9 +6299,20 @@ $strokeDiv-light: 1px solid #523b3b;
         transform: scale(1) translateX(-50%);
     }
     .pteMainContainer {
-        left: -52vw;
+        left: 0vw;
         top: -70vh;
         transform: scale(1) translateY(25%);
+    }
+    .pteMainDollar1Img,
+    .pteMainDollar2Img,
+    .pteMainDollar3Img,
+    .pteMainCredit1Img,
+    .pteMainCredit2Img,
+    .pteMainCredit3Img,
+    .pteMainCredit4Img,
+    .pteMainCredit5Img,
+    .pteMainCredit6Img {
+        display: none;
     }
     .pteWords {
         font-size: $system-H4-2-px;
@@ -8324,5 +8334,167 @@ $strokeDiv-light: 1px solid #523b3b;
     .jobApplicationPopup {
         height: 90%;
         overflow-y: scroll;
+    }
+}
+@media (max-width: 700px) {
+    .mainBack-tower {
+        left: -100vw;
+    }
+    .pteMainContainer {
+        left: -5vw;
+    }
+}
+@media (max-width: 600px) {
+    .mainBack-tower {
+        left: -120vw;
+    }
+    .landingServersImg {
+        right: -43vw;
+    }
+    .pteMainContainer {
+        left: -15vw;
+    }
+}
+@media (max-width: 500px) {
+    .mainBack-tower {
+        left: -170vw;
+    }
+    .landingServersImg {
+        right: -53vw;
+    }
+    .pteMainContainer {
+        left: -27vw;
+    }
+}
+@media (max-width: 450px) {
+    .mainBack-tower {
+        left: -195vw;
+    }
+    .landingServersImg {
+        right: -73vw;
+    }
+    .pteMainContainer {
+        left: -39vw;
+    }
+    .pteMainDollar1Img {
+        left: 65%;
+        bottom: -22.5%;
+    }
+    .pteMainDollar2Img {
+        left: 80%;
+        top: 80%;
+    }
+    .pteMainDollar3Img {
+        right: -20%;
+        top: 60%;
+        z-index: 3;
+    }
+    .pteMainCredit1Img {
+        width: 92.44px;
+        height: 73.44px;
+        left: 51%;
+        bottom: -15%;
+    }
+    .pteMainCredit2Img {
+        width: 95.77px;
+        height: 98.07px;
+        left: 51%;
+        top: 72%;
+    }
+    .pteMainCredit3Img {
+        width: 52.62px;
+        height: 41.81px;
+        left: 72.5%;
+        bottom: -15%;
+    }
+    .pteMainCredit4Img {
+        width: 52.62px;
+        height: 41.81px;
+        right: -14%;
+        bottom: -13%;
+    }
+    .pteMainCredit5Img {
+        width: 52.62px;
+        height: 41.81px;
+        right: -15%;
+        top: 64%;
+    }
+    .pteMainCredit6Img {
+        width: 88.19px;
+        height: 81.95px;
+        right: -32.5%;
+        bottom: -25%;
+    }
+    .pteMainDollar1Img,
+    .pteMainDollar2Img,
+    .pteMainDollar3Img,
+    .pteMainCredit1Img,
+    .pteMainCredit2Img,
+    .pteMainCredit3Img,
+    .pteMainCredit4Img,
+    .pteMainCredit5Img,
+    .pteMainCredit6Img {
+        display: block;
+    }
+}
+@media (max-width: 420px) {
+    .mainBack-tower {
+        left: -207vw;
+    }
+    .pteMainContainer {
+        left: -43vw;
+    }
+}
+@media (max-width: 400px) {
+    .mainBack-tower {
+        left: -220vw;
+    }
+    .pteMainContainer {
+        left: -52vw;
+    }
+    .pteMainCredit1Img {
+        left: 57.5%;
+        bottom: -25%;
+    }
+    .pteMainCredit2Img {
+        left: 55%;
+        top: 79.5%;
+    }
+    .pteMainCredit3Img {
+        left: 82.5%;
+        bottom: -30%;
+    }
+    .pteMainCredit4Img {
+        right: -27%;
+        bottom: -28%;
+    }
+    .pteMainCredit5Img {
+        right: -28%;
+        top: 64%;
+    }
+    .pteMainCredit6Img {
+        right: -47.5%;
+        bottom: -35%;
+    }
+    .pteMainDollar1Img {
+        left: 75%;
+        bottom: -42.5%;
+    }
+    .pteMainDollar2Img {
+        left: 90%;
+        top: 90%;
+    }
+    .pteMainDollar3Img {
+        right: -40%;
+        top: 65%;
+    }
+}
+@media (max-width: 380px) {
+    .mainBack-tower {
+        left: -250vw;
+        top: -16vh;
+    }
+    .landingServersImg {
+        right: -83vw;
     }
 }
