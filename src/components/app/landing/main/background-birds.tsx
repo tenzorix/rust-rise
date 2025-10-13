@@ -22,3 +22,5 @@ export default function BackgroundBirds() {
         </div>
     );
 }
+
+// TODO: аналогичен компонентам background-effects.tsx и background-rockets.tsx. Можно объединить в один.

@@ -63,6 +63,7 @@ export default function Trade() {
                 <div className="tradeFilterContainer">
                     <h3 className="tradeFilter">Filter</h3>
                     <FilterBlock
+                        // TODO: очень много пропсов, необходимо оптимизировать
                         className="tradeTagsActiveCategoriesPc"
                         title="Categories"
                         options={TRADE_CATEGORIES}
@@ -72,6 +73,7 @@ export default function Trade() {
                         setSelectedCategory={setSelectedCategory1}
                     />
                     <FilterBlock
+                        // TODO: очень много пропсов, необходимо оптимизировать
                         className="tradeTagsActiveCategoriesPc"
                         title="Type"
                         options={TRADE_TYPES}

@@ -71,6 +71,7 @@ export function ScheduleFilters({
                 >
                     <SliderArrowIcon className="baseIconSize" />
                 </button>
+                {/* TODO: вынести в отдельный компонент */}
                 <div className={styles.scheduleTimeCards}>
                     {loading ? (
                         <Skeleton className={styles.scheduleTimeSkeleton} />

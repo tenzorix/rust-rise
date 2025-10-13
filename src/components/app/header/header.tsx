@@ -104,6 +104,7 @@ export default function Header() {
                                 onToggleMobileMenu={handleToggleMobileMenu}
                             />
                             <HeaderNavigation
+                                // TODO: много пропсов, нужно оптимизировать
                                 isMobile={isMobile}
                                 mobileMenuOpen={mobileMenuOpen}
                                 isActive={isActive}
@@ -117,6 +118,7 @@ export default function Header() {
                             />
                         </div>
                         <HeaderProfile
+                            // TODO: много пропсов, нужно оптимизировать
                             isLogin={isLogin}
                             loading={loading}
                             openDropdown={openDropdown}
@@ -129,6 +131,7 @@ export default function Header() {
                 </header>
             </div>
             <ApplicationPopups
+                // TODO: много пропсов, нужно оптимизировать
                 jobApplicationOpen={jobApplicationPopupOpen}
                 onCloseJobApplication={() => setJobApplicationPopupOpen(false)}
                 staffApplicationOpen={staffApplicationPopupOpen}

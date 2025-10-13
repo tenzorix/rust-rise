@@ -393,3 +393,5 @@ export default function FilterBrowser() {
         </div>
     );
 }
+
+// TODO: много строк кода, нужно оптимизировать

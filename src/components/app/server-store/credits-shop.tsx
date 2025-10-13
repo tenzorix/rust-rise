@@ -32,6 +32,7 @@ export default function CreditsShop() {
                     ))
                 ) : (
                     <>
+                        {/* TODO: сделать через map */}
                         <Credits
                             id="1"
                             img="/assets/img/credits/credits-1.png"

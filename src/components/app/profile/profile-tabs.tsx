@@ -23,6 +23,7 @@ import ArrowDownIcon from "~/arrowDown";
 import DiscordIcon from "~/discord";
 import DoneIcon from "~/done";
 import LinkIcon from "~/link";
+// TODO: ошибка
 import LockItem from "~/lock";
 import LogoIcon from "~/logo";
 import LogoGradientIcon from "~/logoGradient";
@@ -1191,3 +1192,5 @@ function MyBases() {
         </div>
     );
 }
+
+// TODO: очень много строк кода, нужно оптимизировать

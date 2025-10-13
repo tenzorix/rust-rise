@@ -507,3 +507,5 @@ export function ApplicationPopups({
         </>
     );
 }
+
+// TODO: много строк кода, нужно оптимизировать

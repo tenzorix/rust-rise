@@ -215,3 +215,5 @@ export function HeaderNavigation({
         </nav>
     );
 }
+
+// TODO: много строк кода, нужно оптимизировать

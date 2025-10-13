@@ -206,3 +206,5 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
         </div>
     );
 }
+
+// TODO: много строк кода, нужно оптимизировать

@@ -145,6 +145,7 @@ export default function Footer() {
                 </footer>
             </div>
             <ApplicationPopups
+                // TODO: очень много пропсов, необходимо оптимизировать
                 jobApplicationOpen={jobApplicationPopupOpen}
                 onCloseJobApplication={() => setJobApplicationPopupOpen(false)}
                 staffApplicationOpen={staffApplicationPopupOpen}

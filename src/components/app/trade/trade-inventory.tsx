@@ -204,6 +204,7 @@ export function Inventory({ title, rise, isMobile }: TradeInventoryProps) {
                     </div>
                     <div className="tradeFilterContainer tradeFilterContainerMobile">
                         <FilterBlock
+                            // TODO: очень много пропсов, необходимо оптимизировать
                             className="storeTagsActiveSortBy"
                             title="Sort By"
                             options={TRADE_SORT_OPTIONS}
@@ -213,6 +214,7 @@ export function Inventory({ title, rise, isMobile }: TradeInventoryProps) {
                             setSelectedCategory={setSelectedSortBy}
                         />
                         <FilterBlock
+                            // TODO: очень много пропсов, необходимо оптимизировать
                             className="tradeTagsActiveCategories"
                             title="Categories"
                             options={TRADE_CATEGORIES}
@@ -222,6 +224,7 @@ export function Inventory({ title, rise, isMobile }: TradeInventoryProps) {
                             setSelectedCategory={setSelectedCategoryMobile1}
                         />
                         <FilterBlock
+                            // TODO: очень много пропсов, необходимо оптимизировать
                             className="tradeTagsActiveCategories"
                             title="Type"
                             options={TRADE_TYPES}

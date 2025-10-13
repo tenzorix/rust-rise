@@ -55,6 +55,7 @@ export default function ServerStore() {
     return (
         <div className="serverStore">
             <StoreFilters
+                // TODO: очень много пропсов, необходимо оптимизировать
                 categories={SERVER_STORE_CATEGORIES}
                 sortOptions={SERVER_STORE_SORT_OPTIONS}
                 isCategoriesOpenDesktop={isCategoriesOpenDesktop}
@@ -74,6 +75,7 @@ export default function ServerStore() {
             />
             <div className="serverStoreContent">
                 <StoreHeader
+                    // TODO: очень много пропсов, необходимо оптимизировать
                     title="TRAINING GROUNDS SHOP"
                     backHref="/store"
                     searchQuery={searchQuery}

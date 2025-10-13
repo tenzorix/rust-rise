@@ -67,6 +67,7 @@ export default function StoreFilters({
                     </div>
                     <div className="tradeFilterContainer tradeFilterContainerMobile">
                         <FilterBlock
+                            // TODO: очень много пропсов, необходимо оптимизировать
                             className="storeTagsActiveSortBy"
                             title="Sort By"
                             options={sortOptions}
@@ -76,6 +77,7 @@ export default function StoreFilters({
                             setSelectedCategory={setSelectedSortBy}
                         />
                         <FilterBlock
+                            // TODO: очень много пропсов, необходимо оптимизировать
                             title="Categories"
                             options={categories}
                             isOpen={isCategoriesOpenMobile}

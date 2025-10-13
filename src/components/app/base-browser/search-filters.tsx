@@ -41,6 +41,7 @@ export default function SearchFilters({
     return (
         <div className="resultsSettings">
             <div className="resultsPick">
+                {/* TODO: в таких случаях лучше использовать css. Можно использовать существующие классы desktop и mobile */}
                 {isMobile ? (
                     <div className="navWrapper leaderboardDropdown">
                         <button

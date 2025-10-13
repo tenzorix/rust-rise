@@ -188,3 +188,5 @@ export function MobileTrade() {
         </div>
     );
 }
+
+// TODO: много строк кода, нужно оптимизировать

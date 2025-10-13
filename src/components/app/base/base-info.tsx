@@ -402,3 +402,5 @@ const materialsRight: BaseInfoMaterial[] = [
     { name: "Wooden Ladder", imgSrc: "/assets/img/materials/wooden-ladder.png", quantity: "3.9K" },
     { name: "Tarp", imgSrc: "/assets/img/materials/tarp.png", quantity: "1.2K" },
 ];
+
+// TODO: много строк кода, нужно оптимизировать

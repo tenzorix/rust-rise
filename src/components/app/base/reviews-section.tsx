@@ -81,6 +81,8 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
                         const starIndex = index + 1;
                         const isFilled = starIndex <= (hoverRating || rating);
 
+                        // TODO: стоит вынести кнопку в отдельный компонент
+
                         return (
                             <button
                                 key={starIndex}
