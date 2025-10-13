@@ -295,3 +295,5 @@ function renderStaffApplications({
         </div>
     );
 }
+
+// TODO: очень большой компонент

@@ -265,3 +265,5 @@ export function PurchasesTab({ isMobile }: PurchasesTabProps) {
         </div>
     );
 }
+
+// TODO: очень большой компонент

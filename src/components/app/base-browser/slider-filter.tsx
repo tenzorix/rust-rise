@@ -172,6 +172,7 @@ export function SliderFilter({
                     }}
                     onMouseDown={() => handleMouseDown("min")}
                 >
+                    {/* TODO: вынести SVG в файл */}
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22">
                         <circle
                             cx="11"
@@ -191,6 +192,7 @@ export function SliderFilter({
                     }}
                     onMouseDown={() => handleMouseDown("max")}
                 >
+                    {/* TODO: вынести SVG в файл */}
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22">
                         <circle
                             cx="11"

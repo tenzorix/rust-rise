@@ -63,6 +63,7 @@ export default function ResultsBrowser() {
                 <h1 className="resultsBrowserHeader">Base Browser</h1>
                 <div className="resultsBrowser">
                     <SearchFilters
+                        // TODO: много пропсов
                         buttons={buttons}
                         activeButton={activeBtn}
                         tagsOpen={tagsOpen}

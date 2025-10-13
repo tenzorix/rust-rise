@@ -260,3 +260,5 @@ export function StaffApplicationPopup({ popupOpen, onClose }: StaffApplicationPo
         </div>
     );
 }
+
+// TODO: очень большой компонент

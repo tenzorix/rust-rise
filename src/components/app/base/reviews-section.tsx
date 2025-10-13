@@ -86,6 +86,7 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
 
                         return (
                             <RatingStarButton
+                                // TODO: много пропсов
                                 key={starIndex}
                                 starIndex={starIndex}
                                 isFilled={isFilled}

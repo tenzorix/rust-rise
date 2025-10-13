@@ -333,3 +333,5 @@ export default function BaseInfo() {
         </div>
     );
 }
+
+// TODO: всё ещё очень большой компонент
