@@ -112,7 +112,13 @@ export function SliderFilter({
             <div className="filterMaterialContentContainer">
                 <div className="filterMaterialContent">
                     <div className="filterMaterial">
-                        <Image src={imgSrc} width={32} height={32} alt={name} className="filterImg" />
+                        <Image
+                            src={imgSrc}
+                            width={32}
+                            height={32}
+                            alt={name}
+                            className="filterImg"
+                        />
                     </div>
                     <span className="filterName">{name}</span>
                 </div>

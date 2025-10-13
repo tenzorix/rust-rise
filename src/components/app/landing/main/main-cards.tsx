@@ -34,6 +34,7 @@ export default function MainCards() {
                     height={1000}
                     alt="advantage"
                     className="mainCardImg"
+                    priority
                 />
             </div>
             {cardImages.map(
@@ -53,6 +54,7 @@ export default function MainCards() {
                             height={height}
                             alt={alt}
                             className={imageClassName}
+                            priority
                         />
                     </div>
                 ),

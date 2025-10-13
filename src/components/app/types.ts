@@ -6,9 +6,10 @@ import type {
     SetStateAction,
 } from "react";
 
+import type { ItemType } from "@/store/use-trade-store";
+
 import type { SliderConfigId } from "@/constants/filter-browser";
 import type { TradeMobileTab } from "@/constants/trade";
-import type { ItemType } from "@/store/use-trade-store";
 
 export type BaseMaterial = {
     src: string;

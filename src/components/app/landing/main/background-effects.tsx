@@ -27,6 +27,7 @@ export default function BackgroundEffects() {
                             height={height}
                             alt={alt}
                             className={className}
+                            priority
                         />
                     ))}
                 </div>
