@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ApplicationPopups } from "./header-application-popups";
 import { HeaderLogo } from "./header-logo";
@@ -30,6 +30,7 @@ export default function Header() {
 
     const isLoaded = usePreloader((state) => state.isLoaded);
     const headerRef = useRef<HTMLDivElement | null>(null);
+    const { isMobile } = useResize();
 
     useEffect(() => {
         const timer = setTimeout(() => setLoading(false), 2000);
@@ -57,8 +58,6 @@ export default function Header() {
         }
     }, [isLoaded]);
 
-    const { isMobile } = useResize();
-
     useEffect(() => {
         setMobileMenuOpen(!isMobile);
         if (isMobile) {
@@ -66,26 +65,127 @@ export default function Header() {
         }
     }, [isMobile]);
 
-    const toggleDropdown = (name: string | null) => {
+    const toggleDropdown = useCallback((name: string | null) => {
         setOpenDropdown((prev) => (prev === name ? null : name));
-    };
+    }, []);
+    const handleCloseDropdown = useCallback(() => setOpenDropdown(null), []);
 
-    const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+    const toggleMobileDropdown = useCallback((id: string) => {
+        setOpenMobileDropdown((prev) => (prev === id ? null : id));
+    }, []);
+    const resetMobileDropdown = useCallback(() => setOpenMobileDropdown(null), []);
 
-    const handleToggleMobileMenu = () => {
+    const isActive = useCallback(
+        (href: string) => pathname === href || pathname.startsWith(`${href}/`),
+        [pathname],
+    );
+
+    const handleToggleMobileMenu = useCallback(() => {
         setMobileMenuOpen((prev) => {
             const next = !prev;
             if (!next) {
-                setOpenMobileDropdown(null);
+                resetMobileDropdown();
             }
             return next;
         });
-    };
+    }, [resetMobileDropdown]);
+    const handleCloseMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
-    const handleOpenLogoutConfirm = (text: string) => {
+    const handleOpenLogoutConfirm = useCallback((text: string) => {
         setPopupText(text);
         setPopupOpen(true);
-    };
+    }, []);
+
+    const handleCloseJobApplication = useCallback(() => setJobApplicationPopupOpen(false), []);
+    const handleCloseStaffApplication = useCallback(() => setStaffApplicationPopupOpen(false), []);
+    const handleCloseConfirm = useCallback(() => setPopupOpen(false), []);
+    const handleOpenJobApplication = useCallback(() => setJobApplicationPopupOpen(true), []);
+    const handleOpenStaffApplication = useCallback(() => setStaffApplicationPopupOpen(true), []);
+    const handleLogin = useCallback(() => setIsLogin(true), []);
+
+    const dropdownControls = useMemo(
+        () => ({
+            open: openDropdown,
+            toggle: toggleDropdown,
+            close: handleCloseDropdown,
+        }),
+        [openDropdown, toggleDropdown, handleCloseDropdown],
+    );
+
+    const mobileDropdownControls = useMemo(
+        () => ({
+            open: openMobileDropdown,
+            toggle: toggleMobileDropdown,
+            reset: resetMobileDropdown,
+        }),
+        [openMobileDropdown, toggleMobileDropdown, resetMobileDropdown],
+    );
+
+    const navigationConfig = useMemo(
+        () => ({
+            device: {
+                isMobile,
+                menuOpen: mobileMenuOpen,
+            },
+            dropdown: {
+                desktop: dropdownControls,
+                mobile: mobileDropdownControls,
+            },
+            actions: {
+                isActive,
+                openJobApplication: handleOpenJobApplication,
+                openStaffApplication: handleOpenStaffApplication,
+                closeMobileMenu: handleCloseMobileMenu,
+            },
+        }),
+        [
+            isMobile,
+            mobileMenuOpen,
+            dropdownControls,
+            mobileDropdownControls,
+            isActive,
+            handleOpenJobApplication,
+            handleOpenStaffApplication,
+            handleCloseMobileMenu,
+        ],
+    );
+
+    const profileConfig = useMemo(
+        () => ({
+            isLogin,
+            loading,
+            onLogin: handleLogin,
+            dropdown: dropdownControls,
+            onOpenLogoutConfirm: handleOpenLogoutConfirm,
+        }),
+        [isLogin, loading, handleLogin, dropdownControls, handleOpenLogoutConfirm],
+    );
+    const applicationPopups = useMemo(
+        () => ({
+            job: {
+                open: jobApplicationPopupOpen,
+                onClose: handleCloseJobApplication,
+            },
+            staff: {
+                open: staffApplicationPopupOpen,
+                onClose: handleCloseStaffApplication,
+            },
+            confirm: {
+                open: popupOpen,
+                text: popupText,
+                onClose: handleCloseConfirm,
+            },
+        }),
+        [
+            jobApplicationPopupOpen,
+            staffApplicationPopupOpen,
+            popupOpen,
+            popupText,
+            handleCloseJobApplication,
+            handleCloseStaffApplication,
+            handleCloseConfirm,
+        ],
+    );
 
     return (
         <>
@@ -103,43 +203,13 @@ export default function Header() {
                                 mobileMenuOpen={mobileMenuOpen}
                                 onToggleMobileMenu={handleToggleMobileMenu}
                             />
-                            <HeaderNavigation
-                                // TODO: много пропсов, нужно оптимизировать
-                                isMobile={isMobile}
-                                mobileMenuOpen={mobileMenuOpen}
-                                isActive={isActive}
-                                openDropdown={openDropdown}
-                                onToggleDropdown={toggleDropdown}
-                                openMobileDropdown={openMobileDropdown}
-                                setOpenMobileDropdown={setOpenMobileDropdown}
-                                onOpenJobApplication={() => setJobApplicationPopupOpen(true)}
-                                onOpenStaffApplication={() => setStaffApplicationPopupOpen(true)}
-                                onCloseMobileMenu={() => setMobileMenuOpen(false)}
-                            />
+                            <HeaderNavigation config={navigationConfig} />
                         </div>
-                        <HeaderProfile
-                            // TODO: много пропсов, нужно оптимизировать
-                            isLogin={isLogin}
-                            loading={loading}
-                            openDropdown={openDropdown}
-                            onToggleDropdown={toggleDropdown}
-                            onLogin={() => setIsLogin(true)}
-                            onCloseDropdown={() => setOpenDropdown(null)}
-                            onOpenLogoutConfirm={handleOpenLogoutConfirm}
-                        />
+                        <HeaderProfile config={profileConfig} />
                     </div>
                 </header>
             </div>
-            <ApplicationPopups
-                // TODO: много пропсов, нужно оптимизировать
-                jobApplicationOpen={jobApplicationPopupOpen}
-                onCloseJobApplication={() => setJobApplicationPopupOpen(false)}
-                staffApplicationOpen={staffApplicationPopupOpen}
-                onCloseStaffApplication={() => setStaffApplicationPopupOpen(false)}
-                confirmOpen={popupOpen}
-                confirmText={popupText}
-                onCloseConfirm={() => setPopupOpen(false)}
-            />
+            <ApplicationPopups popups={applicationPopups} />
         </>
     );
 }

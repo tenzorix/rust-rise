@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { Inventory, Item } from "./trade-inventory";
+import { Inventory } from "./trade-inventory";
+import { TradePickContainerMobile } from "./trade-pick-container-mobile";
 
 import { useTradeStore } from "@/store/use-trade-store";
 
@@ -106,80 +107,12 @@ export function MobileTrade() {
                     </div>
                 </div>
             </button>
-            <div className="tradePickContainerMobile">
-                <div className="submissionBtns tradePickBtnsMobileContainer">
-                    <div className="resultsSettingsType tradePickBtnsMobile">
-                        {TRADE_MOBILE_TABS.map((btn) => (
-                            <button
-                                key={btn}
-                                className={`resultsSettingsTypeBtn tradePickBtnMobile ${
-                                    activeBtn === btn ? "active" : ""
-                                }`}
-                                onClick={() => setActiveBtn(btn)}
-                            >
-                                {btn}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-                <div className="tradePickItemsMobile">
-                    {activeBtn === TRADE_MOBILE_TABS[0] ? (
-                        <>
-                            {selectedArrayMy.length === 0 && (
-                                <div className="tradeChoiceContent">
-                                    <span className="tradeChoiceContentHeader">
-                                        Choose your skins
-                                    </span>
-                                    <span className="tradeChoiceContentText">
-                                        Add the items you want to send from ~ items
-                                    </span>
-                                </div>
-                            )}
-                            {selectedArrayMy.length > 0 && (
-                                <>
-                                    <div className="tradeOfferItems">
-                                        {selectedArrayMy.map((item) => (
-                                            <Item
-                                                key={item.id}
-                                                {...item}
-                                                imgSize="tradeInventoryItemMobile"
-                                                side={"my"}
-                                            />
-                                        ))}
-                                    </div>
-                                </>
-                            )}
-                        </>
-                    ) : (
-                        <>
-                            {selectedArrayRise.length === 0 && (
-                                <div className="tradeChoiceContent">
-                                    <span className="tradeChoiceContentHeader">
-                                        CHOOSE BEST SKINS
-                                    </span>
-                                    <span className="tradeChoiceContentText">
-                                        Add the items you want to receive from 915 items
-                                    </span>
-                                </div>
-                            )}
-                            {selectedArrayRise.length > 0 && (
-                                <>
-                                    <div className="tradeOfferItems">
-                                        {selectedArrayRise.map((item) => (
-                                            <Item
-                                                key={item.id}
-                                                {...item}
-                                                imgSize="tradeInventoryItemMobile"
-                                                side={"rise"}
-                                            />
-                                        ))}
-                                    </div>
-                                </>
-                            )}
-                        </>
-                    )}
-                </div>
-            </div>
+            <TradePickContainerMobile
+                activeTab={activeBtn}
+                onSelectTab={setActiveBtn}
+                selectedMy={selectedArrayMy}
+                selectedRise={selectedArrayRise}
+            />
             {activeBtn === TRADE_MOBILE_TABS[0] ? (
                 <Inventory title="YOUR" rise={false} isMobile={true} />
             ) : (
@@ -188,5 +121,3 @@ export function MobileTrade() {
         </div>
     );
 }
-
-// TODO: много строк кода, нужно оптимизировать

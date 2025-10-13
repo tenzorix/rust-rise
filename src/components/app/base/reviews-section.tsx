@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 import { Skeleton } from "../skeleton";
-import type { ReviewItem, ReviewsSectionProps } from "../types";
+import type { RatingStarButtonProps, ReviewItem, ReviewsSectionProps } from "../types";
 import Image from "next/image";
 
 import SearchClearIcon from "~/searchClear";
@@ -17,6 +17,9 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
     const [isFocused, setIsFocused] = useState(false);
 
     const searchInputRef = useRef<HTMLInputElement>(null);
+
+    const handleHoverUpdate = (value: number) => setHoverRating(value);
+    const handleHoverReset = () => setHoverRating(0);
 
     const handleSetRating = (value: number) => {
         setRating(value);
@@ -81,62 +84,17 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
                         const starIndex = index + 1;
                         const isFilled = starIndex <= (hoverRating || rating);
 
-                        // TODO: стоит вынести кнопку в отдельный компонент
-
                         return (
-                            <button
+                            <RatingStarButton
                                 key={starIndex}
-                                type="button"
-                                onMouseEnter={() => setHoverRating(starIndex)}
-                                onMouseLeave={() => setHoverRating(0)}
-                                onFocus={() => setHoverRating(starIndex)}
-                                onBlur={() => setHoverRating(0)}
-                                onClick={() => handleSetRating(starIndex)}
-                                onKeyDown={(event) => {
-                                    if (event.key === "Enter" || event.key === " ") {
-                                        event.preventDefault();
-                                        handleSetRating(starIndex);
-                                    }
-
-                                    if (event.key === "ArrowRight" || event.key === "ArrowUp") {
-                                        event.preventDefault();
-                                        const updatedValue = handleArrowNavigation(
-                                            starIndex,
-                                            "next",
-                                        );
-                                        const nextButton = event.currentTarget.nextElementSibling;
-                                        if (nextButton instanceof HTMLButtonElement) {
-                                            nextButton.focus();
-                                        }
-                                        setHoverRating(updatedValue);
-                                    }
-
-                                    if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
-                                        event.preventDefault();
-                                        const updatedValue = handleArrowNavigation(
-                                            starIndex,
-                                            "prev",
-                                        );
-                                        const previousButton =
-                                            event.currentTarget.previousElementSibling;
-                                        if (previousButton instanceof HTMLButtonElement) {
-                                            previousButton.focus();
-                                        }
-                                        setHoverRating(updatedValue);
-                                    }
-                                }}
-                                aria-label={`Rate ${starIndex} ${starIndex === 1 ? "star" : "stars"}`}
-                                aria-checked={rating === starIndex}
-                                role="radio"
-                                style={{
-                                    cursor: "pointer",
-                                    background: "none",
-                                    border: "none",
-                                    padding: 0,
-                                }}
-                            >
-                                <StarIcon filled={isFilled} />
-                            </button>
+                                starIndex={starIndex}
+                                isFilled={isFilled}
+                                onSelect={handleSetRating}
+                                onHoverUpdate={handleHoverUpdate}
+                                onHoverReset={handleHoverReset}
+                                onNavigate={handleArrowNavigation}
+                                isSelected={rating === starIndex}
+                            />
                         );
                     })}
                 </div>
@@ -156,6 +114,64 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
                 </button>
             </div>
         </div>
+    );
+}
+
+function RatingStarButton({
+    starIndex,
+    isFilled,
+    isSelected,
+    onSelect,
+    onHoverUpdate,
+    onHoverReset,
+    onNavigate,
+}: RatingStarButtonProps) {
+    return (
+        <button
+            type="button"
+            onMouseEnter={() => onHoverUpdate(starIndex)}
+            onMouseLeave={onHoverReset}
+            onFocus={() => onHoverUpdate(starIndex)}
+            onBlur={onHoverReset}
+            onClick={() => onSelect(starIndex)}
+            onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onSelect(starIndex);
+                }
+
+                if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    const updatedValue = onNavigate(starIndex, "next");
+                    const nextButton = event.currentTarget.nextElementSibling;
+                    if (nextButton instanceof HTMLButtonElement) {
+                        nextButton.focus();
+                    }
+                    onHoverUpdate(updatedValue);
+                }
+
+                if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+                    event.preventDefault();
+                    const updatedValue = onNavigate(starIndex, "prev");
+                    const previousButton = event.currentTarget.previousElementSibling;
+                    if (previousButton instanceof HTMLButtonElement) {
+                        previousButton.focus();
+                    }
+                    onHoverUpdate(updatedValue);
+                }
+            }}
+            aria-label={`Rate ${starIndex} ${starIndex === 1 ? "star" : "stars"}`}
+            aria-checked={isSelected}
+            role="radio"
+            style={{
+                cursor: "pointer",
+                background: "none",
+                border: "none",
+                padding: 0,
+            }}
+        >
+            <StarIcon filled={isFilled} />
+        </button>
     );
 }
 

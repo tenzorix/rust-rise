@@ -1,8 +1,51 @@
-import type { ServerStoreItemProps } from "@/components/app/types";
+import type { CreditsProduct, ServerStoreItemProps } from "@/components/app/types";
 
 export const SERVER_STORE_CATEGORIES = ["Name colors", "Ranks", "Items", "Trails"];
 
 export const SERVER_STORE_SORT_OPTIONS = ["Price: max", "Price: min"];
+
+export const SERVER_STORE_CREDITS: CreditsProduct[] = [
+    {
+        id: "1",
+        img: "/assets/img/credits/credits-1.png",
+        how: 5,
+        price: 5.95,
+    },
+    {
+        id: "2",
+        img: "/assets/img/credits/credits-2.png",
+        how: 10,
+        price: 11.95,
+    },
+    {
+        id: "3",
+        img: "/assets/img/credits/credits-3.png",
+        how: 25,
+        price: 27.95,
+        more: 6,
+    },
+    {
+        id: "4",
+        img: "/assets/img/credits/credits-4.png",
+        how: 50,
+        price: 54.95,
+        more: 8,
+    },
+    {
+        id: "5",
+        img: "/assets/img/credits/credits-5.png",
+        how: 100,
+        price: 109.95,
+        more: 8,
+    },
+    {
+        id: "6",
+        img: "/assets/img/credits/credits-6.png",
+        how: 250,
+        price: 269.95,
+        more: 10,
+    },
+];
 
 export const SERVER_STORE_ITEMS: ServerStoreItemProps[] = [
     { id: "1", imageSrc: "/assets/img/items/item-1.png", price: 23, name: "Jacket" },

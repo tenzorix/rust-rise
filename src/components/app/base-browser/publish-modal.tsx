@@ -1,34 +1,34 @@
 "use client";
 
-import { type ChangeEvent, type FormEvent, useRef, useState } from "react";
+import { type ChangeEvent, memo, useCallback, useMemo, useRef, useState } from "react";
 
 import type { PublishModalProps } from "./../types";
+import { type ClearableFieldHandle, ClearableInput, ClearableTextarea } from "./publish-fields";
 
 import { handleErrorToast, handleSuccessToast } from "@/utils/toasts";
 
 import CloseIcon from "~/close";
 import PhotoIcon from "~/photo";
-import SearchClearIcon from "~/searchClear";
 
 const tags = ["Duo", "Solo", "Farm", "Scrap", "Gears", "Price: max", "Price: min"];
 
-export default function PublishModal({ popupOpen, onClose }: PublishModalProps) {
+function PublishModal({ popupOpen, onClose }: PublishModalProps) {
     const [activeTags, setActiveTags] = useState<string[]>([]);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
-    const [isFocused, setIsFocused] = useState(false);
-    const [isFocused2, setIsFocused2] = useState(false);
 
-    const titleInputRef = useRef<HTMLInputElement>(null);
-    const descriptionInputRef = useRef<HTMLTextAreaElement>(null);
+    const titleFieldRef = useRef<ClearableFieldHandle>(null);
+    const descriptionFieldRef = useRef<ClearableFieldHandle>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    const toggleTag = (tag: string) => {
+    const activeTagSet = useMemo(() => new Set(activeTags), [activeTags]);
+
+    const toggleTag = useCallback((tag: string) => {
         setActiveTags((prev) =>
             prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
         );
-    };
+    }, []);
 
-    const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const handleImageChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (!file) return;
 
@@ -37,11 +37,11 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
             setSelectedImage(reader.result as string);
         };
         reader.readAsDataURL(file);
-    };
+    }, []);
 
     const handlePublish = async () => {
-        const title = titleInputRef.current?.value.trim();
-        const description = descriptionInputRef.current?.value.trim();
+        const title = titleFieldRef.current?.getValue().trim();
+        const description = descriptionFieldRef.current?.getValue().trim();
 
         if (!title) {
             handleErrorToast("Enter a database title");
@@ -69,12 +69,11 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
 
             handleSuccessToast("Database published successfully");
 
-            if (titleInputRef.current) titleInputRef.current.value = "";
-            if (descriptionInputRef.current) descriptionInputRef.current.value = "";
+            titleFieldRef.current?.clear();
+            descriptionFieldRef.current?.clear();
             setSelectedImage(null);
             setActiveTags([]);
-            setIsFocused(false);
-            setIsFocused2(false);
+            if (fileInputRef.current) fileInputRef.current.value = "";
             onClose();
         } catch {
             handleErrorToast("Failed to publish database. Please try again later.");
@@ -116,70 +115,15 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
 
                 <div className="publishInputContainer">
                     <span>Title</span>
-                    <div
-                        className={`resultsSearch publishInput ${isFocused ? "focused" : ""}`}
-                        onClick={() => titleInputRef.current?.focus()}
-                    >
-                        <input
-                            ref={titleInputRef}
-                            className="resultsSearchInput"
-                            placeholder="Building name"
-                            onFocus={() => setIsFocused(true)}
-                            onBlur={() => setIsFocused(false)}
-                        />
-                        <button
-                            className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                            onClick={(event) => {
-                                event.stopPropagation();
-                                if (titleInputRef.current) {
-                                    titleInputRef.current.value = "";
-                                    titleInputRef.current.blur();
-                                }
-                                setIsFocused(false);
-                            }}
-                        >
-                            <SearchClearIcon
-                                className={`resultSearchClear ${isFocused ? "active" : ""}`}
-                            />
-                        </button>
-                    </div>
+                    <ClearableInput ref={titleFieldRef} placeholder="Building name" />
                 </div>
 
                 <div className="publishInputContainer">
                     <span>Description</span>
-                    <div
-                        className={`resultsSearch publishInput2 ${isFocused2 ? "focused" : ""}`}
-                        onClick={() => descriptionInputRef.current?.focus()}
-                    >
-                        <textarea
-                            ref={descriptionInputRef}
-                            className="resultsSearchInput headerPopupTextarea"
-                            placeholder="Description of your building"
-                            onFocus={() => setIsFocused2(true)}
-                            onBlur={() => setIsFocused2(false)}
-                            rows={1}
-                            onInput={(event: FormEvent<HTMLTextAreaElement>) => {
-                                const target = event.currentTarget;
-                                target.style.height = "auto";
-                                target.style.height = `${target.scrollHeight}px`;
-                            }}
-                        />
-                        <button
-                            className={`resultSearchClear ${isFocused2 ? "active" : ""}`}
-                            onClick={(event) => {
-                                event.stopPropagation();
-                                if (descriptionInputRef.current) {
-                                    descriptionInputRef.current.value = "";
-                                    descriptionInputRef.current.blur();
-                                }
-                                setIsFocused2(false);
-                            }}
-                        >
-                            <SearchClearIcon
-                                className={`resultSearchClear ${isFocused2 ? "active" : ""}`}
-                            />
-                        </button>
-                    </div>
+                    <ClearableTextarea
+                        ref={descriptionFieldRef}
+                        placeholder="Description of your building"
+                    />
                 </div>
 
                 <div className="publishSelectTags">
@@ -190,7 +134,7 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
                                 key={tag}
                                 onClick={() => toggleTag(tag)}
                                 className={`publishTag ${
-                                    activeTags.includes(tag) ? "publishTagActive" : ""
+                                    activeTagSet.has(tag) ? "publishTagActive" : ""
                                 }`}
                             >
                                 {tag}
@@ -207,4 +151,4 @@ export default function PublishModal({ popupOpen, onClose }: PublishModalProps) 
     );
 }
 
-// TODO: много строк кода, нужно оптимизировать
+export default memo(PublishModal);

@@ -7,6 +7,8 @@ import type { CreditsProduct } from "../types";
 import Image from "next/image";
 import Link from "next/link";
 
+import { SERVER_STORE_CREDITS } from "@/constants/server-store";
+
 import SliderArrowIcon from "~/slider-arrow";
 
 export default function CreditsShop() {
@@ -26,55 +28,13 @@ export default function CreditsShop() {
                 <h2 className="tradeInventoryInfoHeader serverStoreHeader">Rise coins shop</h2>
             </div>
             <div className="creditsContainer">
-                {loading ? (
-                    Array.from({ length: 6 }).map((_, i) => (
-                        <Skeleton key={i} className="creditsItemSkeleton" />
-                    ))
-                ) : (
-                    <>
-                        {/* TODO: сделать через map */}
-                        <Credits
-                            id="1"
-                            img="/assets/img/credits/credits-1.png"
-                            how={5}
-                            price={5.95}
-                        />
-                        <Credits
-                            id="2"
-                            img="/assets/img/credits/credits-2.png"
-                            how={10}
-                            price={11.95}
-                        />
-                        <Credits
-                            id="3"
-                            img="/assets/img/credits/credits-3.png"
-                            how={25}
-                            price={27.95}
-                            more={6}
-                        />
-                        <Credits
-                            id="4"
-                            img="/assets/img/credits/credits-4.png"
-                            how={50}
-                            price={54.95}
-                            more={8}
-                        />
-                        <Credits
-                            id="5"
-                            img="/assets/img/credits/credits-5.png"
-                            how={100}
-                            price={109.95}
-                            more={8}
-                        />
-                        <Credits
-                            id="6"
-                            img="/assets/img/credits/credits-6.png"
-                            how={250}
-                            price={269.95}
-                            more={10}
-                        />
-                    </>
-                )}
+                {loading
+                    ? Array.from({ length: 6 }).map((_, i) => (
+                          <Skeleton key={i} className="creditsItemSkeleton" />
+                      ))
+                    : SERVER_STORE_CREDITS.map((product) => (
+                          <Credits key={product.id} {...product} />
+                      ))}
             </div>
         </div>
     );

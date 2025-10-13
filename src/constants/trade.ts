@@ -5,6 +5,8 @@ export const TRADE_TYPES = ["Weapon", "Misc", "Clothing", "Armor", "Resource"] a
 export const TRADE_SORT_OPTIONS = ["Price: max", "Price: min"] as const;
 export const TRADE_MOBILE_TABS = ["Your inventory", "Rise inventory"] as const;
 
+export type TradeMobileTab = (typeof TRADE_MOBILE_TABS)[number];
+
 export const TRADE_INVENTORY_MY: TradeItemProps[] = [
     { id: "1", imageSrc: "/assets/img/items/item-1.png", price: 23.45, name: "Jacket" },
     {

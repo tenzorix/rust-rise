@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Skeleton } from "../skeleton";
 import type { TradeInventoryProps, TradeItemWithSide } from "./../types";
@@ -50,6 +50,48 @@ export function Inventory({ title, rise, isMobile }: TradeInventoryProps) {
     const filteredDataRise = useFilteredItems(TRADE_INVENTORY_RISE, searchQuery, sortOrder);
 
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const mobileFilters = useMemo(
+        () => [
+            {
+                key: "sort",
+                className: "storeTagsActiveSortBy",
+                title: "Sort By",
+                options: TRADE_SORT_OPTIONS,
+                isOpen: isSortByOpen,
+                setIsOpen: setIsSortByOpen,
+                selectedCategory: selectedSortBy,
+                setSelectedCategory: setSelectedSortBy,
+            },
+            {
+                key: "categories",
+                className: "tradeTagsActiveCategories",
+                title: "Categories",
+                options: TRADE_CATEGORIES,
+                isOpen: isCategoriesOpenMobile,
+                setIsOpen: setIsCategoriesOpenMobile,
+                selectedCategory: selectedCategoryMobile1,
+                setSelectedCategory: setSelectedCategoryMobile1,
+            },
+            {
+                key: "type",
+                className: "tradeTagsActiveCategories",
+                title: "Type",
+                options: TRADE_TYPES,
+                isOpen: isTypesOpenMobile,
+                setIsOpen: setIsTypesOpenMobile,
+                selectedCategory: selectedCategoryMobile2,
+                setSelectedCategory: setSelectedCategoryMobile2,
+            },
+        ],
+        [
+            isCategoriesOpenMobile,
+            isSortByOpen,
+            isTypesOpenMobile,
+            selectedCategoryMobile1,
+            selectedCategoryMobile2,
+            selectedSortBy,
+        ],
+    );
 
     useEffect(() => {
         const timer = setTimeout(() => setLoading(false), 2000);
@@ -203,36 +245,9 @@ export function Inventory({ title, rise, isMobile }: TradeInventoryProps) {
                         <h2 className="tradeInventoryInfoHeader serverStoreHeader">FILTER</h2>
                     </div>
                     <div className="tradeFilterContainer tradeFilterContainerMobile">
-                        <FilterBlock
-                            // TODO: очень много пропсов, необходимо оптимизировать
-                            className="storeTagsActiveSortBy"
-                            title="Sort By"
-                            options={TRADE_SORT_OPTIONS}
-                            isOpen={isSortByOpen}
-                            setIsOpen={setIsSortByOpen}
-                            selectedCategory={selectedSortBy}
-                            setSelectedCategory={setSelectedSortBy}
-                        />
-                        <FilterBlock
-                            // TODO: очень много пропсов, необходимо оптимизировать
-                            className="tradeTagsActiveCategories"
-                            title="Categories"
-                            options={TRADE_CATEGORIES}
-                            isOpen={isCategoriesOpenMobile}
-                            setIsOpen={setIsCategoriesOpenMobile}
-                            selectedCategory={selectedCategoryMobile1}
-                            setSelectedCategory={setSelectedCategoryMobile1}
-                        />
-                        <FilterBlock
-                            // TODO: очень много пропсов, необходимо оптимизировать
-                            className="tradeTagsActiveCategories"
-                            title="Type"
-                            options={TRADE_TYPES}
-                            isOpen={isTypesOpenMobile}
-                            setIsOpen={setIsTypesOpenMobile}
-                            selectedCategory={selectedCategoryMobile2}
-                            setSelectedCategory={setSelectedCategoryMobile2}
-                        />
+                        {mobileFilters.map(({ key, ...filterProps }) => (
+                            <FilterBlock key={key} {...filterProps} />
+                        ))}
                     </div>
                 </div>
             ) : null}

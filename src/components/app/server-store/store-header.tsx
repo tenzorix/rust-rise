@@ -12,39 +12,44 @@ import SortPriceIcon from "~/sortPrice";
 
 type SortOrder = "asc" | "desc";
 
-type StoreHeaderProps = {
+type StoreHeaderConfig = {
     title: string;
     backHref: string;
-    searchQuery: string;
-    setSearchQuery: Dispatch<SetStateAction<string>>;
-    isSearchFocused: boolean;
-    setIsSearchFocused: Dispatch<SetStateAction<boolean>>;
-    searchInputRef: RefObject<HTMLInputElement>;
-    onOpenMobileFilters: () => void;
-    sortOrder: SortOrder;
-    isSortDropdownOpen: boolean;
-    setIsSortDropdownOpen: Dispatch<SetStateAction<boolean>>;
-    onSelectSortOrder: (order: SortOrder) => void;
+    search: {
+        query: string;
+        setQuery: Dispatch<SetStateAction<string>>;
+        isFocused: boolean;
+        setIsFocused: Dispatch<SetStateAction<boolean>>;
+        inputRef: RefObject<HTMLInputElement>;
+    };
+    mobileFilters: {
+        open: () => void;
+    };
+    sort: {
+        order: SortOrder;
+        isDropdownOpen: boolean;
+        toggleDropdown: () => void;
+        selectOrder: (order: SortOrder) => void;
+    };
 };
 
-export default function StoreHeader({
-    title,
-    backHref,
-    searchQuery,
-    setSearchQuery,
-    isSearchFocused,
-    setIsSearchFocused,
-    searchInputRef,
-    onOpenMobileFilters,
-    sortOrder,
-    isSortDropdownOpen,
-    setIsSortDropdownOpen,
-    onSelectSortOrder,
-}: StoreHeaderProps) {
+type StoreHeaderProps = {
+    config: StoreHeaderConfig;
+};
+
+export default function StoreHeader({ config }: StoreHeaderProps) {
+    const {
+        title,
+        backHref,
+        search: { query, setQuery, isFocused, setIsFocused, inputRef },
+        mobileFilters,
+        sort,
+    } = config;
+
     const handleClearSearch = () => {
-        setSearchQuery("");
-        searchInputRef.current?.blur();
-        setIsSearchFocused(false);
+        setQuery("");
+        inputRef.current?.blur();
+        setIsFocused(false);
     };
 
     return (
@@ -70,33 +75,33 @@ export default function StoreHeader({
                 <div className="serverStoreSettings">
                     <button
                         className="resultsSettingsFavorite settingsBtnMobile"
-                        onClick={onOpenMobileFilters}
+                        onClick={mobileFilters.open}
                     >
                         <SettingsIcon />
                     </button>
                     <div
-                        className={`resultsSearch ${isSearchFocused ? "focused" : ""}`}
-                        onClick={() => searchInputRef.current?.focus()}
+                        className={`resultsSearch ${isFocused ? "focused" : ""}`}
+                        onClick={() => inputRef.current?.focus()}
                     >
                         <SearchIcon />
                         <input
-                            ref={searchInputRef}
+                            ref={inputRef}
                             className="resultsSearchInput"
                             placeholder="Search"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            onFocus={() => setIsSearchFocused(true)}
-                            onBlur={() => setIsSearchFocused(false)}
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            onFocus={() => setIsFocused(true)}
+                            onBlur={() => setIsFocused(false)}
                         />
                         <button
-                            className={`resultSearchClear ${isSearchFocused ? "active" : ""}`}
+                            className={`resultSearchClear ${isFocused ? "active" : ""}`}
                             onClick={(e) => {
                                 e.stopPropagation();
                                 handleClearSearch();
                             }}
                         >
                             <SearchClearIcon
-                                className={`resultSearchClear ${isSearchFocused ? "active" : ""}`}
+                                className={`resultSearchClear ${isFocused ? "active" : ""}`}
                             />
                         </button>
                     </div>
@@ -105,33 +110,33 @@ export default function StoreHeader({
                 <div className="navWrapper tradeNavWrapper serverStoreNavWrapper">
                     <button
                         className={`serverStoreSortBtn sortPriceBtn ${
-                            isSortDropdownOpen ? "serverStoreSortBtnActive" : ""
+                            sort.isDropdownOpen ? "serverStoreSortBtnActive" : ""
                         }`}
-                        onClick={() => setIsSortDropdownOpen((prev) => !prev)}
+                        onClick={sort.toggleDropdown}
                     >
                         <div className="sortPriceBtnIcon">
                             <SortPriceIcon />
                         </div>
                         <span className="sortPriceText">
-                            Price: {sortOrder === "asc" ? "min" : "max"}
+                            Price: {sort.order === "asc" ? "min" : "max"}
                         </span>
                         <div
                             style={{
                                 transition: "0.3s",
                                 width: "2rem",
                                 height: "2rem",
-                                transform: isSortDropdownOpen ? "rotate(180deg)" : "rotate(0deg)",
+                                transform: sort.isDropdownOpen ? "rotate(180deg)" : "rotate(0deg)",
                                 transformOrigin: "50% 50%",
                             }}
                         >
                             <ArrowDownIcon />
                         </div>
                     </button>
-                    {isSortDropdownOpen && (
+                    {sort.isDropdownOpen && (
                         <div className="navDropdown tradeDropdown">
                             <button
                                 className="navDropdownBtn tradeDropdownBtn"
-                                onClick={() => onSelectSortOrder("desc")}
+                                onClick={() => sort.selectOrder("desc")}
                             >
                                 <div className="sortPriceBtnIcon">
                                     <SortPriceIcon />
@@ -140,7 +145,7 @@ export default function StoreHeader({
                             </button>
                             <button
                                 className="navDropdownBtn tradeDropdownBtn"
-                                onClick={() => onSelectSortOrder("asc")}
+                                onClick={() => sort.selectOrder("asc")}
                             >
                                 <div className="sortPriceBtnIcon sortPriceBtnIconReverse">
                                     <SortPriceIcon />

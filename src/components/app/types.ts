@@ -7,6 +7,8 @@ import type {
 } from "react";
 
 import type { SliderConfigId } from "@/constants/filter-browser";
+import type { TradeMobileTab } from "@/constants/trade";
+import type { ItemType } from "@/store/use-trade-store";
 
 export type BaseMaterial = {
     src: string;
@@ -43,7 +45,6 @@ export type BaseGridProps = {
 export type SearchFiltersProps = {
     buttons: string[];
     activeButton: string;
-    isMobile: boolean;
     tagsOpen: boolean;
     onToggleTags: () => void;
     onSelectButton: (button: string) => void;
@@ -109,6 +110,15 @@ export type ScheduleCalendarProps = {
     loading: boolean;
 };
 
+export type ScheduleTimeCardsProps = {
+    loading: boolean;
+    scheduleData: ScheduleDataItem[];
+    activeIndex: number;
+    onSlideChange: (index: number) => void;
+    prevElRef: RefObject<HTMLButtonElement>;
+    nextElRef: RefObject<HTMLButtonElement>;
+};
+
 export type BaseInfoMaterial = {
     name: string;
     imgSrc: string;
@@ -126,6 +136,16 @@ export type ReviewsSectionProps = {
     reviews: ReviewItem[];
     loading: boolean;
     title?: string;
+};
+
+export type RatingStarButtonProps = {
+    starIndex: number;
+    isFilled: boolean;
+    isSelected: boolean;
+    onSelect: (value: number) => void;
+    onHoverUpdate: (value: number) => void;
+    onHoverReset: () => void;
+    onNavigate: (value: number, direction: "next" | "prev") => number;
 };
 
 export type LandingReviewColumn = {
@@ -254,37 +274,133 @@ export type HeaderLogoProps = {
     onToggleMobileMenu: () => void;
 };
 
-export type HeaderNavigationProps = {
-    isMobile: boolean;
-    mobileMenuOpen: boolean;
-    isActive: (href: string) => boolean;
-    openDropdown: string | null;
-    onToggleDropdown: (name: string | null) => void;
-    openMobileDropdown: string | null;
-    setOpenMobileDropdown: Dispatch<SetStateAction<string | null>>;
-    onOpenJobApplication: () => void;
-    onOpenStaffApplication: () => void;
-    onCloseMobileMenu: () => void;
+export type HeaderDropdownControls = {
+    open: string | null;
+    toggle: (name: string | null) => void;
+    close: () => void;
 };
 
-export type HeaderProfileProps = {
+export type HeaderMobileDropdownControls = {
+    open: string | null;
+    toggle: (name: string) => void;
+    reset: () => void;
+};
+
+export type HeaderNavigationConfig = {
+    device: {
+        isMobile: boolean;
+        menuOpen: boolean;
+    };
+    dropdown: {
+        desktop: HeaderDropdownControls;
+        mobile: HeaderMobileDropdownControls;
+    };
+    actions: {
+        isActive: (href: string) => boolean;
+        openJobApplication: () => void;
+        openStaffApplication: () => void;
+        closeMobileMenu: () => void;
+    };
+};
+
+export type HeaderNavigationProps = {
+    config: HeaderNavigationConfig;
+};
+
+export type HeaderProfileConfig = {
     isLogin: boolean;
     loading: boolean;
-    openDropdown: string | null;
-    onToggleDropdown: (name: string | null) => void;
     onLogin: () => void;
-    onCloseDropdown: () => void;
+    dropdown: HeaderDropdownControls;
     onOpenLogoutConfirm: (text: string) => void;
 };
 
+export type HeaderProfileProps = {
+    config: HeaderProfileConfig;
+};
+
+export type ApplicationPopupState = {
+    open: boolean;
+    onClose: () => void;
+};
+
+export type ConfirmPopupState = ApplicationPopupState & {
+    text: string;
+};
+
+export type HeaderApplicationPopupConfig = {
+    job: ApplicationPopupState;
+    staff: ApplicationPopupState;
+    confirm: ConfirmPopupState;
+};
+
 export type HeaderApplicationPopupsProps = {
-    jobApplicationOpen: boolean;
-    onCloseJobApplication: () => void;
-    staffApplicationOpen: boolean;
-    onCloseStaffApplication: () => void;
-    confirmOpen: boolean;
-    confirmText: string;
-    onCloseConfirm: () => void;
+    popups: HeaderApplicationPopupConfig;
+};
+
+export type JobApplicationPopupProps = {
+    popupOpen: boolean;
+    onClose: () => void;
+};
+
+export type StaffApplicationPopupProps = {
+    popupOpen: boolean;
+    onClose: () => void;
+};
+
+export type ConfirmPopupProps = {
+    text: string;
+    popupOpen: boolean;
+    onClose: () => void;
+};
+
+export type JobApplicationField = {
+    label: string;
+    placeholder: string;
+};
+
+export type StaffApplicationField = {
+    label: string;
+    placeholder: string;
+};
+
+export type ProfileTabsProps = {
+    activeTab: string;
+    isMobile: boolean;
+};
+
+export type HeaderPrimaryLink = {
+    href: string;
+    label: string;
+    icon: ReactNode;
+};
+
+export type HeaderApplicationItem = {
+    label: string;
+    href: string;
+    key: string;
+};
+
+export type HeaderLeaderboardItem = {
+    label: string;
+    tab: string;
+};
+
+export type HeaderNavigationConstants = {
+    primaryLinks: HeaderPrimaryLink[];
+    applicationItems: HeaderApplicationItem[];
+    leaderboardItems: HeaderLeaderboardItem[];
+};
+
+export type FooterLinkItem = {
+    label: string;
+    href: string;
+    key?: string;
+};
+
+export type FooterLeaderboardItem = {
+    label: string;
+    tab: string;
 };
 
 export type MainDownBackgroundImage = {
@@ -314,6 +430,13 @@ export type TradeInventoryProps = {
     title: string;
     rise: boolean;
     isMobile?: boolean;
+};
+
+export type TradePickContainerMobileProps = {
+    activeTab: TradeMobileTab;
+    onSelectTab: (tab: TradeMobileTab) => void;
+    selectedMy: ItemType[];
+    selectedRise: ItemType[];
 };
 
 export type TradeItemProps = {
@@ -362,14 +485,18 @@ export type ProfileNotification = {
     isUnread: boolean;
 };
 
-export type ServerStoreFilterBlockProps = {
-    className?: string;
-    title: string;
-    options: string[];
+export type ServerStoreFilterSelection = {
     isOpen: boolean;
     setIsOpen: Dispatch<SetStateAction<boolean>>;
     selectedCategory: string | null;
     setSelectedCategory: (cat: string) => void;
+};
+
+export type ServerStoreFilterBlockProps = {
+    className?: string;
+    title: string;
+    options: string[];
+    selection: ServerStoreFilterSelection;
 };
 
 export type ServerStoreItemProps = {
@@ -395,4 +522,11 @@ export type LeaderboardPlayer = {
     name: string;
     stats: (string | number)[];
     isPrime: boolean;
+};
+
+export type LeaderboardTableProps = {
+    headers: string[];
+    currentPlayers: LeaderboardPlayer[];
+    isMobile: boolean;
+    loading: boolean;
 };

@@ -16,7 +16,6 @@ const dropdownOptions = ["Solo", "Duo", "Scrap"];
 export default function SearchFilters({
     buttons,
     activeButton,
-    isMobile,
     tagsOpen,
     onToggleTags,
     onSelectButton,
@@ -41,55 +40,51 @@ export default function SearchFilters({
     return (
         <div className="resultsSettings">
             <div className="resultsPick">
-                {/* TODO: в таких случаях лучше использовать css. Можно использовать существующие классы desktop и mobile */}
-                {isMobile ? (
-                    <div className="navWrapper leaderboardDropdown">
-                        <button
-                            className={`scheduleGamemodes ${
-                                tagsOpen ? "navBtnActive scheduleBtnWrapper" : ""
-                            }`}
-                            onClick={onToggleTags}
+                <div className="navWrapper leaderboardDropdown mobile">
+                    <button
+                        className={`scheduleGamemodes ${
+                            tagsOpen ? "navBtnActive scheduleBtnWrapper" : ""
+                        }`}
+                        onClick={onToggleTags}
+                    >
+                        <span>{activeButton}</span>
+                        <div
+                            style={{
+                                transform: tagsOpen ? "rotate(180deg)" : "rotate(0deg)",
+                            }}
+                            className="baseIconSize"
                         >
-                            <span>{activeButton}</span>
-                            <div
-                                style={{
-                                    transform: tagsOpen ? "rotate(180deg)" : "rotate(0deg)",
-                                }}
-                                className="baseIconSize"
-                            >
-                                <ArrowDownIcon />
-                            </div>
-                        </button>
+                            <ArrowDownIcon />
+                        </div>
+                    </button>
 
-                        {tagsOpen && (
-                            <div className="navDropdown scheduleDropdown">
-                                {dropdownOptions.map((option) => (
-                                    <button
-                                        key={option}
-                                        className="navDropdownBtn"
-                                        onClick={onToggleTags}
-                                    >
-                                        {option}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                ) : (
-                    <div className="resultsSettingsType">
-                        {buttons.map((btn) => (
-                            <button
-                                key={btn}
-                                className={`resultsSettingsTypeBtn ${
-                                    activeButton === btn ? "active" : ""
-                                }`}
-                                onClick={() => onSelectButton(btn)}
-                            >
-                                {btn}
-                            </button>
-                        ))}
-                    </div>
-                )}
+                    {tagsOpen && (
+                        <div className="navDropdown scheduleDropdown">
+                            {dropdownOptions.map((option) => (
+                                <button
+                                    key={option}
+                                    className="navDropdownBtn"
+                                    onClick={onToggleTags}
+                                >
+                                    {option}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
+                <div className="resultsSettingsType desktop">
+                    {buttons.map((btn) => (
+                        <button
+                            key={btn}
+                            className={`resultsSettingsTypeBtn ${
+                                activeButton === btn ? "active" : ""
+                            }`}
+                            onClick={() => onSelectButton(btn)}
+                        >
+                            {btn}
+                        </button>
+                    ))}
+                </div>
 
                 <div className="resultsSettingsFavorite" onClick={onSelectFavorite}>
                     <FavoriteIcon
@@ -132,7 +127,8 @@ export default function SearchFilters({
                 </div>
                 <button className="resultPublish" onClick={onOpenPublish}>
                     <PlusIcon />
-                    <span>{isMobile ? "Publish" : "Publish a base"}</span>
+                    <span className="mobile">Publish</span>
+                    <span className="desktop">Publish a base</span>
                 </button>
             </div>
         </div>

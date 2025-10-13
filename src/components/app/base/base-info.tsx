@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Skeleton } from "../skeleton";
-import type { BaseInfoMaterial, ReviewItem } from "./../types";
 import { ReviewsSection } from "./reviews-section";
 import Image from "next/image";
 import "swiper/css/navigation";
@@ -15,6 +14,14 @@ import type { Swiper as SwiperType } from "swiper";
 
 import { useResize } from "@/hooks/useResize";
 
+import {
+    BASE_INFO_BUTTONS,
+    BASE_INFO_IMAGES,
+    BASE_INFO_MATERIALS_LEFT,
+    BASE_INFO_MATERIALS_RIGHT,
+    BASE_INFO_REVIEWS,
+} from "@/constants/base-info";
+
 import CopiedIcon from "~/copied";
 import CopyIcon from "~/copy";
 import FavoriteIcon from "~/favorite";
@@ -22,72 +29,18 @@ import SliderArrowIcon from "~/slider-arrow";
 
 import "swiper/css";
 
-const reviews: ReviewItem[] = [
-    {
-        userName: "Hanks342",
-        userPhoto: "/assets/img/base.png",
-        rating: 5,
-        text: "Including many custom gamemodes such as a variety of FFA's, Targets, Aimbots, Arenas and Scrims, this server have everything to improve your PvP gameplay. You will also be able to compete for prizes through our leaderboards each season",
-    },
-    {
-        userName: "Magpie",
-        userPhoto: "/assets/img/server-1.png",
-        rating: 4,
-        text: "Great spot to practice building under pressure. The community is friendly and the admin team keeps things fair.",
-    },
-    {
-        userName: "BlueYeti",
-        userPhoto: "/assets/img/base.png",
-        rating: 5,
-        text: "The arenas rotate often so it never gets boring. Leaderboards are a nice touch for tracking progress.",
-    },
-    {
-        userName: "RustyWrench",
-        userPhoto: "/assets/img/server-1.png",
-        rating: 5,
-        text: "Loads quickly and runs smoothly even during peak hours. Definitely recommend for anyone wanting to warm up before wipes.",
-    },
-];
-
 export default function BaseInfo() {
-    const images = [
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-        "/assets/img/server-1.png",
-        "/assets/img/base.png",
-    ];
-
     const { isMobile } = useResize();
     const [copied, setCopied] = useState(false);
     const [isFavoriteActive, setIsFavoriteActive] = useState(false);
-    const [activeBtn, setActiveBtn] = useState("Upkeep");
-    const [activeImage, setActiveImage] = useState(images[0]);
+    const [activeBtn, setActiveBtn] = useState(BASE_INFO_BUTTONS[0] ?? "Upkeep");
+    const [activeImage, setActiveImage] = useState(BASE_INFO_IMAGES[0] ?? "/assets/img/base.png");
     const [loading, setLoading] = useState(true);
 
     const nextElRef = useRef<HTMLButtonElement | null>(null);
     const prevElRef = useRef<HTMLButtonElement | null>(null);
     const swiperRef = useRef<SwiperType | null>(null);
 
-    const buttons = ["Upkeep", "Construction", "Deployables"];
     const textToCopy = "0000HY";
 
     useEffect(() => {
@@ -169,10 +122,14 @@ export default function BaseInfo() {
                                     }}
                                     onSlideChange={(swiper) => {
                                         const currentIndex = swiper.realIndex;
-                                        setActiveImage(images[currentIndex]);
+                                        setActiveImage(
+                                            BASE_INFO_IMAGES[currentIndex] ??
+                                                BASE_INFO_IMAGES[0] ??
+                                                activeImage,
+                                        );
                                     }}
                                 >
-                                    {images.map((src, index) => (
+                                    {BASE_INFO_IMAGES.map((src, index) => (
                                         <SwiperSlide
                                             key={index}
                                             onClick={() => {
@@ -198,7 +155,7 @@ export default function BaseInfo() {
                         )}
                     </div>
                 </div>
-                {!isMobile && <ReviewsSection reviews={reviews} loading={loading} />}
+                {!isMobile && <ReviewsSection reviews={BASE_INFO_REVIEWS} loading={loading} />}
             </div>
             {loading ? (
                 <Skeleton className="baseInfoContainerSkeleton" />
@@ -307,7 +264,7 @@ export default function BaseInfo() {
                     <div className="baseInfoMaterials">
                         <div className="baseInfoLine"></div>
                         <div className="resultsSettingsType">
-                            {buttons.map((btn) => (
+                            {BASE_INFO_BUTTONS.map((btn) => (
                                 <button
                                     key={btn}
                                     className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
@@ -319,7 +276,7 @@ export default function BaseInfo() {
                         </div>
                         <div className="baseMaterialsContainer">
                             <div className="baseMaterialsContainerMini">
-                                {materialsLeft.map((material, index) => (
+                                {BASE_INFO_MATERIALS_LEFT.map((material, index) => (
                                     <div
                                         key={index}
                                         className="filterMaterialContent baseMaterialContent"
@@ -344,7 +301,7 @@ export default function BaseInfo() {
                                 ))}
                             </div>
                             <div className="baseMaterialsContainerMini">
-                                {materialsRight.map((material, index) => (
+                                {BASE_INFO_MATERIALS_RIGHT.map((material, index) => (
                                     <div
                                         key={index}
                                         className="filterMaterialContent baseMaterialContent"
@@ -372,35 +329,7 @@ export default function BaseInfo() {
                     </div>
                 </div>
             )}
-            {isMobile ? <ReviewsSection reviews={reviews} loading={loading} /> : null}
+            {isMobile ? <ReviewsSection reviews={BASE_INFO_REVIEWS} loading={loading} /> : null}
         </div>
     );
 }
-
-const materialsLeft: BaseInfoMaterial[] = [
-    { name: "Wood", imgSrc: "/assets/img/materials/wood.png", quantity: "7.6K" },
-    { name: "Stones", imgSrc: "/assets/img/materials/stones.png", quantity: "60K" },
-    { name: "Metal Fragments", imgSrc: "/assets/img/materials/metal.png", quantity: "8.9K" },
-    {
-        name: "Low Grade Fuel",
-        imgSrc: "/assets/img/materials/low-grade-fuel.png",
-        quantity: "150",
-    },
-    { name: "Sewing Kit", imgSrc: "/assets/img/materials/sewing-kit.png", quantity: "2.8K" },
-    { name: "Metal Blade", imgSrc: "/assets/img/materials/metal-blade.png", quantity: "0" },
-];
-
-const materialsRight: BaseInfoMaterial[] = [
-    { name: "Scrap", imgSrc: "/assets/img/materials/scrap.png", quantity: "6.3K" },
-    { name: "Cloth", imgSrc: "/assets/img/materials/cloth.png", quantity: "421" },
-    {
-        name: "High Quality Metal",
-        imgSrc: "/assets/img/materials/high-metal.png",
-        quantity: "9.1K",
-    },
-    { name: "Gears", imgSrc: "/assets/img/materials/gears.png", quantity: "654" },
-    { name: "Wooden Ladder", imgSrc: "/assets/img/materials/wooden-ladder.png", quantity: "3.9K" },
-    { name: "Tarp", imgSrc: "/assets/img/materials/tarp.png", quantity: "1.2K" },
-];
-
-// TODO: много строк кода, нужно оптимизировать

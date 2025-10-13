@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import type { ServerStoreItemProps } from "./../types";
 import ServerBuyPopup from "./server-buy-popup";
@@ -37,13 +37,26 @@ export default function ServerStore() {
 
     const searchInputRef = useRef<HTMLInputElement>(null);
 
-    const handleSortSelection = (order: "asc" | "desc") => {
-        setSortOrder(order);
-        setIsSortDropdownOpen(false);
-    };
+    const handleSortSelection = useCallback(
+        (order: "asc" | "desc") => {
+            setSortOrder(order);
+            setIsSortDropdownOpen(false);
+        },
+        [setIsSortDropdownOpen, setSortOrder],
+    );
 
-    const handleOpenMobileFilters = () => setIsMobileFilterOpen(true);
-    const handleCloseMobileFilters = () => setIsMobileFilterOpen(false);
+    const toggleSortDropdown = useCallback(() => {
+        setIsSortDropdownOpen((prev) => !prev);
+    }, [setIsSortDropdownOpen]);
+
+    const handleOpenMobileFilters = useCallback(
+        () => setIsMobileFilterOpen(true),
+        [setIsMobileFilterOpen],
+    );
+    const handleCloseMobileFilters = useCallback(
+        () => setIsMobileFilterOpen(false),
+        [setIsMobileFilterOpen],
+    );
 
     const { filteredItems, filteredRanks } = useStoreFilter({
         items: SERVER_STORE_ITEMS,
@@ -52,43 +65,91 @@ export default function ServerStore() {
         sortOrder,
     });
 
+    const filtersConfig = useMemo(
+        () => ({
+            categories: SERVER_STORE_CATEGORIES,
+            sortOptions: SERVER_STORE_SORT_OPTIONS,
+            desktop: {
+                isOpen: isCategoriesOpenDesktop,
+                setIsOpen: setIsCategoriesOpenDesktop,
+                selectedCategory: selectedCategoryDesktop,
+                setSelectedCategory: (cat: string) => setSelectedCategoryDesktop(cat),
+            },
+            mobile: {
+                isFilterOpen: isMobileFilterOpen,
+                closeFilter: handleCloseMobileFilters,
+                categories: {
+                    isOpen: isCategoriesOpenMobile,
+                    setIsOpen: setIsCategoriesOpenMobile,
+                    selectedCategory: selectedCategoryMobile,
+                    setSelectedCategory: (cat: string) => setSelectedCategoryMobile(cat),
+                },
+                sort: {
+                    isOpen: isSortByOpen,
+                    setIsOpen: setIsSortByOpen,
+                    selectedCategory: selectedSortBy,
+                    setSelectedCategory: (cat: string) => setSelectedSortBy(cat),
+                },
+            },
+        }),
+        [
+            handleCloseMobileFilters,
+            setIsCategoriesOpenDesktop,
+            setIsCategoriesOpenMobile,
+            setSelectedCategoryDesktop,
+            setSelectedCategoryMobile,
+            setSelectedSortBy,
+            setIsSortByOpen,
+            isCategoriesOpenDesktop,
+            isCategoriesOpenMobile,
+            isMobileFilterOpen,
+            isSortByOpen,
+            selectedCategoryDesktop,
+            selectedCategoryMobile,
+            selectedSortBy,
+        ],
+    );
+
+    const headerConfig = useMemo(
+        () => ({
+            title: "TRAINING GROUNDS SHOP",
+            backHref: "/store",
+            search: {
+                query: searchQuery,
+                setQuery: setSearchQuery,
+                isFocused: isSearchFocused,
+                setIsFocused: setIsSearchFocused,
+                inputRef: searchInputRef,
+            },
+            mobileFilters: {
+                open: handleOpenMobileFilters,
+            },
+            sort: {
+                order: sortOrder,
+                isDropdownOpen: isSortDropdownOpen,
+                toggleDropdown: toggleSortDropdown,
+                selectOrder: handleSortSelection,
+            },
+        }),
+        [
+            handleOpenMobileFilters,
+            handleSortSelection,
+            isSearchFocused,
+            isSortDropdownOpen,
+            setIsSearchFocused,
+            setSearchQuery,
+            toggleSortDropdown,
+            searchInputRef,
+            searchQuery,
+            sortOrder,
+        ],
+    );
+
     return (
         <div className="serverStore">
-            <StoreFilters
-                // TODO: очень много пропсов, необходимо оптимизировать
-                categories={SERVER_STORE_CATEGORIES}
-                sortOptions={SERVER_STORE_SORT_OPTIONS}
-                isCategoriesOpenDesktop={isCategoriesOpenDesktop}
-                setIsCategoriesOpenDesktop={setIsCategoriesOpenDesktop}
-                selectedCategoryDesktop={selectedCategoryDesktop}
-                setSelectedCategoryDesktop={setSelectedCategoryDesktop}
-                isMobileFilterOpen={isMobileFilterOpen}
-                onCloseMobileFilter={handleCloseMobileFilters}
-                isSortByOpen={isSortByOpen}
-                setIsSortByOpen={setIsSortByOpen}
-                selectedSortBy={selectedSortBy}
-                setSelectedSortBy={setSelectedSortBy}
-                isCategoriesOpenMobile={isCategoriesOpenMobile}
-                setIsCategoriesOpenMobile={setIsCategoriesOpenMobile}
-                selectedCategoryMobile={selectedCategoryMobile}
-                setSelectedCategoryMobile={setSelectedCategoryMobile}
-            />
+            <StoreFilters config={filtersConfig} />
             <div className="serverStoreContent">
-                <StoreHeader
-                    // TODO: очень много пропсов, необходимо оптимизировать
-                    title="TRAINING GROUNDS SHOP"
-                    backHref="/store"
-                    searchQuery={searchQuery}
-                    setSearchQuery={setSearchQuery}
-                    isSearchFocused={isSearchFocused}
-                    setIsSearchFocused={setIsSearchFocused}
-                    searchInputRef={searchInputRef}
-                    onOpenMobileFilters={handleOpenMobileFilters}
-                    sortOrder={sortOrder}
-                    isSortDropdownOpen={isSortDropdownOpen}
-                    setIsSortDropdownOpen={setIsSortDropdownOpen}
-                    onSelectSortOrder={handleSortSelection}
-                />
+                <StoreHeader config={headerConfig} />
                 {selectedCategoryDesktop === "Ranks" || selectedCategoryMobile === "Ranks" ? (
                     <div className="storeRanks">
                         {filteredRanks.map((item) => (

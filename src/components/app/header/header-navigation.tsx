@@ -1,87 +1,55 @@
 import type { HeaderNavigationProps } from "./../types";
 import Link from "next/link";
 
+import { HEADER_NAVIGATION_CONSTANTS } from "@/constants/header";
+
 import ArrowDownIcon from "~/arrowDown";
-import BaseIcon from "~/base";
-import CalendarIcon from "~/calendar";
 import CaseIcon from "~/case";
-import GiShopIcon from "~/giShop";
-import PlanetIcon from "~/planet";
-import SwapHorizIcon from "~/swapHoriz";
 import TrophyIcon from "~/trophy";
 
-const PRIMARY_LINKS = [
-    { href: "/trade", label: "Trade", icon: <SwapHorizIcon className="baseIconSize" /> },
-    { href: "/base-browser", label: "Base Browser", icon: <BaseIcon /> },
-    { href: "/servers", label: "Servers", icon: <PlanetIcon /> },
-    { href: "/store", label: "Store", icon: <GiShopIcon /> },
-    { href: "/schedule", label: "Schedule", icon: <CalendarIcon /> },
-];
+export function HeaderNavigation({ config }: HeaderNavigationProps) {
+    const {
+        device: { isMobile, menuOpen },
+        dropdown: { desktop, mobile },
+        actions: { isActive, openJobApplication, openStaffApplication, closeMobileMenu },
+    } = config;
 
-const APPLICATION_ITEMS = [
-    { label: "Job Application", href: "/application/job", key: "job" },
-    { label: "Staff Application", href: "/application/staff", key: "staff" },
-];
+    if (!menuOpen) return null;
 
-const LEADERBOARD_ITEMS = [
-    { label: "10X Player", tab: "10X+Players" },
-    { label: "Bedwars", tab: "Bedwars" },
-    { label: "EU Rust Fortress - Players", tab: "EU+RustFortress+-+Players" },
-    { label: "FFA AK47", tab: "FFA+AK+47" },
-    { label: "FFA Large", tab: "FFA+Large" },
-    { label: "FFA Primitive", tab: "FFA+Primitive" },
-    { label: "FFA T2", tab: "FFA+T2" },
-    { label: "FFA Walls", tab: "FFA+Walls" },
-    { label: "GunGame", tab: "GunGame" },
-    { label: "Scrims", tab: "Scrims" },
-];
-
-export function HeaderNavigation({
-    isMobile,
-    mobileMenuOpen,
-    isActive,
-    openDropdown,
-    onToggleDropdown,
-    openMobileDropdown,
-    setOpenMobileDropdown,
-    onOpenJobApplication,
-    onOpenStaffApplication,
-    onCloseMobileMenu,
-}: HeaderNavigationProps) {
-    if (!mobileMenuOpen) return null;
+    const { primaryLinks, applicationItems, leaderboardItems } = HEADER_NAVIGATION_CONSTANTS;
 
     const handleNavClick = () => {
         if (isMobile) {
-            onCloseMobileMenu();
-            setOpenMobileDropdown(null);
+            closeMobileMenu();
+            mobile.reset();
         }
     };
 
     const handleDropdownToggle = (id: string) => {
         if (!isMobile) {
-            onToggleDropdown(id);
+            desktop.toggle(id);
         } else {
-            setOpenMobileDropdown((prev) => (prev === id ? null : id));
+            mobile.toggle(id);
         }
     };
 
-    const isApplicationOpen = !isMobile && openDropdown === "application";
-    const isLeaderboardOpen = !isMobile && openDropdown === "leaderboard";
+    const isApplicationOpen = !isMobile && desktop.open === "application";
+    const isLeaderboardOpen = !isMobile && desktop.open === "leaderboard";
 
-    const isMobileApplicationOpen = isMobile && openMobileDropdown === "application";
-    const isMobileLeaderboardOpen = isMobile && openMobileDropdown === "leaderboard";
+    const isMobileApplicationOpen = isMobile && mobile.open === "application";
+    const isMobileLeaderboardOpen = isMobile && mobile.open === "leaderboard";
 
     const handleApplicationAction = (key: string) => {
         if (key === "job") {
-            onOpenJobApplication();
+            openJobApplication();
         } else {
-            onOpenStaffApplication();
+            openStaffApplication();
         }
     };
 
     return (
         <nav className="nav">
-            {PRIMARY_LINKS.map(({ href, label, icon }) => (
+            {primaryLinks.map(({ href, label, icon }) => (
                 <Link
                     key={href}
                     href={href}
@@ -118,14 +86,14 @@ export function HeaderNavigation({
                 </button>
 
                 {isApplicationOpen && (
-                    <div className="navDropdown" onClick={() => onToggleDropdown(null)}>
-                        {APPLICATION_ITEMS.map(({ label, href, key }) => (
+                    <div className="navDropdown" onClick={desktop.close}>
+                        {applicationItems.map(({ label, href, key }) => (
                             <button
                                 key={key}
                                 className={`navDropdownBtn ${isActive(href) ? "navBtnActive" : ""}`}
                                 onClick={() => {
                                     handleApplicationAction(key);
-                                    onToggleDropdown(null);
+                                    desktop.close();
                                 }}
                             >
                                 {label}
@@ -137,16 +105,16 @@ export function HeaderNavigation({
 
             {isMobileApplicationOpen && (
                 <div className="navDropDownMobile">
-                    {APPLICATION_ITEMS.map(({ label, href, key }) => (
+                    {applicationItems.map(({ label, href, key }) => (
                         <button
                             key={key}
                             className={`navDropdownBtnMobile ${
                                 isActive(href) ? "navBtnActive" : ""
                             }`}
                             onClick={() => {
-                                onCloseMobileMenu();
+                                closeMobileMenu();
                                 handleApplicationAction(key);
-                                setOpenMobileDropdown(null);
+                                mobile.reset();
                             }}
                         >
                             {label}
@@ -181,12 +149,12 @@ export function HeaderNavigation({
 
                 {isLeaderboardOpen && (
                     <div className="navDropdown navDropdownLeaderboard">
-                        {LEADERBOARD_ITEMS.map(({ label, tab }) => (
+                        {leaderboardItems.map(({ label, tab }) => (
                             <Link
                                 key={tab}
                                 href={`/leaderboard?tab=${tab}`}
                                 className="navDropdownBtn"
-                                onClick={() => onToggleDropdown(null)}
+                                onClick={desktop.close}
                             >
                                 {label}
                             </Link>
@@ -197,14 +165,14 @@ export function HeaderNavigation({
 
             {isMobileLeaderboardOpen && (
                 <div className="navDropDownMobile">
-                    {LEADERBOARD_ITEMS.map(({ label, tab }) => (
+                    {leaderboardItems.map(({ label, tab }) => (
                         <Link
                             key={tab}
                             href={`/leaderboard?tab=${tab}`}
                             className="navDropdownBtnMobile"
                             onClick={() => {
-                                onCloseMobileMenu();
-                                setOpenMobileDropdown(null);
+                                closeMobileMenu();
+                                mobile.reset();
                             }}
                         >
                             {label}
@@ -215,5 +183,3 @@ export function HeaderNavigation({
         </nav>
     );
 }
-
-// TODO: много строк кода, нужно оптимизировать

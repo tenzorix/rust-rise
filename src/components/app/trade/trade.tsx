@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import type { TradeFilterBlockProps } from "../types";
 import { MobileTrade } from "./mobile-trade";
 import { FilterBlock } from "./trade-filter-block";
 import { Inventory, Item } from "./trade-inventory";
@@ -57,31 +58,37 @@ export default function Trade() {
         setIsMobile(windowWidth <= 850);
     }, [windowWidth]);
 
+    const filterBlocks: Array<{ key: string } & TradeFilterBlockProps> = [
+        {
+            key: "categories",
+            className: "tradeTagsActiveCategoriesPc",
+            title: "Categories",
+            options: TRADE_CATEGORIES,
+            isOpen: isCategoriesOpen,
+            setIsOpen: setIsCategoriesOpen,
+            selectedCategory: selectedCategory1,
+            setSelectedCategory: setSelectedCategory1,
+        },
+        {
+            key: "type",
+            className: "tradeTagsActiveCategoriesPc",
+            title: "Type",
+            options: TRADE_TYPES,
+            isOpen: isTypesOpen,
+            setIsOpen: setIsTypesOpen,
+            selectedCategory: selectedCategory2,
+            setSelectedCategory: setSelectedCategory2,
+        },
+    ];
+
     return (
         <div className="container">
             <div className="tradeContainer">
                 <div className="tradeFilterContainer">
                     <h3 className="tradeFilter">Filter</h3>
-                    <FilterBlock
-                        // TODO: очень много пропсов, необходимо оптимизировать
-                        className="tradeTagsActiveCategoriesPc"
-                        title="Categories"
-                        options={TRADE_CATEGORIES}
-                        isOpen={isCategoriesOpen}
-                        setIsOpen={setIsCategoriesOpen}
-                        selectedCategory={selectedCategory1}
-                        setSelectedCategory={setSelectedCategory1}
-                    />
-                    <FilterBlock
-                        // TODO: очень много пропсов, необходимо оптимизировать
-                        className="tradeTagsActiveCategoriesPc"
-                        title="Type"
-                        options={TRADE_TYPES}
-                        isOpen={isTypesOpen}
-                        setIsOpen={setIsTypesOpen}
-                        selectedCategory={selectedCategory2}
-                        setSelectedCategory={setSelectedCategory2}
-                    />
+                    {filterBlocks.map(({ key, ...filterProps }) => (
+                        <FilterBlock key={key} {...filterProps} />
+                    ))}
                 </div>
                 {isMobile ? <MobileTrade /> : null}
                 <div className="tradeInventories">

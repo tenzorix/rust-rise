@@ -7,7 +7,6 @@ import type { BaseBrowserItem } from "../types";
 import PublishModal from "./publish-modal";
 import SearchFilters from "./search-filters";
 
-import { useResize } from "@/hooks/useResize";
 import { useSearch } from "@/hooks/useSearch";
 
 const buttons = ["Newest", "Popular", "Monthly Top", "Weekly Top"];
@@ -32,7 +31,6 @@ export default function ResultsBrowser() {
     const [activeBtn, setActiveBtn] = useState<string>("Newest");
     const [popupOpen, setPopupOpen] = useState(false);
     const [tagsOpen, setTagsOpen] = useState(false);
-    const { isMobile } = useResize();
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
     const [favoriteBaseIds, setFavoriteBaseIds] = useState<Set<string>>(() => new Set());
@@ -67,7 +65,6 @@ export default function ResultsBrowser() {
                     <SearchFilters
                         buttons={buttons}
                         activeButton={activeBtn}
-                        isMobile={isMobile}
                         tagsOpen={tagsOpen}
                         onToggleTags={() => setTagsOpen((prev) => !prev)}
                         onSelectButton={setActiveBtn}

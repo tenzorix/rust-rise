@@ -1,49 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { ApplicationPopups } from "./header/header-application-popups";
 import Image from "next/image";
 import Link from "next/link";
 
+import { FOOTER_CONSTANTS } from "@/constants/footer";
+
 import Subtract from "~/subtract";
-
-type FooterItem = {
-    label: string;
-    href: string;
-    key?: string;
-};
-
-type LeaderboardItem = {
-    label: string;
-    tab: string;
-};
-
-const RUST_RISE_ITEMS: FooterItem[] = [
-    { label: "Trade", href: "/trade" },
-    { label: "Base Browser", href: "/base-browser" },
-    { label: "Servers", href: "/servers" },
-    { label: "Store", href: "/store" },
-    { label: "Schedule", href: "/schedule" },
-];
-
-const APPLICATION_ITEMS: FooterItem[] = [
-    { label: "Job Application", href: "/application/job", key: "job" },
-    { label: "Staff Application", href: "/application/staff", key: "staff" },
-];
-
-const LEADERBOARD_ITEMS: LeaderboardItem[] = [
-    { label: "10X Player", tab: "10X+Players" },
-    { label: "Bedwars", tab: "Bedwars" },
-    { label: "EU Rust Fortress - Players", tab: "EU+RustFortress+-+Players" },
-    { label: "FFA AK47", tab: "FFA+AK+47" },
-    { label: "FFA Large", tab: "FFA+Large" },
-    { label: "FFA Primitive", tab: "FFA+Primitive" },
-    { label: "FFA T2", tab: "FFA+T2" },
-    { label: "FFA Walls", tab: "FFA+Walls" },
-    { label: "GunGame", tab: "GunGame" },
-    { label: "Scrims", tab: "Scrims" },
-];
 
 const chunkArray = <T,>(arr: T[], size: number): T[][] =>
     arr.reduce<T[][]>((acc, _, i) => (i % size ? acc : [...acc, arr.slice(i, i + size)]), []);
@@ -52,7 +17,36 @@ export default function Footer() {
     const [jobApplicationPopupOpen, setJobApplicationPopupOpen] = useState(false);
     const [staffApplicationPopupOpen, setStaffApplicationPopupOpen] = useState(false);
     const [popupOpen, setPopupOpen] = useState(false);
-    const leaderboardChunks = chunkArray(LEADERBOARD_ITEMS, 5);
+    const { rustRiseItems, applicationItems, leaderboardItems } = FOOTER_CONSTANTS;
+    const leaderboardChunks = chunkArray(leaderboardItems, 5);
+    const handleCloseJobApplication = useCallback(() => setJobApplicationPopupOpen(false), []);
+    const handleCloseStaffApplication = useCallback(() => setStaffApplicationPopupOpen(false), []);
+    const handleCloseConfirm = useCallback(() => setPopupOpen(false), []);
+    const applicationPopups = useMemo(
+        () => ({
+            job: {
+                open: jobApplicationPopupOpen,
+                onClose: handleCloseJobApplication,
+            },
+            staff: {
+                open: staffApplicationPopupOpen,
+                onClose: handleCloseStaffApplication,
+            },
+            confirm: {
+                open: popupOpen,
+                text: "",
+                onClose: handleCloseConfirm,
+            },
+        }),
+        [
+            jobApplicationPopupOpen,
+            staffApplicationPopupOpen,
+            popupOpen,
+            handleCloseJobApplication,
+            handleCloseStaffApplication,
+            handleCloseConfirm,
+        ],
+    );
     const handleApplicationAction = (key: string) => {
         if (key === "job") {
             setJobApplicationPopupOpen(true);
@@ -97,7 +91,7 @@ export default function Footer() {
                         <div className="footerLinksContainer">
                             <div className="footerLinks">
                                 <span className="footerLinksHeader">RUST RISE</span>
-                                {RUST_RISE_ITEMS.map(({ label, href }) => (
+                                {rustRiseItems.map(({ label, href }) => (
                                     <Link key={href} href={href} className="footerLink">
                                         {label}
                                     </Link>
@@ -106,7 +100,7 @@ export default function Footer() {
 
                             <div className="footerLinks">
                                 <span className="footerLinksHeader">Application</span>
-                                {APPLICATION_ITEMS.map(({ label, href, key }) => (
+                                {applicationItems.map(({ label, href, key }) => (
                                     <button
                                         key={href}
                                         className="footerLink"
@@ -143,16 +137,7 @@ export default function Footer() {
                     </div>
                 </footer>
             </div>
-            <ApplicationPopups
-                // TODO: очень много пропсов, необходимо оптимизировать
-                jobApplicationOpen={jobApplicationPopupOpen}
-                onCloseJobApplication={() => setJobApplicationPopupOpen(false)}
-                staffApplicationOpen={staffApplicationPopupOpen}
-                onCloseStaffApplication={() => setStaffApplicationPopupOpen(false)}
-                confirmOpen={popupOpen}
-                confirmText=""
-                onCloseConfirm={() => setPopupOpen(false)}
-            />
+            <ApplicationPopups popups={applicationPopups} />
         </>
     );
 }

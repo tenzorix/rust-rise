@@ -1,89 +1,59 @@
-import type { Dispatch, SetStateAction } from "react";
-
-import type { ServerStoreFilterBlockProps } from "./../types";
+import type { ServerStoreFilterBlockProps, ServerStoreFilterSelection } from "./../types";
 
 import ArrowDownIcon from "~/arrowDown";
 import CheckIcon from "~/check";
 import SliderArrowIcon from "~/slider-arrow";
 
-type StoreFiltersProps = {
+type StoreFiltersConfig = {
     categories: string[];
     sortOptions: string[];
-    isCategoriesOpenDesktop: boolean;
-    setIsCategoriesOpenDesktop: Dispatch<SetStateAction<boolean>>;
-    selectedCategoryDesktop: string | null;
-    setSelectedCategoryDesktop: Dispatch<SetStateAction<string | null>>;
-    isMobileFilterOpen: boolean;
-    onCloseMobileFilter: () => void;
-    isSortByOpen: boolean;
-    setIsSortByOpen: Dispatch<SetStateAction<boolean>>;
-    selectedSortBy: string | null;
-    setSelectedSortBy: Dispatch<SetStateAction<string | null>>;
-    isCategoriesOpenMobile: boolean;
-    setIsCategoriesOpenMobile: Dispatch<SetStateAction<boolean>>;
-    selectedCategoryMobile: string | null;
-    setSelectedCategoryMobile: Dispatch<SetStateAction<string | null>>;
+    desktop: ServerStoreFilterSelection;
+    mobile: {
+        isFilterOpen: boolean;
+        closeFilter: () => void;
+        categories: ServerStoreFilterSelection;
+        sort: ServerStoreFilterSelection;
+    };
 };
 
-export default function StoreFilters({
-    categories,
-    sortOptions,
-    isCategoriesOpenDesktop,
-    setIsCategoriesOpenDesktop,
-    selectedCategoryDesktop,
-    setSelectedCategoryDesktop,
-    isMobileFilterOpen,
-    onCloseMobileFilter,
-    isSortByOpen,
-    setIsSortByOpen,
-    selectedSortBy,
-    setSelectedSortBy,
-    isCategoriesOpenMobile,
-    setIsCategoriesOpenMobile,
-    selectedCategoryMobile,
-    setSelectedCategoryMobile,
-}: StoreFiltersProps) {
+type StoreFiltersProps = {
+    config: StoreFiltersConfig;
+};
+
+export default function StoreFilters({ config }: StoreFiltersProps) {
+    const {
+        categories,
+        sortOptions,
+        desktop,
+        mobile: { isFilterOpen, closeFilter, categories: mobileCategories, sort },
+    } = config;
+
     return (
         <>
             <div className="tradeFilterContainer">
                 <h3 className="tradeFilter">Filter</h3>
-                <FilterBlock
-                    title="Categories"
-                    options={categories}
-                    isOpen={isCategoriesOpenDesktop}
-                    setIsOpen={setIsCategoriesOpenDesktop}
-                    selectedCategory={selectedCategoryDesktop}
-                    setSelectedCategory={setSelectedCategoryDesktop}
-                />
+                <FilterBlock title="Categories" options={categories} selection={desktop} />
             </div>
 
-            {isMobileFilterOpen && (
+            {isFilterOpen && (
                 <div className="serverStoreFilter">
                     <div className="serverStoreFilterInventoryInfo">
-                        <button className="serverStoreBackBtn" onClick={onCloseMobileFilter}>
+                        <button className="serverStoreBackBtn" onClick={closeFilter}>
                             <SliderArrowIcon className="serverStoreBackIcon" />
                         </button>
                         <h2 className="tradeInventoryInfoHeader serverStoreHeader">FILTER</h2>
                     </div>
                     <div className="tradeFilterContainer tradeFilterContainerMobile">
                         <FilterBlock
-                            // TODO: очень много пропсов, необходимо оптимизировать
                             className="storeTagsActiveSortBy"
                             title="Sort By"
                             options={sortOptions}
-                            isOpen={isSortByOpen}
-                            setIsOpen={setIsSortByOpen}
-                            selectedCategory={selectedSortBy}
-                            setSelectedCategory={setSelectedSortBy}
+                            selection={sort}
                         />
                         <FilterBlock
-                            // TODO: очень много пропсов, необходимо оптимизировать
                             title="Categories"
                             options={categories}
-                            isOpen={isCategoriesOpenMobile}
-                            setIsOpen={setIsCategoriesOpenMobile}
-                            selectedCategory={selectedCategoryMobile}
-                            setSelectedCategory={setSelectedCategoryMobile}
+                            selection={mobileCategories}
                         />
                     </div>
                 </div>
@@ -92,15 +62,8 @@ export default function StoreFilters({
     );
 }
 
-function FilterBlock({
-    className,
-    title,
-    options,
-    isOpen,
-    setIsOpen,
-    selectedCategory,
-    setSelectedCategory,
-}: ServerStoreFilterBlockProps) {
+function FilterBlock({ className, title, options, selection }: ServerStoreFilterBlockProps) {
+    const { isOpen, setIsOpen, selectedCategory, setSelectedCategory } = selection;
     const containerClassNames = [
         "filterTags",
         "tradeTags",

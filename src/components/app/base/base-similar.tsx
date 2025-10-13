@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { Skeleton } from "../skeleton";
 import Base from "./base";
 
+import { BASE_SIMILAR_ITEMS } from "@/constants/base-similar";
+
 export default function BaseSimilar() {
     const [loading, setLoading] = useState(true);
     const [favoriteBaseIds, setFavoriteBaseIds] = useState<Record<string, boolean>>(() =>
-        Object.fromEntries(bases.map((base) => [base.id, false])),
+        Object.fromEntries(BASE_SIMILAR_ITEMS.map((base) => [base.id, false] as const)),
     );
 
     useEffect(() => {
@@ -25,10 +27,10 @@ export default function BaseSimilar() {
             <h1 className="baseSimilarHeader">Similar Bases</h1>
             <div className="basesSimilarContainer">
                 {loading
-                    ? bases.map((base) => (
+                    ? BASE_SIMILAR_ITEMS.map((base) => (
                           <Skeleton key={`${base.id}-skeleton`} className="baseSimilarSkeleton" />
                       ))
-                    : bases.map((base) => (
+                    : BASE_SIMILAR_ITEMS.map((base) => (
                           <Base
                               key={base.id}
                               href={base.href}
@@ -47,19 +49,3 @@ export default function BaseSimilar() {
         </div>
     );
 }
-
-const bases = Array.from({ length: 5 }, (_, index) => ({
-    id: `similar-${index}`,
-    href: "/base-browser/base",
-    imageSrc: "/assets/img/base.png",
-    materials: [
-        { src: "/assets/img/materials/metal.png", amount: "120K" },
-        { src: "/assets/img/materials/high-metal.png", amount: "120K" },
-        { src: "/assets/img/materials/stones.png", amount: "120K" },
-    ],
-    tags: ["Duo", "Solo", "Farm"],
-    name: "Metal Fragments",
-    userPhoto: "/assets/img/base.png",
-    userName: "Hanks342",
-    timeAgo: "2 days ago",
-}));

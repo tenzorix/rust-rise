@@ -27,15 +27,9 @@ const TABS = [
     { id: "bases", label: "My bases", icon: <BaseIcon /> },
 ];
 
-export function HeaderProfile({
-    isLogin,
-    loading,
-    openDropdown,
-    onToggleDropdown,
-    onLogin,
-    onCloseDropdown,
-    onOpenLogoutConfirm,
-}: HeaderProfileProps) {
+export function HeaderProfile({ config }: HeaderProfileProps) {
+    const { isLogin, loading, onLogin, dropdown, onOpenLogoutConfirm } = config;
+
     if (!isLogin) {
         return (
             <button className="logIn" onClick={onLogin}>
@@ -45,7 +39,7 @@ export function HeaderProfile({
         );
     }
 
-    const isProfileDropdownOpen = openDropdown === "profile";
+    const isProfileDropdownOpen = dropdown.open === "profile";
 
     return (
         <div className="profileInfoContainer">
@@ -84,7 +78,7 @@ export function HeaderProfile({
                 <div className="navWrapper transactionNavWrapper jobApplicationPopupSelect profileDropdownContainer">
                     <button
                         className="profileInfoImgContainer"
-                        onClick={() => onToggleDropdown("profile")}
+                        onClick={() => dropdown.toggle("profile")}
                         aria-expanded={isProfileDropdownOpen}
                     >
                         {loading ? (
@@ -106,7 +100,7 @@ export function HeaderProfile({
                                 <Link
                                     href={`/profile?tab=${tab.id}`}
                                     key={tab.id}
-                                    onClick={onCloseDropdown}
+                                    onClick={dropdown.close}
                                     className="navDropdownBtn profileDropdownBtn"
                                 >
                                     {tab.icon}
@@ -119,7 +113,7 @@ export function HeaderProfile({
                                     onOpenLogoutConfirm(
                                         "Are you sure you want to log out of your account?",
                                     );
-                                    onCloseDropdown();
+                                    dropdown.close();
                                 }}
                             >
                                 <LogoutIcon />
