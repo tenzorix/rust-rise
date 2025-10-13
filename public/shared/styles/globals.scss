@@ -19,9 +19,6 @@
         background-color: #6d6b8d;
         border-radius: 17px;
     }
-
-    ::-webkit-scrollbar-track {
-    }
 }
 
 ::-webkit-scrollbar-button {
@@ -2568,6 +2565,9 @@ html {
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
@@ -2598,6 +2598,9 @@ html {
     background: linear-gradient(to top, transparent 0%, transparent 82%, #ed335c 100%);
 
     -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -2691,6 +2694,7 @@ html {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
+    line-clamp: 1;
     flex: 1 1 0;
 }
 .tradeOfferInfoMini {
@@ -3322,6 +3326,9 @@ html {
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
@@ -3364,6 +3371,7 @@ html {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     align-self: stretch;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3522,6 +3530,9 @@ html {
     );
 
     -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -3684,6 +3695,9 @@ html {
     );
 
     -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -4323,6 +4337,7 @@ html {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     align-self: stretch;
     overflow: hidden;
     color: $txt-secondary;
@@ -4520,6 +4535,9 @@ html {
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
@@ -4615,6 +4633,7 @@ html {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
+    line-clamp: 1;
     align-self: stretch;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -6361,6 +6380,7 @@ html {
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 1;
+        line-clamp: 1;
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 90px;
@@ -6629,6 +6649,7 @@ html {
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 1;
+        line-clamp: 1;
         align-self: stretch;
         overflow: hidden;
         text-overflow: ellipsis;

@@ -52,7 +52,6 @@ export default function Footer() {
     const [jobApplicationPopupOpen, setJobApplicationPopupOpen] = useState(false);
     const [staffApplicationPopupOpen, setStaffApplicationPopupOpen] = useState(false);
     const [popupOpen, setPopupOpen] = useState(false);
-    const [popupText, setPopupText] = useState("");
     const leaderboardChunks = chunkArray(LEADERBOARD_ITEMS, 5);
     const handleApplicationAction = (key: string) => {
         if (key === "job") {
@@ -151,7 +150,7 @@ export default function Footer() {
                 staffApplicationOpen={staffApplicationPopupOpen}
                 onCloseStaffApplication={() => setStaffApplicationPopupOpen(false)}
                 confirmOpen={popupOpen}
-                confirmText={popupText}
+                confirmText=""
                 onCloseConfirm={() => setPopupOpen(false)}
             />
         </>

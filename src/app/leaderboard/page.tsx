@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import Leaderboard from "@/components/app/leaderboard/leaderboard";
 
 import styles from "../../../public/shared/styles/leaderboard.module.scss";
@@ -5,7 +7,9 @@ import styles from "../../../public/shared/styles/leaderboard.module.scss";
 export default function LeaderboardPage() {
     return (
         <div className={styles.leaderboardPage}>
-            <Leaderboard />
+            <Suspense fallback={null}>
+                <Leaderboard />
+            </Suspense>
         </div>
     );
 }
