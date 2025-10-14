@@ -486,6 +486,22 @@ export type ProfileNotification = {
     isUnread: boolean;
 };
 
+export type Purchase = {
+    id: number | string;
+    item: { img: string; name: string };
+    gamemode: string;
+    price: number | string;
+    recipient: { img: string; name: string };
+    buyer: { img: string; name: string };
+    time: string;
+};
+
+export type PurchasesTabProps = { isMobile: boolean };
+
+export type SubmissionTabProps = {
+    isMobile: boolean;
+};
+
 export type ServerStoreFilterSelection = {
     isOpen: boolean;
     setIsOpen: Dispatch<SetStateAction<boolean>>;

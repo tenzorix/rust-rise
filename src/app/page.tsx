@@ -54,7 +54,7 @@ export default function Home() {
         // ScrollTrigger end
         let scrollTimelineEnd = "top -600%";
         if (navigator.userAgent.match(/firefox|fxios/i)) scrollTimelineEnd = "top -650%";
-        if (window.outerWidth < 850) scrollTimelineEnd = "top -4000px";
+        if (window.outerWidth < 850) scrollTimelineEnd = "top -4500px";
 
         const scrollTimelineTrigger = `.animation-block`;
 
@@ -492,6 +492,7 @@ export default function Home() {
                     )
                     .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "main-outro")
                     .add("landing-intro")
+                    .to(".landingServersContainer", { y: 20 * vh, duration: 1 }, "landing-intro")
                     .to(".landingServersText", { y: -150 * vh, duration: 1 }, "landing-intro")
                     .to(
                         ".landingServersBackImg1",

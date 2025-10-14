@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Skeleton } from "../skeleton";
+import BaseInfoDetails from "./base-info-details";
 import { ReviewsSection } from "./reviews-section";
 import Image from "next/image";
 import "swiper/css/navigation";
@@ -14,26 +15,14 @@ import type { Swiper as SwiperType } from "swiper";
 
 import { useResize } from "@/hooks/useResize";
 
-import {
-    BASE_INFO_BUTTONS,
-    BASE_INFO_IMAGES,
-    BASE_INFO_MATERIALS_LEFT,
-    BASE_INFO_MATERIALS_RIGHT,
-    BASE_INFO_REVIEWS,
-} from "@/constants/base-info";
+import { BASE_INFO_IMAGES, BASE_INFO_REVIEWS } from "@/constants/base-info";
 
-import CopiedIcon from "~/copied";
-import CopyIcon from "~/copy";
-import FavoriteIcon from "~/favorite";
 import SliderArrowIcon from "~/slider-arrow";
 
 import "swiper/css";
 
 export default function BaseInfo() {
     const { isMobile } = useResize();
-    const [copied, setCopied] = useState(false);
-    const [isFavoriteActive, setIsFavoriteActive] = useState(false);
-    const [activeBtn, setActiveBtn] = useState(BASE_INFO_BUTTONS[0] ?? "Upkeep");
     const [activeImage, setActiveImage] = useState(BASE_INFO_IMAGES[0] ?? "/assets/img/base.png");
     const [loading, setLoading] = useState(true);
 
@@ -41,22 +30,10 @@ export default function BaseInfo() {
     const prevElRef = useRef<HTMLButtonElement | null>(null);
     const swiperRef = useRef<SwiperType | null>(null);
 
-    const textToCopy = "0000HY";
-
     useEffect(() => {
         const timer = setTimeout(() => setLoading(false), 2000);
         return () => clearTimeout(timer);
     }, []);
-
-    const handleCopy = async () => {
-        try {
-            await navigator.clipboard.writeText(textToCopy);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        } catch {
-            setCopied(false);
-        }
-    };
 
     return (
         <div className="basePageContainer">
@@ -157,181 +134,8 @@ export default function BaseInfo() {
                 </div>
                 {!isMobile && <ReviewsSection reviews={BASE_INFO_REVIEWS} loading={loading} />}
             </div>
-            {loading ? (
-                <Skeleton className="baseInfoContainerSkeleton" />
-            ) : (
-                <div className="baseInfoContainer">
-                    <div className="baseInfo">
-                        <div className="baseFirstInfo">
-                            <div className="baseFirstInfoMini">
-                                <h1 className="baseName">Metal Fragments</h1>
-                                <span className="baseEntities">(846 entities)</span>
-                            </div>
-                            {isMobile ? (
-                                <div className="baseInteractMobile">
-                                    <button className="baseCopy" onClick={handleCopy}>
-                                        <span>{textToCopy}</span>
-                                        <div className="baseCopyIconContainer">
-                                            <div
-                                                className="baseCopyIcon"
-                                                style={{
-                                                    opacity: copied ? 0 : 1,
-                                                }}
-                                            >
-                                                <CopyIcon />
-                                            </div>
-
-                                            <div
-                                                className="baseCopyIcon"
-                                                style={{
-                                                    opacity: copied ? 1 : 0,
-                                                }}
-                                            >
-                                                <CopiedIcon />
-                                            </div>
-                                        </div>
-                                    </button>
-                                    <div
-                                        className="resultsSettingsFavorite resultsSettingsFavoritePage"
-                                        onClick={() => setIsFavoriteActive((prev) => !prev)}
-                                    >
-                                        <FavoriteIcon
-                                            className={`favoriteIcon ${isFavoriteActive ? "active" : ""}`}
-                                        />
-                                    </div>
-                                </div>
-                            ) : (
-                                <>
-                                    <button className="baseCopy" onClick={handleCopy}>
-                                        <span>{textToCopy}</span>
-
-                                        <div className="baseCopyIconContainer">
-                                            <div
-                                                className="baseCopyIcon"
-                                                style={{
-                                                    opacity: copied ? 0 : 1,
-                                                }}
-                                            >
-                                                <CopyIcon />
-                                            </div>
-
-                                            <div
-                                                className="baseCopyIcon"
-                                                style={{
-                                                    opacity: copied ? 1 : 0,
-                                                }}
-                                            >
-                                                <CopiedIcon />
-                                            </div>
-                                        </div>
-                                    </button>
-                                    <div
-                                        className="resultsSettingsFavorite resultsSettingsFavoritePage"
-                                        onClick={() => setIsFavoriteActive((prev) => !prev)}
-                                    >
-                                        <FavoriteIcon
-                                            className={`favoriteIcon ${isFavoriteActive ? "active" : ""}`}
-                                        />
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                        <div className="baseSecondInfo">
-                            <div className="baseUser">
-                                <div className="baseUserPhoto">
-                                    <Image
-                                        src={"/assets/img/base.png"}
-                                        width={32}
-                                        height={32}
-                                        alt="user"
-                                    />
-                                </div>
-                                <span>Hanks342</span>
-                            </div>
-                            <div className="baseTags">
-                                <div className="baseTag">Duo</div>
-                                <div className="baseTag">Solo</div>
-                                <div className="baseTag">Farm</div>
-                            </div>
-                        </div>
-                        <p className="baseDes">
-                            Including many custom gamemodes such as a variety of FFA&apos;s,
-                            Targets, Aimbots, Arenas and Scrims, this server have everything to
-                            improve your PvP gameplay. You will also be able to compete for prizes
-                            through our leaderboards each season
-                        </p>
-                    </div>
-                    <div className="baseInfoMaterials">
-                        <div className="baseInfoLine"></div>
-                        <div className="resultsSettingsType">
-                            {BASE_INFO_BUTTONS.map((btn) => (
-                                <button
-                                    key={btn}
-                                    className={`resultsSettingsTypeBtn ${activeBtn === btn ? "active" : ""}`}
-                                    onClick={() => setActiveBtn(btn)}
-                                >
-                                    {btn}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="baseMaterialsContainer">
-                            <div className="baseMaterialsContainerMini">
-                                {BASE_INFO_MATERIALS_LEFT.map((material, index) => (
-                                    <div
-                                        key={index}
-                                        className="filterMaterialContent baseMaterialContent"
-                                    >
-                                        <div className="baseMaterialContentLeft">
-                                            <div className="filterMaterial">
-                                                <Image
-                                                    src={material.imgSrc}
-                                                    width={32}
-                                                    height={32}
-                                                    alt={material.name}
-                                                    className="filterImg"
-                                                />
-                                            </div>
-                                            <span className="filterName">{material.name}</span>
-                                        </div>
-
-                                        <span className="filterName baseMaterialQuantity">
-                                            {material.quantity}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="baseMaterialsContainerMini">
-                                {BASE_INFO_MATERIALS_RIGHT.map((material, index) => (
-                                    <div
-                                        key={index}
-                                        className="filterMaterialContent baseMaterialContent"
-                                    >
-                                        <div className="baseMaterialContentLeft">
-                                            <div className="filterMaterial">
-                                                <Image
-                                                    src={material.imgSrc}
-                                                    width={32}
-                                                    height={32}
-                                                    alt={material.name}
-                                                    className="filterImg"
-                                                />
-                                            </div>
-                                            <span className="filterName">{material.name}</span>
-                                        </div>
-
-                                        <span className="filterName baseMaterialQuantity">
-                                            {material.quantity}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
+            {loading ? <Skeleton className="baseInfoContainerSkeleton" /> : <BaseInfoDetails />}
             {isMobile ? <ReviewsSection reviews={BASE_INFO_REVIEWS} loading={loading} /> : null}
         </div>
     );
 }
-
-// TODO: всё ещё очень большой компонент

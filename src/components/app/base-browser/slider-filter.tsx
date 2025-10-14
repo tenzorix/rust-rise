@@ -10,6 +10,7 @@ import { useResize } from "@/hooks/useResize";
 import { formatNumberWithSpaces } from "@/utils/number";
 
 import ArrowDownIcon from "~/arrowDown";
+import BaseGrab from "~/baseGrab";
 
 export function SliderFilter({
     id,
@@ -172,17 +173,7 @@ export function SliderFilter({
                     }}
                     onMouseDown={() => handleMouseDown("min")}
                 >
-                    {/* TODO: вынести SVG в файл */}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22">
-                        <circle
-                            cx="11"
-                            cy="11"
-                            r="9"
-                            fill="#E85102"
-                            stroke="#0C0808"
-                            strokeWidth="4"
-                        />
-                    </svg>
+                    <BaseGrab />
                 </div>
 
                 <div
@@ -192,17 +183,7 @@ export function SliderFilter({
                     }}
                     onMouseDown={() => handleMouseDown("max")}
                 >
-                    {/* TODO: вынести SVG в файл */}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22">
-                        <circle
-                            cx="11"
-                            cy="11"
-                            r="9"
-                            fill="#E85102"
-                            stroke="#0C0808"
-                            strokeWidth="4"
-                        />
-                    </svg>
+                    <BaseGrab />
                 </div>
             </div>
         </div>

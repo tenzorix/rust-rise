@@ -11,7 +11,7 @@ import PlusIcon from "~/plus";
 import SearchIcon from "~/search";
 import SearchClearIcon from "~/searchClear";
 
-const dropdownOptions = ["Solo", "Duo", "Scrap"];
+const dropdownOptions = ["Newest", "Popular", "Monthly Top", "Weekly Top"];
 
 export default function SearchFilters({
     buttons,
@@ -36,22 +36,23 @@ export default function SearchFilters({
         }
         setIsFocused(false);
     };
-
+    const handleMobileOptionClick = (option: string) => {
+        onSelectButton(option);
+        onToggleTags();
+    };
     return (
         <div className="resultsSettings">
             <div className="resultsPick">
                 <div className="navWrapper leaderboardDropdown mobile">
                     <button
-                        className={`scheduleGamemodes ${
-                            tagsOpen ? "navBtnActive scheduleBtnWrapper" : ""
-                        }`}
+                        className={`scheduleGamemodes ${tagsOpen ? "navBtnActive scheduleBtnWrapper" : ""}`}
                         onClick={onToggleTags}
+                        aria-haspopup="listbox"
+                        aria-expanded={tagsOpen}
                     >
                         <span>{activeButton}</span>
                         <div
-                            style={{
-                                transform: tagsOpen ? "rotate(180deg)" : "rotate(0deg)",
-                            }}
+                            style={{ transform: tagsOpen ? "rotate(180deg)" : "rotate(0deg)" }}
                             className="baseIconSize"
                         >
                             <ArrowDownIcon />
@@ -59,12 +60,18 @@ export default function SearchFilters({
                     </button>
 
                     {tagsOpen && (
-                        <div className="navDropdown scheduleDropdown">
+                        <div
+                            className="navDropdown scheduleDropdown"
+                            role="listbox"
+                            aria-label="Select filter"
+                        >
                             {dropdownOptions.map((option) => (
                                 <button
                                     key={option}
-                                    className="navDropdownBtn"
-                                    onClick={onToggleTags}
+                                    className={`navDropdownBtn ${activeButton === option ? "active" : ""}`}
+                                    onClick={() => handleMobileOptionClick(option)}
+                                    role="option"
+                                    aria-selected={activeButton === option}
                                 >
                                     {option}
                                 </button>
@@ -76,22 +83,18 @@ export default function SearchFilters({
                     {buttons.map((btn) => (
                         <button
                             key={btn}
-                            className={`resultsSettingsTypeBtn ${
-                                activeButton === btn ? "active" : ""
-                            }`}
+                            className={`resultsSettingsTypeBtn ${activeButton === btn ? "active" : ""}`}
                             onClick={() => onSelectButton(btn)}
                         >
                             {btn}
                         </button>
                     ))}
                 </div>
-
                 <div className="resultsSettingsFavorite" onClick={onSelectFavorite}>
                     <FavoriteIcon
                         className={`favoriteIcon ${activeButton === "Favorite" ? "active" : ""}`}
                     />
                 </div>
-
                 <button
                     className={`resultsSettingsTypeBtn resultsSettingsTypeBtn2 ${
                         activeButton === "My Builds" ? "active" : ""

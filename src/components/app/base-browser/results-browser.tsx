@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import BaseGrid from "../base/base-grid";
 import type { BaseBrowserItem } from "../types";
@@ -37,44 +37,60 @@ export default function ResultsBrowser() {
 
     useEffect(() => {
         const timer = setTimeout(() => setLoading(false), 2000);
-
         return () => clearTimeout(timer);
     }, []);
 
     const filteredBases = useSearch(bases, searchTerm, (base) => base.name);
 
-    const handleFavoriteToggle = (id: string) => {
+    const handleFavoriteToggle = useCallback((id: string) => {
         setFavoriteBaseIds((prev) => {
             const next = new Set(prev);
-
-            if (next.has(id)) {
-                next.delete(id);
-            } else {
-                next.add(id);
-            }
-
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
             return next;
         });
-    };
+    }, []);
+
+    const onToggleTags = useCallback(() => setTagsOpen((prev) => !prev), []);
+    const onSelectButton = useCallback((val: string) => setActiveBtn(val), []);
+    const onSelectFavorite = useCallback(() => setActiveBtn("Favorite"), []);
+    const onSelectMyBuilds = useCallback(() => setActiveBtn("My Builds"), []);
+    const onOpenPublish = useCallback(() => setPopupOpen(true), []);
+    const onSearchTermChange = useCallback((val: string) => setSearchTerm(val), []);
+
+    const searchFiltersProps = useMemo(
+        () => ({
+            buttons,
+            activeButton: activeBtn,
+            tagsOpen,
+            onToggleTags,
+            onSelectButton,
+            onSelectFavorite,
+            onSelectMyBuilds,
+            onOpenPublish,
+            searchTerm,
+            onSearchTermChange,
+        }),
+        [
+            activeBtn,
+            tagsOpen,
+            onToggleTags,
+            onSelectButton,
+            onSelectFavorite,
+            onSelectMyBuilds,
+            onOpenPublish,
+            searchTerm,
+            onSearchTermChange,
+        ],
+    );
 
     return (
         <>
             <div className="resultsBrowserContainer">
                 <h1 className="resultsBrowserHeader">Base Browser</h1>
                 <div className="resultsBrowser">
-                    <SearchFilters
-                        // TODO: много пропсов
-                        buttons={buttons}
-                        activeButton={activeBtn}
-                        tagsOpen={tagsOpen}
-                        onToggleTags={() => setTagsOpen((prev) => !prev)}
-                        onSelectButton={setActiveBtn}
-                        onSelectFavorite={() => setActiveBtn("Favorite")}
-                        onSelectMyBuilds={() => setActiveBtn("My Builds")}
-                        onOpenPublish={() => setPopupOpen(true)}
-                        searchTerm={searchTerm}
-                        onSearchTermChange={setSearchTerm}
-                    />
+                    <SearchFilters {...searchFiltersProps} />
+
                     <BaseGrid
                         bases={bases}
                         filteredBases={filteredBases}
@@ -84,6 +100,7 @@ export default function ResultsBrowser() {
                     />
                 </div>
             </div>
+
             <PublishModal popupOpen={popupOpen} onClose={() => setPopupOpen(false)} />
         </>
     );

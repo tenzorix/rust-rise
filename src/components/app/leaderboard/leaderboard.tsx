@@ -25,10 +25,14 @@ export default function Leaderboard() {
 
     const [currentPage, setCurrentPage] = useState(1);
     const playersPerPage = 12;
+    const [mounted, setMounted] = useState(false);
 
     const router = useRouter();
     const searchParams = useSearchParams();
     const { isMobile } = useResize();
+    const safeIsMobile = mounted ? isMobile : false;
+
+    useEffect(() => setMounted(true), []);
 
     useEffect(() => {
         const tab = searchParams.get("tab");
@@ -80,7 +84,7 @@ export default function Leaderboard() {
                         tabs={tabs}
                         activeTab={activeBtn}
                         onTabChange={handleTabChange}
-                        isMobile={isMobile}
+                        isMobile={safeIsMobile}
                     />
 
                     <LeaderboardTable

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import { Skeleton } from "../skeleton";
 import type { RatingStarButtonProps, ReviewItem, ReviewsSectionProps } from "../types";
@@ -18,20 +18,33 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
 
     const searchInputRef = useRef<HTMLInputElement>(null);
 
-    const handleHoverUpdate = (value: number) => setHoverRating(value);
-    const handleHoverReset = () => setHoverRating(0);
+    const handleHoverUpdate = useCallback((value: number) => setHoverRating(value), []);
+    const handleHoverReset = useCallback(() => setHoverRating(0), []);
 
-    const handleSetRating = (value: number) => {
+    const handleSetRating = useCallback((value: number) => {
         setRating(value);
         setHoverRating(value);
-    };
+    }, []);
 
-    const handleArrowNavigation = (value: number, direction: "next" | "prev") => {
-        const newValue =
-            direction === "next" ? Math.min(MAX_RATING, value + 1) : Math.max(1, value - 1);
-        handleSetRating(newValue);
-        return newValue;
-    };
+    const handleArrowNavigation = useCallback(
+        (value: number, direction: "next" | "prev") => {
+            const newValue =
+                direction === "next" ? Math.min(MAX_RATING, value + 1) : Math.max(1, value - 1);
+            handleSetRating(newValue);
+            return newValue;
+        },
+        [handleSetRating],
+    );
+
+    const commonStarHandlers = useMemo(
+        () => ({
+            onSelect: handleSetRating,
+            onHoverUpdate: handleHoverUpdate,
+            onHoverReset: handleHoverReset,
+            onNavigate: handleArrowNavigation,
+        }),
+        [handleSetRating, handleHoverUpdate, handleHoverReset, handleArrowNavigation],
+    );
 
     return (
         <div className="baseReviewsContainer">
@@ -79,6 +92,7 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
                         />
                     </button>
                 </div>
+
                 <div className="baseReviewStars" role="radiogroup" aria-label="Rate base">
                     {Array.from({ length: MAX_RATING }, (_, index) => {
                         const starIndex = index + 1;
@@ -86,19 +100,16 @@ export function ReviewsSection({ reviews, loading, title = "REVIEWS" }: ReviewsS
 
                         return (
                             <RatingStarButton
-                                // TODO: много пропсов
                                 key={starIndex}
                                 starIndex={starIndex}
                                 isFilled={isFilled}
-                                onSelect={handleSetRating}
-                                onHoverUpdate={handleHoverUpdate}
-                                onHoverReset={handleHoverReset}
-                                onNavigate={handleArrowNavigation}
                                 isSelected={rating === starIndex}
+                                {...commonStarHandlers}
                             />
                         );
                     })}
                 </div>
+
                 <button
                     className="baseReviewsSend"
                     type="button"

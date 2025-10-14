@@ -39,6 +39,7 @@ export default function PlayToEarn() {
                         height={PLAY_TO_EARN_WORDS_IMAGE.height}
                         alt={PLAY_TO_EARN_WORDS_IMAGE.alt}
                         className={PLAY_TO_EARN_WORDS_IMAGE.className}
+                        suppressHydrationWarning
                     />
                     {PLAY_TO_EARN_WORDS_OVERLAY_IMAGES.map(
                         ({ src, width, height, alt, className }) => (

@@ -126,6 +126,15 @@ export const MAIN_CONSTANTS: MainConstants = {
     ],
     cardImages: [
         {
+            key: "card-1",
+            wrapperClassName: "mainCard mainCard-1",
+            src: "/assets/img/main-background/rust-info-1.svg",
+            width: 1000,
+            height: 1000,
+            alt: "advantage",
+            imageClassName: "mainCardImg",
+        },
+        {
             key: "card-2",
             wrapperClassName: "mainCard mainCard-2",
             src: "/assets/img/main-background/rust-info-2.svg",

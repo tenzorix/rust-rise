@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "../styles/variables" as *;
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
 
 *,
@@ -180,8 +182,6 @@ html {
     font-weight: 300;
     font-style: normal;
 }
-
-@import "./variables";
 
 .headerContainer {
     padding: 0 2.5rem;
@@ -5260,7 +5260,7 @@ html {
         top: 27vh;
     }
     .landingServersContainer {
-        top: 150%;
+        top: 130%;
     }
     .landingServersImg {
         width: 812px;
@@ -5634,7 +5634,7 @@ html {
         font-size: $txt-2-px;
     }
     .gsapSpace {
-        height: 4000px;
+        height: 4500px;
     }
     .headerContainer {
         z-index: 12;

@@ -12,31 +12,19 @@ import { MAIN_CONSTANTS } from "@/constants/main";
 import ItemBack from "~/itemBack";
 
 const { cardImages } = MAIN_CONSTANTS;
-const FIRST_CARD_DESKTOP_SRC = "/assets/img/main-background/rust-info-1.svg";
-const FIRST_CARD_MOBILE_SRC = "/assets/img/main-background/rust-info-1-mobile.svg";
+
+const toMobileSrc = (src: string) => src.replace(/(\.\w+)$/, "-mobile$1");
 
 export default function MainCards() {
     const [hasMounted, setHasMounted] = useState(false);
     const { isMobile } = useResize();
 
-    useEffect(() => {
-        setHasMounted(true);
-    }, []);
+    useEffect(() => setHasMounted(true), []);
 
-    const firstCardSrc = hasMounted && isMobile ? FIRST_CARD_MOBILE_SRC : FIRST_CARD_DESKTOP_SRC;
+    const useMobile = hasMounted && isMobile;
 
     return (
         <div className="mainCards">
-            <div className="mainCard mainCard-1">
-                <Image
-                    src={firstCardSrc}
-                    width={1000}
-                    height={1000}
-                    alt="advantage"
-                    className="mainCardImg"
-                    priority
-                />
-            </div>
             {cardImages.map(
                 ({
                     key,
@@ -46,18 +34,21 @@ export default function MainCards() {
                     height,
                     alt,
                     imageClassName = "mainCardImg",
-                }) => (
-                    <div key={key} className={wrapperClassName}>
-                        <Image
-                            src={src}
-                            width={width}
-                            height={height}
-                            alt={alt}
-                            className={imageClassName}
-                            priority
-                        />
-                    </div>
-                ),
+                }) => {
+                    const finalSrc = useMobile ? toMobileSrc(src) : src; // rust-info-*.svg → rust-info-*-mobile.svg
+                    return (
+                        <div key={key} className={wrapperClassName}>
+                            <Image
+                                src={finalSrc}
+                                width={width}
+                                height={height}
+                                alt={alt}
+                                className={imageClassName}
+                                priority
+                            />
+                        </div>
+                    );
+                },
             )}
         </div>
     );

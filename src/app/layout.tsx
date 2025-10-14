@@ -1,7 +1,7 @@
 import { ToastContainer } from "react-toastify";
 
 import Header from "@/components/app/header/header";
-import Preloader from "@/components/app/landing/preloader";
+import PreloaderGate from "@/components/app/landing/preloader-gate";
 import AnimationWrapper from "@/components/app/transition-wrapper";
 
 import "public/shared/styles/globals.scss";
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body>
                 <Header />
                 <ToastContainer toastClassName="toast" />
-                <Preloader />
+                <PreloaderGate />
                 <AnimationWrapper>{children}</AnimationWrapper>
                 <ToastContainer />
             </body>

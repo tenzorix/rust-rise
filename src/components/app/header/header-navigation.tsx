@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 import type { HeaderNavigationProps } from "./../types";
 import Link from "next/link";
 
@@ -13,6 +15,25 @@ export function HeaderNavigation({ config }: HeaderNavigationProps) {
         dropdown: { desktop, mobile },
         actions: { isActive, openJobApplication, openStaffApplication, closeMobileMenu },
     } = config;
+
+    const navRef = useRef<HTMLElement | null>(null);
+
+    useEffect(() => {
+        if (!isMobile || !menuOpen) return;
+
+        const handleDocClick = (e: MouseEvent) => {
+            const navEl = navRef.current;
+            if (!navEl) return;
+            const target = e.target as Node;
+            if (!navEl.contains(target)) {
+                closeMobileMenu();
+                mobile.reset();
+            }
+        };
+
+        document.addEventListener("click", handleDocClick);
+        return () => document.removeEventListener("click", handleDocClick);
+    }, [isMobile, menuOpen, closeMobileMenu, mobile]);
 
     if (!menuOpen) return null;
 
@@ -48,7 +69,7 @@ export function HeaderNavigation({ config }: HeaderNavigationProps) {
     };
 
     return (
-        <nav className="nav">
+        <nav className="nav" ref={navRef}>
             {primaryLinks.map(({ href, label, icon }) => (
                 <Link
                     key={href}
@@ -108,9 +129,7 @@ export function HeaderNavigation({ config }: HeaderNavigationProps) {
                     {applicationItems.map(({ label, href, key }) => (
                         <button
                             key={key}
-                            className={`navDropdownBtnMobile ${
-                                isActive(href) ? "navBtnActive" : ""
-                            }`}
+                            className={`navDropdownBtnMobile ${isActive(href) ? "navBtnActive" : ""}`}
                             onClick={() => {
                                 closeMobileMenu();
                                 handleApplicationAction(key);

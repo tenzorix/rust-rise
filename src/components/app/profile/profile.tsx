@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import ProfileHeader from "./profile-header";
 import ProfileModals from "./profile-modals";
@@ -16,23 +16,34 @@ export default function Profile() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const tab = searchParams.get("tab");
+    const DEFAULT_TAB = "trade";
+    const [activeTab, setActiveTab] = useState<string>(DEFAULT_TAB);
 
-    const [activeTab, setActiveTab] = useState<string>((tab as string) || "trade");
     const [verifiedPopupOpen, setVerifiedPopupOpen] = useState(false);
     const [confirmPopupOpen, setConfirmPopupOpen] = useState(false);
     const [confirmText, setConfirmText] = useState("");
+
     const { isMobile } = useResize();
+
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    const safeIsMobile = mounted ? isMobile : false;
+    const validTabs = useMemo(() => new Set(profileTabs.map((t) => t.id)), []);
+
+    useEffect(() => {
+        if (!mounted) return;
+        if (tab && validTabs.has(tab)) {
+            setActiveTab((prev) => (prev === tab ? prev : tab));
+        } else if (tab && !validTabs.has(tab)) {
+            router.replace(`/profile?tab=${DEFAULT_TAB}`);
+            setActiveTab(DEFAULT_TAB);
+        }
+    }, [mounted, tab, validTabs, router]);
 
     const openConfirm = (text: string) => {
         setConfirmText(text);
         setConfirmPopupOpen(true);
     };
-
-    useEffect(() => {
-        if (!tab) return;
-
-        setActiveTab((prev) => (prev === tab ? prev : tab));
-    }, [tab]);
 
     return (
         <div className="profile">
@@ -47,16 +58,18 @@ export default function Profile() {
                     activeTab={activeTab}
                     onTabChange={(tabId) => {
                         setActiveTab(tabId);
-                        router.push(`/profile?tab=${tabId}`);
+                        router.replace(`/profile?tab=${tabId}`);
                     }}
                     onVerifyClick={() => setVerifiedPopupOpen(true)}
                     onLogoutClick={() =>
                         openConfirm(`Are you sure you want to log out of your account?`)
                     }
-                    isMobile={isMobile}
+                    isMobile={safeIsMobile}
                 />
             </div>
-            <ProfileTabs activeTab={activeTab} isMobile={isMobile} />
+
+            <ProfileTabs activeTab={activeTab} isMobile={safeIsMobile} />
+
             <ProfileModals
                 verifiedPopupOpen={verifiedPopupOpen}
                 onCloseVerified={() => setVerifiedPopupOpen(false)}
