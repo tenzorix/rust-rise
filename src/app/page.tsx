@@ -83,7 +83,7 @@ export default function Home() {
                     scrub: 1,
                     pin: scrollTimelineTrigger,
                 },
-                defaults: { ease: "none" },
+                defaults: { ease: "none", overwrite: "auto" },
             });
 
             const timeline = scrollTimelineRef.current;
@@ -229,7 +229,7 @@ export default function Home() {
                         "second",
                     )
                     .to(".mainSlogan", { y: -145 * vh, duration: 1, opacity: 0 }, "second")
-                    .add("landing-intro")
+                    .add("landing-intro", "-=0.45")
                     .to(
                         ".landingServersBackImg1",
                         { x: 100 * vw, autoAlpha: 1, duration: 1 },
@@ -311,12 +311,12 @@ export default function Home() {
                     .to(".landingReviewsContainer", { y: 10 * vh, duration: 1 }, "reviews")
                     .to(
                         ".landingReviewsColumn2",
-                        { paddingTop: `${27}rem`, duration: 1 },
+                        { paddingTop: `${27}rem`, duration: 0.7 },
                         "reviews",
                     )
                     .add("reviews-second")
                     .to(".landingReviewsContainer", { y: -125 * vh, duration: 1 }, "reviews-second")
-                    .add("main-down")
+                    .add("main-down", "-=1")
                     .to(".landingReviewsContainer", { y: -220 * vh, duration: 1 }, "main-down")
                     .to(
                         ".landingServersBackImg1",

@@ -436,14 +436,12 @@ html {
     align-items: center;
     flex-direction: column;
     gap: 2.917rem;
-    transition: 0.1s;
     z-index: 9;
 }
 .preloaderPercent {
     font-family: "Buyan";
     font-size: $H1;
     font-weight: 700;
-    transition: 1s;
 }
 .preloaderProgress {
     width: 75.917rem;
@@ -1031,7 +1029,7 @@ html {
     display: flex;
     gap: 0.86rem;
     padding: 0 0.86rem;
-    top: 0;
+    top: -35vh;
     left: 0;
     transform: translateY(75%);
     z-index: 2;
