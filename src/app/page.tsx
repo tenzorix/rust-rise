@@ -21,13 +21,25 @@ import { useResize } from "@/hooks/useResize";
 export default function Home() {
     const scrollCtxRef = useRef<gsap.Context | null>(null);
     const scrollTimelineRef = useRef<gsap.core.Timeline | null>(null);
-
     const introCtxRef = useRef<gsap.Context | null>(null);
     const introTimelineRef = useRef<gsap.core.Timeline | null>(null);
     const lenisRef = useRef<Lenis | null>(null);
+    const introDoneRef = useRef(false);
+    const firstSecondOverRef = useRef(false);
+    const isLoaded = usePreloader((s) => s.isLoaded);
+
+    const applyScrollLock = useCallback(() => {
+        const shouldLock = !isLoaded || !introDoneRef.current || !firstSecondOverRef.current;
+        const html = document.documentElement;
+        html.classList.toggle("no-scroll", shouldLock);
+        if (shouldLock) lenisRef.current?.stop();
+        else {
+            lenisRef.current?.start();
+            ScrollTrigger.refresh();
+        }
+    }, [isLoaded]);
 
     const { windowWidth, windowHeight } = useResize();
-    const isLoaded = usePreloader((s) => s.isLoaded);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
@@ -53,12 +65,11 @@ export default function Home() {
 
         // ScrollTrigger end
         let scrollTimelineEnd = "top -600%";
-        if (navigator.userAgent.match(/firefox|fxios/i)) scrollTimelineEnd = "top -650%";
+        if (navigator.userAgent.match(/firefox|fxios/i)) scrollTimelineEnd = "top -600%";
         if (window.outerWidth < 850) scrollTimelineEnd = "top -4500px";
 
         const scrollTimelineTrigger = `.animation-block`;
 
-        // ограничиваем контекст
         const scope = document.querySelector(".animation-block") ?? document.body;
 
         scrollCtxRef.current?.revert();
@@ -618,6 +629,9 @@ export default function Home() {
     useEffect(() => {
         if (!isLoaded) return;
 
+        introDoneRef.current = false;
+        applyScrollLock();
+
         const scope = document.body;
 
         introCtxRef.current?.revert();
@@ -633,8 +647,8 @@ export default function Home() {
             lenisRef.current?.scrollTo(0, { immediate: true });
 
             tl.eventCallback("onComplete", () => {
-                lenisRef.current?.start();
-                ScrollTrigger.refresh();
+                introDoneRef.current = true;
+                applyScrollLock();
             });
 
             const add = (target: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
@@ -658,18 +672,26 @@ export default function Home() {
         return () => {
             introCtxRef.current?.revert();
             introTimelineRef.current?.kill();
-            lenisRef.current?.start();
+            introDoneRef.current = true;
+            applyScrollLock();
         };
-    }, [isLoaded]);
+    }, [isLoaded, applyScrollLock]);
 
     useEffect(() => {
         const lenis = new Lenis({ smoothWheel: true });
         lenisRef.current = lenis;
 
-        lenis.stop();
         lenis.scrollTo(0, { immediate: true });
-        const updateScrollTrigger = () => ScrollTrigger.update();
-        lenis.on("scroll", updateScrollTrigger);
+        lenis.stop();
+        document.documentElement.classList.add("no-scroll");
+
+        const t = setTimeout(() => {
+            firstSecondOverRef.current = true;
+            applyScrollLock();
+        }, 1000);
+
+        const onScroll = () => ScrollTrigger.update();
+        lenis.on("scroll", onScroll);
 
         const raf = (time: number) => {
             lenis.raf(time);
@@ -678,11 +700,13 @@ export default function Home() {
         requestAnimationFrame(raf);
 
         return () => {
-            lenis.off("scroll", updateScrollTrigger);
+            clearTimeout(t);
+            lenis.off("scroll", onScroll);
             lenis.destroy();
             lenisRef.current = null;
+            document.documentElement.classList.remove("no-scroll");
         };
-    }, []);
+    }, [applyScrollLock]);
 
     return (
         <div className="animation-block">

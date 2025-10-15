@@ -183,6 +183,13 @@ html {
     font-style: normal;
 }
 
+.no-scroll,
+.no-scroll body {
+    overflow: hidden;
+    height: 100%;
+    touch-action: none;
+}
+
 .headerContainer {
     padding: 0 2.5rem;
     position: fixed;

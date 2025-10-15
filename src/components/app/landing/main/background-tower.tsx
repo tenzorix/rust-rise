@@ -5,9 +5,9 @@ import Image from "next/image";
 export default function BackgroundTower() {
     return (
         <Image
-            src={"/assets/img/main-background/main.svg"}
-            width={7000}
-            height={7000}
+            src={"/assets/img/main-background/main.png"}
+            width={3500}
+            height={3500}
             alt="tower"
             className="mainBack-tower"
             priority
