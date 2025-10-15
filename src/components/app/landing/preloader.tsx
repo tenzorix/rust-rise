@@ -9,10 +9,6 @@ import { usePreloader } from "@/store/use-preloader";
 export default function Preloader() {
     const preloaderTimeline = useMemo(() => gsap.timeline({}), []);
 
-    useEffect(() => {
-        gsap.to("html", { overflowY: "hidden" });
-    }, []);
-
     const [percent, setPercent] = useState(0);
     const setLoaded = usePreloader((state) => state.setLoaded);
 

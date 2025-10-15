@@ -4855,7 +4855,14 @@ html {
 .animatePulse {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
-
+@media (min-width: 2559px) {
+    .mainBack-tower {
+        left: -45vw;
+    }
+    .mainCards {
+        left: 13.7vw;
+    }
+}
 @media (max-width: 1700px) {
     .mainBack-tower {
         left: -110vw;
