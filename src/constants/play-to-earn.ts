@@ -7,7 +7,7 @@ const BASE_ALT = "pte-main";
 
 export const PLAY_TO_EARN_MAIN_IMAGES: readonly PlayToEarnImageConfig[] = [
     {
-        src: "/assets/img/pte/pte-main.svg",
+        src: "/assets/img/pte/pte-main.png",
         width: 2000,
         height: 2000,
         alt: BASE_ALT,
