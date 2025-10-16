@@ -13,6 +13,7 @@ import LandingServers from "@/components/app/landing/landing-servers";
 import MainDown from "@/components/app/landing/main-down";
 import Main from "@/components/app/landing/main/main";
 import PlayToEarn from "@/components/app/landing/play-to-earn";
+import Preloader from "@/components/app/landing/preloader";
 
 import { usePreloader } from "@/store/use-preloader";
 
@@ -651,22 +652,22 @@ export default function Home() {
                 applyScrollLock();
             });
 
-            const add = (target: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
-                tl.fromTo(target, from, to, 0);
-            };
+            // const add = (target: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
+            //     tl.fromTo(target, from, to, 0);
+            // };
 
-            add(".mainBack-tower", { y: "130vh" }, { y: "0vh" });
-            add(".mainBack-bird-1", { y: "100vh" }, { y: "0vh" });
-            add(".mainBack-bird-2", { y: "100vh" }, { y: "0vh" });
-            add(".mainBack-bird-3", { y: "100vh" }, { y: "0vh" });
-            add(".mainBack-rocket-1", { y: "-100vh", x: "100vw" }, { y: "0vh", x: "0vw" });
-            add(".mainBack-rocket-2", { y: "-140vh", x: "100vw" }, { y: "0vh", x: "0vw" });
-            add(".mainBack-rocket-3", { y: "-120vh", x: "100vw" }, { y: "0vh", x: "0vw" });
-            add(".mainBack-tower", { y: "130vh" }, { y: "0vh" });
-            add(".mainContent", { y: "100vh" }, { y: "0vh" });
-            add(".mainBack-smoke-2", { y: "-100vh" }, { y: "0vh" });
-            add(".mainBack-smoke-1", { y: "160vh" }, { y: "0vh" });
-            add(".mainBack-fire", { y: "-110vh" }, { y: "0vh" });
+            // add(".mainBack-tower", { y: "130vh" }, { y: "0vh" });
+            // add(".mainBack-bird-1", { y: "100vh" }, { y: "0vh" });
+            // add(".mainBack-bird-2", { y: "100vh" }, { y: "0vh" });
+            // add(".mainBack-bird-3", { y: "100vh" }, { y: "0vh" });
+            // add(".mainBack-rocket-1", { y: "-100vh", x: "100vw" }, { y: "0vh", x: "0vw" });
+            // add(".mainBack-rocket-2", { y: "-140vh", x: "100vw" }, { y: "0vh", x: "0vw" });
+            // add(".mainBack-rocket-3", { y: "-120vh", x: "100vw" }, { y: "0vh", x: "0vw" });
+            // add(".mainBack-tower", { y: "130vh" }, { y: "0vh" });
+            // add(".mainContent", { y: "100vh" }, { y: "0vh" });
+            // add(".mainBack-smoke-2", { y: "-100vh" }, { y: "0vh" });
+            // add(".mainBack-smoke-1", { y: "160vh" }, { y: "0vh" });
+            // add(".mainBack-fire", { y: "-110vh" }, { y: "0vh" });
         }, scope);
 
         return () => {
@@ -709,14 +710,17 @@ export default function Home() {
     }, [applyScrollLock]);
 
     return (
-        <div className="animation-block">
-            <Main />
-            <LandingServers />
-            <PlayToEarn />
-            <LandingReviews />
-            <MainDown />
-            <Footer />
-            <div className="gsapSpace"></div>
-        </div>
+        <>
+            <Preloader />
+            <div className="animation-block">
+                <Main />
+                <LandingServers />
+                <PlayToEarn />
+                <LandingReviews />
+                <MainDown />
+                <Footer />
+                <div className="gsapSpace"></div>
+            </div>
+        </>
     );
 }

@@ -25,14 +25,176 @@ export default function Preloader() {
                         duration: 2.5,
                         ease: "power2.inOut",
                     })
-                    .to("html", { overflowY: "visible", duration: 0 }, "<");
+                    .to(
+                        ".preloader",
+                        {
+                            backgroundColor: "transparent",
+                            duration: 0,
+                        },
+                        "<",
+                    )
+                    .to("html", { overflowY: "visible", duration: 0 }, "<")
+                    .fromTo(
+                        ".mainBack-tower",
+                        { y: "130vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-bird-1",
+                        { y: "100vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-bird-2",
+                        { y: "100vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-bird-3",
+                        { y: "100vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-rocket-1",
+                        { y: "-100vh", x: "100vw" },
+                        {
+                            y: "0vh",
+                            x: "0vw",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-rocket-2",
+                        { y: "-140vh", x: "100vw" },
+                        {
+                            y: "0vh",
+                            x: "0vw",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-rocket-3",
+                        { y: "-120vh", x: "100vw" },
+                        {
+                            y: "0vh",
+                            x: "0vw",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-tower",
+                        { y: "130vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainContent",
+                        { y: "100vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-smoke-2",
+                        { y: "-100vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-smoke-1",
+                        { y: "160vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    )
+                    .fromTo(
+                        ".mainBack-fire",
+                        { y: "-110vh" },
+                        {
+                            y: "0vh",
+                            duration: 2.5,
+                            delay: 0.3,
+                            force3D: true,
+                            ease: "power2.inOut",
+                        },
+                        0,
+                    );
 
                 clearInterval(readyCheckInterval);
-            } else setPercent((prev) => Math.min(prev + 1, 99));
+            } else {
+                console.log("setPercent", Math.min(percent + 1, 99));
+                setPercent((prev) => Math.min(prev + 1, 99));
+            }
         }, 50);
 
         return () => clearInterval(readyCheckInterval);
-    }, [setLoaded, preloaderTimeline]);
+    }, []);
+
+    useEffect(() => {
+        console.log(percent);
+    }, [percent]);
 
     return (
         <div className="preloader">

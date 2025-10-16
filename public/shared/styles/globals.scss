@@ -51,6 +51,7 @@ body,
     position: relative;
     min-height: 100dvh;
 }
+
 html {
     overflow-x: hidden;
     overflow-y: auto;
@@ -68,6 +69,7 @@ body {
     padding: 0;
     scrollbar-width: none;
 }
+
 body::-webkit-scrollbar {
     width: 0px;
     background: transparent;
@@ -101,6 +103,7 @@ textarea {
     color: inherit;
     font-size: 1.6rem;
 }
+
 span {
     display: block;
 }
@@ -122,6 +125,7 @@ span {
 }
 
 @media only screen and (max-width: 850px) {
+
     input,
     textarea {
         font-size: 13px;
@@ -225,9 +229,11 @@ html {
     height: 100%;
     gap: 4.167rem;
 }
+
 .headerInputHide {
     display: none;
 }
+
 .headerPopupTextarea {
     resize: none;
     overflow: hidden;
@@ -271,9 +277,11 @@ html {
     color: $txt-secondary;
     transition: 0.3s;
 }
+
 .navIcon path {
     transition: 0.3s;
 }
+
 .navBtn:hover,
 .navBtnActive {
     color: white;
@@ -300,10 +308,12 @@ html {
         border-bottom-right-radius: 10px;
     }
 }
+
 .navWrapper {
     position: relative;
     height: 5rem;
 }
+
 .navDropdown {
     border-radius: 10px;
     background: $frameBg-secondary;
@@ -318,6 +328,7 @@ html {
     transition: 0.3s;
     z-index: 10;
 }
+
 .navDropdownBtn {
     width: 100%;
     padding: 1rem 1.25rem;
@@ -326,6 +337,7 @@ html {
     transition: 0.3s;
     font-weight: 400;
     font-size: $txt-2;
+
     &:hover {
         background: $frameBg-third;
         color: $txt-primary;
@@ -354,11 +366,13 @@ html {
     color: $txt-primary;
     font-size: $txt-1;
 }
+
 .profileInfoContainer {
     display: flex;
     align-items: center;
     gap: 1.71233rem;
 }
+
 .profileInfo {
     display: flex;
     justify-content: center;
@@ -369,11 +383,13 @@ html {
     font-weight: 600;
     line-height: normal;
 }
+
 .profileInfoCreditImgContainer {
     position: relative;
     width: 2.05479rem;
     height: 2.05479rem;
 }
+
 .profileInfoCreditImg {
     position: absolute;
     z-index: 2;
@@ -381,12 +397,14 @@ html {
     height: 2.05479rem;
     filter: brightness(2);
 }
+
 .profileInfoCreditImgBack {
     position: absolute;
     z-index: 1;
     width: 2.05479rem;
     height: 2.05479rem;
 }
+
 .profileInfoAddCredit {
     @include gradientHover($mainGradient, $mainGradient-hover);
 
@@ -406,10 +424,12 @@ html {
     border-radius: 10.2px;
     overflow: hidden;
 }
+
 .profileInfoImg {
     width: 100%;
     height: 100%;
 }
+
 .profileDropdownBtn {
     display: flex;
     padding: 1.0274rem 1.28425rem;
@@ -419,6 +439,7 @@ html {
     width: 19.7774rem;
     color: white;
 }
+
 .profileDropdownBtn path {
     fill: white;
 }
@@ -437,18 +458,22 @@ html {
     flex-direction: column;
     gap: 2.917rem;
     z-index: 9;
+    background-color: #0c0808;
 }
+
 .preloaderPercent {
     font-family: "Buyan";
     font-size: $H1;
     font-weight: 700;
 }
+
 .preloaderProgress {
     width: 75.917rem;
     height: 5.667rem;
     background: $frameBg-secondary;
     border-radius: 20px;
 }
+
 .preloaderProgressFill {
     height: 100%;
     width: 5%;
@@ -517,12 +542,14 @@ html {
 .mainLinksText {
     width: max-content;
 }
+
 .mainLink {
     display: flex;
     align-items: center;
     padding: 0 1.667rem;
     border-radius: 10px;
     background: $frameBg-secondary;
+
     &:hover {
         background: mix(white, $frameBg-secondary, 13%);
     }
@@ -548,6 +575,7 @@ html {
     width: 565.25094rem;
     height: 581.07877rem;
 }
+
 .mainBack-rocket-1 {
     position: absolute;
     top: 5vh;
@@ -555,6 +583,7 @@ html {
     z-index: 1;
     transform: translateY(1000%);
 }
+
 .mainBack-rocket-2 {
     position: absolute;
     top: 15vh;
@@ -562,6 +591,7 @@ html {
     z-index: 3;
     transform: translateY(1000%);
 }
+
 .mainBack-rocket-3 {
     position: absolute;
     top: 3vh;
@@ -569,6 +599,7 @@ html {
     z-index: 1;
     transform: translateY(1000%);
 }
+
 .mainBack-bird-1 {
     position: absolute;
     top: 9vh;
@@ -576,6 +607,7 @@ html {
     z-index: 1;
     transform: translateY(1000%);
 }
+
 .mainBack-bird-2 {
     position: absolute;
     bottom: -20vh;
@@ -583,6 +615,7 @@ html {
     z-index: 2;
     transform: translateY(1000%);
 }
+
 .mainBack-bird-3 {
     position: absolute;
     top: -2vh;
@@ -590,6 +623,7 @@ html {
     z-index: 3;
     transform: translateY(1000%);
 }
+
 .mainBack-smoke-1 {
     position: absolute;
     top: -70vh;
@@ -597,6 +631,7 @@ html {
     transform: translateX(-50%) translateY(-1000%);
     z-index: 1;
 }
+
 .mainBack-smoke-2 {
     position: absolute;
     top: -20vh;
@@ -604,6 +639,7 @@ html {
     transform: translateX(-50%) translateY(-1000%);
     z-index: 1;
 }
+
 .mainBack-fire {
     position: absolute;
     top: 0;
@@ -667,50 +703,61 @@ html {
     top: 100vh;
     z-index: 4;
 }
+
 .mainCard {
     height: 100%;
     width: 100%;
 }
+
 .mainCard-1 {
     overflow: hidden;
 }
+
 .mainCardImg {
     width: 100%;
     height: 100%;
 }
+
 .mainCardTradeContainer {
     position: absolute;
     top: 11rem;
     left: 50%;
     transform: translateX(-50%);
 }
+
 .mainCardTradeChoices {
     width: 26.62671rem !important;
     padding: 1.36986rem !important;
     height: 33.4rem !important;
     overflow: hidden;
 }
+
 .mainCardTradeChoice {
     height: 18.75rem !important;
     gap: 0.6rem !important;
 }
+
 .mainCardInventoryItem {
     height: 11.2rem !important;
     justify-content: space-between;
 }
+
 .mainCardInventoryItemImg {
     height: 5rem !important;
     width: 5.5rem !important;
 }
+
 .mainCardTradeOfferInfoMini {
     flex-direction: row !important;
     align-items: center !important;
     gap: 0.26rem !important;
 }
+
 .mainCardTradeBtn {
     top: 18.5rem !important;
     width: 85% !important;
 }
+
 .mainCardCredit {
     width: 10.97688rem;
     height: 8.7208rem;
@@ -731,6 +778,7 @@ html {
     top: 0;
     pointer-events: none;
 }
+
 .landingServersImg {
     width: 113.61301rem;
     height: 113.5274rem;
@@ -740,6 +788,7 @@ html {
     top: -15vh;
     transform: scale(1.1);
 }
+
 .landingServersBackImg1 {
     width: 68.94683rem;
     height: 53.85274rem;
@@ -747,6 +796,7 @@ html {
     bottom: 0;
     left: -100vw;
 }
+
 .landingServersBackImg2 {
     width: 68.94683rem;
     height: 53.85274rem;
@@ -755,6 +805,7 @@ html {
     right: -100vw;
     transform: scaleX(-1) scaleY(-1);
 }
+
 .landingServersText {
     font-family: "Buyan";
     font-size: $H1;
@@ -767,9 +818,11 @@ html {
     left: 2.5rem;
     bottom: 0;
 }
+
 .landingServersText2 {
     color: rgba(255, 255, 255, 0.26);
 }
+
 .landingServersBigCard {
     display: flex;
     width: 44.52055rem;
@@ -783,6 +836,7 @@ html {
     transform: translateX(-50%) translateY(100%);
     z-index: 1;
 }
+
 .landingServersBigCard2 {
     display: flex;
     width: 44.52055rem;
@@ -796,11 +850,13 @@ html {
     transform: translateX(-50%) translateY(100%);
     z-index: 1;
 }
+
 .landingServersBigCardName {
     font-size: 2.39726rem;
     font-weight: 500;
     line-height: normal;
 }
+
 .landingServersBigCardContent {
     display: flex;
     padding: 2.05479rem;
@@ -814,6 +870,7 @@ html {
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
 }
+
 .landingServersBigCardContentImgContainer {
     display: flex;
     width: 40.41096rem;
@@ -823,16 +880,19 @@ html {
     gap: 0.85616rem;
     flex: 1 0 0;
 }
+
 .landingServersBigCardContentImg {
     width: 100%;
     height: 100%;
 }
+
 .landingServersBigCardContentText {
     color: $txt-third;
     font-size: $system-H4;
     font-weight: 500;
     line-height: normal;
 }
+
 .landingServersSmallCard {
     display: flex;
     width: 21.40411rem;
@@ -843,28 +903,34 @@ html {
     position: absolute;
     z-index: 3;
 }
+
 .landingServersSmallCard1 {
     left: 10%;
     top: 15%;
 }
+
 .landingServersSmallCard2 {
     right: 10%;
     top: 52.5%;
 }
+
 .landingServersSmallCard3 {
     left: 10%;
     top: 52.5%;
 }
+
 .landingServersSmallCard4 {
     right: 10%;
     top: 15%;
 }
+
 .landingServersSmallCardName {
     font-size: $txt-2;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
 }
+
 .landingServersSmallCardContentImgContainer {
     display: flex;
     padding: 5.56507rem 1.8rem;
@@ -884,6 +950,7 @@ html {
     left: 0;
     top: 0;
 }
+
 .pteMainContainer {
     width: 146.75505rem;
     height: 156.13219rem;
@@ -894,10 +961,12 @@ html {
     pointer-events: none;
     transform: translateY(50%);
 }
+
 .pteMainImg {
     width: 100%;
     height: 100%;
 }
+
 .pteWordsContainer {
     width: 318.14803rem;
     position: absolute;
@@ -908,10 +977,12 @@ html {
     align-items: center;
     flex-direction: column;
 }
+
 .pteWordsImg {
     height: 100%;
     width: 100%;
 }
+
 .pteWords {
     text-align: center;
     font-size: $system-H4;
@@ -921,6 +992,7 @@ html {
     width: 47.17466rem;
     margin-top: 0.68rem;
 }
+
 .pteLogIn {
     width: 18.92123rem;
     height: 4.45205rem;
@@ -928,10 +1000,12 @@ html {
     position: relative;
     z-index: 4;
 }
+
 .pteWordsImgContainer {
     position: relative;
     overflow: hidden;
 }
+
 .pteDollar1Img {
     width: 14.01875rem;
     height: 14.21378rem;
@@ -940,6 +1014,7 @@ html {
     top: -20%;
     transform: translateY(-100%);
 }
+
 .pteDollar2Img {
     width: 14.01875rem;
     height: 14.21378rem;
@@ -948,6 +1023,7 @@ html {
     bottom: -20%;
     transform: translateY(100%);
 }
+
 .pteMainDollar1Img {
     width: 14.01875rem;
     height: 14.21378rem;
@@ -956,6 +1032,7 @@ html {
     bottom: 22.5%;
     transform: translateY(100%);
 }
+
 .pteMainDollar2Img {
     width: 15rem;
     height: 15rem;
@@ -964,6 +1041,7 @@ html {
     top: 50%;
     transform: translateY(-100%);
 }
+
 .pteMainDollar3Img {
     width: 12.61798rem;
     height: 13.28776rem;
@@ -972,6 +1050,7 @@ html {
     top: 37.5%;
     transform: translateY(100%);
 }
+
 .pteMainCredit1Img {
     width: 17.8042rem;
     height: 14.14486rem;
@@ -980,6 +1059,7 @@ html {
     left: 32%;
     bottom: 32.5%;
 }
+
 .pteMainCredit2Img {
     width: 15rem;
     height: 16rem;
@@ -988,6 +1068,7 @@ html {
     left: 32.25%;
     top: 45.25%;
 }
+
 .pteMainCredit3Img {
     width: 10.13433rem;
     height: 8.05146rem;
@@ -996,6 +1077,7 @@ html {
     left: 45%;
     bottom: 30%;
 }
+
 .pteMainCredit4Img {
     width: 10.13433rem;
     height: 8.05146rem;
@@ -1004,6 +1086,7 @@ html {
     right: 30%;
     bottom: 31%;
 }
+
 .pteMainCredit5Img {
     width: 10.13433rem;
     height: 8.05146rem;
@@ -1012,6 +1095,7 @@ html {
     right: 31%;
     top: 34%;
 }
+
 .pteMainCredit6Img {
     width: 16.85437rem;
     height: 15.64118rem;
@@ -1034,6 +1118,7 @@ html {
     transform: translateY(75%);
     z-index: 2;
 }
+
 .landingReview {
     position: relative;
     display: flex;
@@ -1047,11 +1132,13 @@ html {
     background: $frameBg-secondary;
     z-index: 2;
 }
+
 .landingReviewStars {
     display: flex;
     align-items: center;
     gap: 0.42808rem;
 }
+
 .landingReviewName {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -1059,6 +1146,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .landingReviewUp {
     display: flex;
     flex-direction: column;
@@ -1066,6 +1154,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .landingReviewDate {
     color: $txt-secondary;
     text-align: right;
@@ -1075,18 +1164,21 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .landingReviewsColumn1 {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.86rem;
 }
+
 .landingReviewsColumn2 {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.86rem;
 }
+
 .landingReviewsColumn3 {
     display: flex;
     flex-direction: column;
@@ -1094,6 +1186,7 @@ html {
     gap: 0.86rem;
     margin-top: 12.16rem;
 }
+
 .landingReviewsInteract {
     display: flex;
     width: 31.93493rem;
@@ -1105,12 +1198,14 @@ html {
     top: 0;
     z-index: 1;
 }
+
 .landingReviewsInteractText {
     font-size: 2.05479rem;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
 }
+
 .landingReviewsInteractRate {
     text-shadow: 0 0 154px rgba(255, 255, 255, 0.35);
     font-family: "Buyan";
@@ -1119,6 +1214,7 @@ html {
     font-weight: 700;
     line-height: 92%;
 }
+
 .landingReviewsInteractBtn {
     display: flex;
     width: 18.92123rem;
@@ -1126,6 +1222,7 @@ html {
     position: relative;
     z-index: 1;
 }
+
 .landingReviewBack {
     position: absolute;
     left: 0;
@@ -1152,12 +1249,14 @@ html {
     height: 100vh;
     position: absolute;
 }
+
 .mainDownBackground {
     width: 100vw;
     height: 100vh;
     position: absolute;
     background: url(/assets/img/main-down/main-down-back.png) lightgray 50% / cover no-repeat;
 }
+
 .mainDownBackLogoImg {
     width: 216.26712rem;
     height: 216.26712rem;
@@ -1168,6 +1267,7 @@ html {
     opacity: 40%;
     transform: translateX(-50%) translateY(-35%);
 }
+
 .mainDownBackSmoke1 {
     width: 100%;
     height: 59.33219rem;
@@ -1178,6 +1278,7 @@ html {
     z-index: 4;
     transform: scaleX(-1);
 }
+
 .mainDownBackSmoke2 {
     width: 60.35959rem;
     height: 107.19178rem;
@@ -1189,6 +1290,7 @@ html {
     opacity: 50%;
     transform: rotate(-90deg) translateY(15vh) translateX(-5vw);
 }
+
 .mainDownBackSmoke3 {
     width: 60.35959rem;
     height: 107.19178rem;
@@ -1201,6 +1303,7 @@ html {
     z-index: 3;
     transform: translateY(10vh) translateX(5vw);
 }
+
 .mainDownBackDoor {
     width: 80rem;
     height: 126rem;
@@ -1210,6 +1313,7 @@ html {
     bottom: -25vh;
     transform: translateY(50%) translateX(5vw);
 }
+
 .mainDownBackMan {
     width: 81.07928rem;
     height: 104.36678rem;
@@ -1219,6 +1323,7 @@ html {
     left: 6vw;
     bottom: -25vh;
 }
+
 .mainDownContent {
     bottom: 10.6rem;
     right: 13.7rem;
@@ -1233,6 +1338,7 @@ html {
     padding: 0 8.56rem;
     height: 100vh;
 }
+
 .filterBrowserContainer {
     position: fixed;
     width: 22.5rem;
@@ -1243,6 +1349,7 @@ html {
     gap: 2.5rem;
     user-select: none;
 }
+
 .filterTags {
     display: flex;
     flex-direction: column;
@@ -1251,14 +1358,17 @@ html {
     transition: 0.3s;
     cursor: pointer;
     padding-bottom: 2.56849rem;
+
     &:hover {
         border-bottom: $strokeDiv-light;
     }
 }
+
 .filterImg {
     width: 2.667rem;
     height: 2.667rem;
 }
+
 .filterTagsFirst {
     display: flex;
     justify-content: space-between;
@@ -1266,24 +1376,30 @@ html {
     height: 4.583rem;
     transition: 0.3s;
     cursor: pointer;
+
     &:hover {
         border-bottom: $strokeDiv-light;
     }
 }
+
 .filterTagsActive {
     height: 11.667rem;
 }
+
 .filterTagsTagsActive {
     height: 21rem;
 }
+
 .filterTags:hover .filterMaterial {
     background: $frameBg-third;
 }
+
 .filterName {
     font-size: $system-H4;
     font-size: 1.36986rem;
     font-weight: 500;
 }
+
 .filterMaterial {
     width: 3rem;
     height: 3rem;
@@ -1295,11 +1411,13 @@ html {
     transition: 0.3s;
     border: 1px solid #3f3f3f;
 }
+
 .filterMaterialContent {
     display: flex;
     gap: 0.833rem;
     align-items: center;
 }
+
 .filterMaterialContentContainer {
     width: 100%;
     display: flex;
@@ -1307,6 +1425,7 @@ html {
     justify-content: space-between;
     height: 3rem;
 }
+
 .filterMaterialArrow {
     transition: 0.3s;
     width: 2rem;
@@ -1323,11 +1442,13 @@ html {
     transition: 0.3s;
     pointer-events: none;
 }
+
 .filterDash {
     width: 0.68493rem;
     height: 2px;
     background: #312121;
 }
+
 .filterInput {
     width: 10.333rem;
     height: 3.667rem;
@@ -1344,6 +1465,7 @@ html {
     gap: 0.77055rem;
     align-self: stretch;
     transition: 0.3s;
+
     &:hover {
         border: $strokeDiv-light;
     }
@@ -1360,6 +1482,7 @@ html {
     pointer-events: none;
     transition: 0.3s;
 }
+
 .filterInputMoveBase {
     position: absolute;
     width: 100%;
@@ -1368,6 +1491,7 @@ html {
     border-radius: 5px;
     z-index: 1;
 }
+
 .filterInputMoveFill {
     width: 70%;
     height: 5px;
@@ -1377,6 +1501,7 @@ html {
     position: absolute;
     left: 0;
 }
+
 .filterInputMoveTouch {
     position: absolute;
     left: -2%;
@@ -1384,6 +1509,7 @@ html {
     transform: translateY(-40%);
     z-index: 3;
 }
+
 .filterInputMoveTouch2 {
     position: absolute;
     left: 68%;
@@ -1391,10 +1517,12 @@ html {
     transform: translateY(-40%);
     z-index: 3;
 }
+
 .filterInputContainerActive {
     opacity: 1;
     pointer-events: auto;
 }
+
 .filterClear {
     display: flex;
     padding: 1.19863rem 1.28425rem;
@@ -1404,10 +1532,12 @@ html {
     border-radius: 10.2px;
     background: $frameBg-secondary;
     color: #eb0e11;
+
     &:hover {
         background: mix(white, $frameBg-secondary, 13%);
     }
 }
+
 .filterTagsContent {
     display: flex;
     flex-direction: column;
@@ -1419,11 +1549,13 @@ html {
     transition: 0.3s;
     pointer-events: none;
 }
+
 .filterTagsContentActive {
     opacity: 1;
     transition: 0.3s;
     pointer-events: all;
 }
+
 .filterClearTags {
     width: 100%;
 }
@@ -1447,6 +1579,7 @@ html {
     font-family: "Buyan";
     font-weight: 700;
 }
+
 .resultsBrowser {
     height: 100%;
     background: $frameBg-secondary;
@@ -1455,15 +1588,18 @@ html {
     padding-bottom: 0px;
     margin-bottom: 20px;
 }
+
 .resultsSettings {
     display: flex;
     justify-content: space-between;
     gap: 4px;
 }
+
 .resultsPick {
     display: flex;
     gap: 0.42808rem;
 }
+
 .resultsSettingsType {
     border-radius: 13.36px;
     padding: 0.42808rem;
@@ -1471,6 +1607,7 @@ html {
     display: flex;
     gap: 0.42808rem;
 }
+
 .resultsSettingsTypeBtn {
     font-size: $txt-2;
     font-weight: 400;
@@ -1484,19 +1621,23 @@ html {
     border: 1px solid transparent;
     color: $txt-secondary;
     transition: 0.3s;
+
     &:hover {
         border: $strokeDiv-light;
         color: $txt-primary;
     }
+
     &.active {
         border: 1px solid transparent;
         background: $icons-accent;
         color: $txt-primary;
     }
 }
+
 .resultsSettingsTypeBtn2 {
     background: $frameBg-third;
 }
+
 .resultsSettingsFavorite {
     display: flex;
     padding: 1.19863rem 1.28425rem;
@@ -1507,6 +1648,7 @@ html {
     border-radius: 10.2px;
     transition: 0.3s;
     cursor: pointer;
+
     &:hover {
         background: mix(white, $frameBg-secondary, 13%);
 
@@ -1516,6 +1658,7 @@ html {
         }
     }
 }
+
 .resultsSettingsFavoriteBase {
     position: absolute;
     top: 0;
@@ -1523,6 +1666,7 @@ html {
     margin: 0.86rem;
     opacity: 0;
 }
+
 .resultsSettingsFavoritePage {
     display: flex;
     height: 3.93836rem;
@@ -1550,6 +1694,7 @@ html {
     width: auto;
     gap: 1.71233rem;
 }
+
 .resultPublish {
     @include gradientHover($mainGradient, $mainGradient-hover);
 
@@ -1576,10 +1721,12 @@ html {
     color: $txt-secondary;
     transition: 0.3s;
     cursor: pointer;
+
     &:hover {
         color: $txt-primary;
         border: $strokeDiv-light;
     }
+
     &.focused {
         color: $txt-primary;
         background: #0c0808;
@@ -1593,14 +1740,17 @@ html {
     font-weight: 400;
     line-height: normal;
     cursor: pointer;
+
     &::placeholder {
         color: #aaa;
         transition: 0.3s;
     }
+
     &:focus::placeholder {
         color: transparent;
     }
 }
+
 .resultSearchClear {
     width: 1.71233rem;
     height: 1.71233rem;
@@ -1614,14 +1764,17 @@ html {
     transition: 0.3s;
     z-index: 1;
     opacity: 0;
+
     &:hover {
         background: $frameBg-third;
         border: $strokeDiv-light;
     }
+
     &.active {
         opacity: 1;
     }
 }
+
 .resultsBaseContainer {
     margin-top: 1.71rem;
     width: 100%;
@@ -1640,15 +1793,18 @@ html {
     align-items: flex-start;
     gap: 0.85616rem;
     flex: 1 1 0;
+
     &:hover {
         .baseImg {
             scale: 1.15;
         }
+
         .resultsSettingsFavoriteBase {
             opacity: 1;
         }
     }
 }
+
 .baseUp {
     height: 18.83562rem;
     height: 18.83562rem;
@@ -1660,6 +1816,7 @@ html {
     overflow: hidden;
     border-radius: 10.2px;
 }
+
 .baseImg {
     position: absolute;
     width: 100%;
@@ -1669,12 +1826,14 @@ html {
     scale: 1;
     transition: 0.3s;
 }
+
 .baseMaterials {
     display: flex;
     gap: 0.42808rem;
     position: relative;
     height: auto;
 }
+
 .baseMaterial {
     display: flex;
     padding: 0.34247rem 0.42808rem;
@@ -1686,6 +1845,7 @@ html {
     line-height: normal;
     font-size: $txt-2;
 }
+
 .baseMaterialImg {
     display: flex;
     width: 2.05479rem;
@@ -1693,6 +1853,7 @@ html {
     justify-content: center;
     align-items: center;
 }
+
 .baseDown {
     display: flex;
     padding: 0 0.85616rem;
@@ -1701,6 +1862,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .baseTags {
     display: flex;
     align-items: flex-start;
@@ -1709,6 +1871,7 @@ html {
     align-self: stretch;
     flex-wrap: wrap;
 }
+
 .baseTag {
     display: flex;
     padding: 0.34247rem 0.42808rem;
@@ -1720,11 +1883,13 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .baseType {
     font-weight: 500;
     line-height: normal;
     font-size: $system-H4;
 }
+
 .baseUserInfo {
     display: flex;
     justify-content: space-between;
@@ -1736,12 +1901,14 @@ html {
     font-size: $txt-2;
     color: $txt-secondary;
 }
+
 .baseUser {
     display: flex;
     align-items: center;
     gap: 0.85616rem;
     flex: 1 1 0;
 }
+
 .baseUserPhoto {
     width: 2.05479rem;
     height: 2.05479rem;
@@ -1758,11 +1925,13 @@ html {
     width: 100%;
     height: 100vh;
 }
+
 .basePageContainer {
     display: flex;
     gap: 1.71rem;
     position: relative;
 }
+
 .baseInfoContainer {
     position: sticky;
     display: flex;
@@ -1776,6 +1945,7 @@ html {
     border-radius: 10.2px;
     background: $frameBg-secondary;
 }
+
 .baseInfo {
     display: flex;
     flex-direction: column;
@@ -1783,24 +1953,28 @@ html {
     gap: 1.28425rem;
     align-self: stretch;
 }
+
 .baseFirstInfo {
     display: flex;
     align-items: center;
     gap: 1.71233rem;
     align-self: stretch;
 }
+
 .baseName {
     font-size: $system-H1;
     font-family: "Buyan";
     font-weight: 700;
     line-height: normal;
 }
+
 .baseEntities {
     font-size: $txt-2;
     color: $txt-secondary;
     font-weight: 400;
     line-height: normal;
 }
+
 .baseCopy {
     display: flex;
     padding: 1.0274rem;
@@ -1815,10 +1989,12 @@ html {
     border-radius: 8.2px;
     transition: 0.3s;
     cursor: pointer;
+
     &:hover {
         border: $strokeDiv-light;
     }
 }
+
 .baseFirstInfoMini {
     width: 100%;
     display: flex;
@@ -1826,12 +2002,14 @@ html {
     gap: 1.71233rem;
     flex: 1 1 0;
 }
+
 .baseSecondInfo {
     display: flex;
     align-items: flex-start;
     gap: 2.56849rem;
     align-self: stretch;
 }
+
 .baseDes {
     font-size: $txt-2;
     color: $txt-secondary;
@@ -1839,11 +2017,13 @@ html {
     line-height: normal;
     width: 46.23288rem;
 }
+
 .baseInfoLine {
     height: 1px;
     width: 100%;
     background: #312121;
 }
+
 .baseInfoMaterials {
     display: flex;
     width: 100%;
@@ -1851,24 +2031,28 @@ html {
     align-items: flex-start;
     gap: 2.14041rem;
 }
+
 .baseMaterialsContainer {
     display: flex;
     align-items: flex-start;
     gap: 1.71233rem;
     align-self: stretch;
 }
+
 .baseMaterialsContainerMini {
     display: flex;
     flex-direction: column;
     gap: 1.71233rem;
     width: 100%;
 }
+
 .baseMaterialContent {
     justify-content: space-between;
     width: 100%;
     padding-bottom: 1.0274rem;
     border-bottom: $strokeDiv;
 }
+
 .baseMaterialContentLeft {
     display: flex;
     gap: 0.833rem;
@@ -1883,6 +2067,7 @@ html {
     gap: 1.71rem;
     width: 68.77397rem;
 }
+
 .baseImgContainer {
     display: flex;
     flex-direction: column;
@@ -1890,16 +2075,19 @@ html {
     gap: 1.36986rem;
     width: 100%;
 }
+
 .baseMainImgContainer {
     height: 44.34932rem;
     width: 100%;
 }
+
 .baseMainImg {
     width: 100%;
     height: 100%;
     align-self: stretch;
     border-radius: 10.2px;
 }
+
 .baseSlider {
     width: 100%;
     height: 9.67466rem;
@@ -1907,28 +2095,33 @@ html {
     align-items: center;
     position: relative;
 }
+
 .swiper-slide {
     transition: all 0.3s ease;
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
 .swiper-slide .slide-container {
     width: 13.69863rem;
     height: 8.30479rem;
     transition: all 0.3s ease;
     cursor: pointer;
 }
+
 .slide-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 10.2px;
 }
+
 .swiper-wrapper {
     display: flex;
     align-items: center;
 }
+
 .sliderBtn {
     position: absolute;
     width: 2.05479rem;
@@ -1937,17 +2130,20 @@ html {
     top: 50%;
     transform: translateY(-50%);
     z-index: 3;
+
     &:hover {
         .sliderArrowActive {
             fill: $icons-accent;
         }
     }
 }
+
 .sliderBtnLeft {
     left: 1.71rem;
     transform: scaleX(-1) translateY(-50%);
     z-index: 3;
 }
+
 .sliderShadow {
     position: absolute;
     top: 0;
@@ -1958,6 +2154,7 @@ html {
     background: linear-gradient(90deg, #0c0808 0%, rgba(12, 8, 8, 0) 100%);
     pointer-events: none;
 }
+
 .sliderShadowRight {
     position: absolute;
     right: -1px;
@@ -1968,6 +2165,7 @@ html {
     transform: scaleX(-1);
     pointer-events: none;
 }
+
 .sliderArrowActive {
     fill: white;
     transition: 0.3s;
@@ -1984,6 +2182,7 @@ html {
     background: $frameBg-secondary;
     border-radius: 10.2px;
 }
+
 .baseReviews {
     display: flex;
     flex-direction: column;
@@ -1996,10 +2195,12 @@ html {
     position: relative;
     scrollbar-width: none;
 }
+
 .baseReviews::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .baseReviewsHeader {
     position: sticky;
     font-family: "Buyan";
@@ -2011,10 +2212,12 @@ html {
     top: -1px;
     width: 100%;
     background: $frameBg-secondary;
+
     .reviewsCount {
         color: $txt-secondary;
     }
 }
+
 .baseReview {
     display: flex;
     flex-direction: column;
@@ -2022,20 +2225,24 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .baseReviewInfo {
     display: flex;
     align-items: center;
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .baseReviewStars {
     display: flex;
     align-items: center;
     gap: 0.59932rem;
 }
+
 .starBtn {
     cursor: pointer;
 }
+
 .baseReviewText {
     font-size: $txt-2;
     font-style: normal;
@@ -2043,6 +2250,7 @@ html {
     color: $txt-secondary;
     line-height: normal;
 }
+
 .baseReviewsInput {
     display: flex;
     align-items: center;
@@ -2050,9 +2258,11 @@ html {
     align-self: stretch;
     height: 4.45rem;
 }
+
 .reviewInput {
     width: 100%;
 }
+
 .baseReviewsSend {
     @include gradientHover($mainGradient, $mainGradient-hover);
 
@@ -2077,6 +2287,7 @@ html {
     gap: 1.71233rem;
     padding: 5.31rem 0 8.39rem;
 }
+
 .baseSimilarHeader {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -2084,6 +2295,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .basesSimilarContainer {
     display: flex;
     align-items: center;
@@ -2102,11 +2314,13 @@ html {
     width: 100%;
     height: 21.66096rem;
 }
+
 .serverImg {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
+
 .serverImgGradient {
     position: absolute;
     top: 0;
@@ -2161,9 +2375,11 @@ html {
 .leaderboardDropdown {
     height: 100%;
 }
+
 .leaderboardSearch {
     width: 100%;
 }
+
 .leaderboardResults {
     display: flex;
     flex-direction: column;
@@ -2171,12 +2387,14 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .leaderboardResultsStatsContainer {
     display: flex;
     align-items: center;
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .leaderboardResultsStatsNames {
     display: flex;
     padding: 0.85616rem;
@@ -2192,6 +2410,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .leaderboardResultsStats {
     display: flex;
     padding: 0.85616rem;
@@ -2216,9 +2435,11 @@ html {
     display: flex;
     justify-content: end;
 }
+
 .leaderboardResultsStat {
     flex: 1 1 0;
 }
+
 .leaderboardResultsPrimeCard {
     display: flex;
     width: 3.6rem;
@@ -2234,6 +2455,7 @@ html {
     border-radius: 5.1px;
     background: $mainGradient;
 }
+
 //////////////////////////
 
 .tradePage {
@@ -2242,10 +2464,12 @@ html {
     width: 100%;
     height: 100vh;
 }
+
 .tradeContainer {
     display: flex;
     gap: 0.43rem;
 }
+
 .tradeFilterContainer {
     display: flex;
     width: 23.11644rem;
@@ -2254,18 +2478,22 @@ html {
     gap: 1.71233rem;
     margin-right: 1.28rem;
 }
+
 .tradeFilterHeader {
     font-style: normal;
     font-weight: 600;
     line-height: normal;
     font-size: $system-H3;
 }
+
 .tradeTags {
     width: 100%;
 }
+
 .tradeTagsActive {
     height: 16.67rem;
 }
+
 .tradeFilterCheckboxContainer {
     display: flex;
     flex-direction: column;
@@ -2275,6 +2503,7 @@ html {
     align-self: stretch;
     margin-top: 0.26rem;
 }
+
 .tradeFilterCheckbox {
     display: flex;
     height: 1.71233rem;
@@ -2282,6 +2511,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
     cursor: pointer;
+
     &:hover {
         .tradeFilterCheckboxText {
             color: $icons-accent;
@@ -2292,6 +2522,7 @@ html {
 .tradeFilterCheckboxInput {
     display: none;
 }
+
 .tradeFilterCheckboxText {
     font-size: $txt-2;
     font-style: normal;
@@ -2321,14 +2552,15 @@ html {
     display: none;
 }
 
-.tradeFilterCheckboxInput:checked + .tradeFilterCheckboxCustom svg {
+.tradeFilterCheckboxInput:checked+.tradeFilterCheckboxCustom svg {
     display: block;
 }
 
-.tradeFilterCheckboxInput:checked + .tradeFilterCheckboxCustom {
+.tradeFilterCheckboxInput:checked+.tradeFilterCheckboxCustom {
     background-color: $icons-accent;
     border-color: $icons-accent;
 }
+
 .tradeMaterialContentContainer {
     height: 2.05rem;
     user-select: none;
@@ -2345,6 +2577,7 @@ html {
     gap: 1.71233rem;
     margin-bottom: 2.74rem;
 }
+
 .tradeInventoryContainer {
     display: flex;
     padding: 1.71233rem;
@@ -2358,10 +2591,12 @@ html {
     border-radius: 16.4px 5.1px 5.1px 16.4px;
     background: $frameBg-secondary;
 }
+
 .tradeInventoryContainerRise {
     background: transparent;
     border: $strokeDiv;
 }
+
 .tradeInventorySettings {
     display: flex;
     align-items: center;
@@ -2369,15 +2604,18 @@ html {
     align-self: stretch;
     height: 4.1rem;
 }
+
 .tradeInventoryInfo {
     display: flex;
     align-items: center;
     gap: 1.71233rem;
     flex: 1 1 0;
 }
+
 .tradeInventoryInfoRise {
     gap: 0.85616rem;
 }
+
 .tradeInventoryInfoImgContainer {
     display: flex;
     height: 3.76rem;
@@ -2389,10 +2627,12 @@ html {
     border-radius: 10.2px;
     overflow: hidden;
 }
+
 .tradeInventoryInfoImg {
     width: 100%;
     height: 100%;
 }
+
 .tradeInventoryInfoHeader {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -2400,6 +2640,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .sortPriceBtn {
     display: flex;
     padding: 1.0274rem;
@@ -2408,26 +2649,33 @@ html {
     border: $strokeDiv;
     border-radius: 8.2px;
     height: 100%;
+
     &:hover {
         border: $strokeDiv-light;
     }
 }
+
 .sortPriceBtnActive {
     background: #0c0808;
     border: $strokeDiv-light;
 }
+
 .sortPriceBtnIcon {
     transform: rotate(180deg);
 }
+
 .sortPriceBtnIconReverse {
     transform: rotate(0deg);
 }
+
 .tradeDropdown {
     width: 15.55rem;
 }
+
 .tradeNavWrapper {
     height: 4.1rem;
 }
+
 .tradeDropdownBtn {
     display: flex;
     padding: 1.0274rem 1.28425rem;
@@ -2435,6 +2683,7 @@ html {
     gap: 1.0274rem;
     align-self: stretch;
 }
+
 .inventoryUpdateBtn {
     display: flex;
     height: 3.59589rem;
@@ -2444,6 +2693,7 @@ html {
     gap: 0.85616rem;
     border-radius: 10.2px;
     background: $frameBg-third;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
@@ -2460,10 +2710,12 @@ html {
     scrollbar-width: none;
     padding-bottom: 1.71233rem; //
 }
+
 .inventoryItems::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .inventoryItem {
     position: relative;
     display: flex;
@@ -2475,6 +2727,7 @@ html {
     cursor: pointer;
     border-radius: 8.2px;
     background: $frameBg-third;
+
     &:hover {
         .inventoryItemImg {
             scale: 1.1;
@@ -2487,12 +2740,14 @@ html {
     height: 7.96rem;
     transition: 0.3s;
 }
+
 .inventoryItemPrice {
     font-size: $txt-2;
     font-style: normal;
     font-weight: 600;
     line-height: normal;
 }
+
 .inventoryItemName {
     color: $txt-secondary;
     font-size: $txt-3;
@@ -2500,6 +2755,7 @@ html {
     font-weight: 600;
     line-height: normal;
 }
+
 .inventoryItemBack {
     position: absolute;
     z-index: 1;
@@ -2508,6 +2764,7 @@ html {
     width: auto;
     height: 100%;
 }
+
 .inventoryItemBackSelected {
     position: absolute;
     z-index: 1;
@@ -2516,6 +2773,7 @@ html {
     height: 100%;
     width: 100%;
 }
+
 .itemsSelectedIcon {
     position: absolute;
     z-index: 1;
@@ -2524,6 +2782,7 @@ html {
     width: 1.66rem;
     height: 1.66rem;
 }
+
 .itemsSelectedEffects {
     position: absolute;
     z-index: 1;
@@ -2532,6 +2791,7 @@ html {
     width: 9.4rem;
     height: 6.6rem;
 }
+
 .logoInventory {
     width: 2.39726rem;
     height: 2.85599rem;
@@ -2547,6 +2807,7 @@ html {
     gap: 1.71233rem;
     position: relative;
 }
+
 .tradeChoice {
     display: flex;
     height: 43.5vh;
@@ -2561,6 +2822,7 @@ html {
     border-radius: 5.1px 16.4px 16.4px 5.1px;
     position: relative;
 }
+
 .tradeChoiceActiveMy {
     display: flex;
     padding: 1.71233rem;
@@ -2574,6 +2836,7 @@ html {
         linear-gradient(to top, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 18%),
         $frameBg-secondary;
 }
+
 .tradeChoiceActiveMy::before {
     content: "";
     position: absolute;
@@ -2593,10 +2856,12 @@ html {
     pointer-events: none;
     z-index: 0;
 }
+
 .tradeChoiceRise {
     border: $strokeDiv;
     background: transparent;
 }
+
 .tradeChoiceActiveRise {
     display: flex;
     padding: 1.71233rem;
@@ -2609,6 +2874,7 @@ html {
     background:
         linear-gradient(to bottom, rgba(237, 51, 92, 0.2) 0%, rgba(237, 51, 92, 0) 18%), transparent;
 }
+
 .tradeChoiceActiveRise::before {
     content: "";
     position: absolute;
@@ -2628,6 +2894,7 @@ html {
     pointer-events: none;
     z-index: 0;
 }
+
 .tradeArrow {
     width: 3.51027rem;
     height: 3.51027rem;
@@ -2636,6 +2903,7 @@ html {
     top: 50%;
     transform: translateY(-50%) translateX(-50%);
 }
+
 .tradeBtn {
     display: flex;
     width: 90%;
@@ -2659,6 +2927,7 @@ html {
     line-height: normal;
     color: $txt-third;
 }
+
 .tradeChoiceContent {
     display: flex;
     flex-direction: column;
@@ -2667,6 +2936,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .tradeChoiceContentHeader {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -2675,6 +2945,7 @@ html {
     line-height: normal;
     text-align: center;
 }
+
 .tradeChoiceContentText {
     font-size: $txt-3;
     font-style: normal;
@@ -2683,16 +2954,20 @@ html {
     color: $txt-secondary;
     text-align: center;
 }
+
 .tradeBtnIcon {
     fill: $txt-secondary;
 }
+
 .tradeBtnIconActive path {
     fill: white;
 }
+
 .tradeBtnIcon {
     transition: 0.3s;
     fill: white;
 }
+
 .tradeBtnActive {
     @include gradientHover($mainGradient, $mainGradient-hover);
     position: absolute;
@@ -2705,6 +2980,7 @@ html {
     align-items: center;
     align-self: stretch;
 }
+
 .tradeOfferInfoHeader {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -2717,6 +2993,7 @@ html {
     line-clamp: 1;
     flex: 1 1 0;
 }
+
 .tradeOfferInfoMini {
     display: flex;
     flex-direction: column;
@@ -2724,12 +3001,14 @@ html {
     align-items: flex-start;
     gap: 0.25685rem;
 }
+
 .tradeOfferInfoMiniPrice {
     font-size: $txt-2;
     font-style: normal;
     font-weight: 700;
     line-height: normal;
 }
+
 .tradeOfferInfoMiniCount {
     font-size: $txt-3;
     color: $txt-secondary;
@@ -2737,6 +3016,7 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .tradeOfferItems {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -2762,12 +3042,14 @@ html {
     width: 100%;
     height: 100vh;
 }
+
 .selectServerSuperContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1.71rem;
 }
+
 .selectServerHeader {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -2775,6 +3057,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .selectServerContainer {
     display: grid;
     width: 122.43151rem;
@@ -2782,6 +3065,7 @@ html {
     gap: 1.71233rem;
     justify-items: start;
 }
+
 .selectServer {
     flex: 1 1 0;
     align-self: stretch;
@@ -2794,10 +3078,12 @@ html {
     align-items: end;
     border-radius: 10.2px;
     position: relative;
+
     &:hover .selectServerIcon {
         transform: scale(1.3);
     }
 }
+
 .selectServerContent {
     display: flex;
     width: 56.93493rem;
@@ -2807,6 +3093,7 @@ html {
     position: relative;
     z-index: 1;
 }
+
 .selectServerContentHeader {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -2814,6 +3101,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .selectServerContentText {
     text-overflow: ellipsis;
     font-size: $txt-2;
@@ -2821,6 +3109,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .selectServerShadow {
     position: absolute;
     bottom: 0;
@@ -2829,6 +3118,7 @@ html {
     height: 12.24315rem;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
 }
+
 .selectServerIconContainer {
     position: absolute;
     left: 50%;
@@ -2840,28 +3130,34 @@ html {
     align-items: center;
     aspect-ratio: 170/171;
 }
+
 .selectServerIcon {
     width: 14.55479rem;
     height: 14.64041rem;
     transition: 0.3s;
 }
+
 .serverStorePage {
     padding: 0 8.56rem;
     padding-top: 6.85rem;
     width: 100%;
     height: 100vh;
 }
+
 .serverStore {
     display: flex;
     gap: 1.71rem;
     position: relative;
 }
+
 .storeTagsActive {
     height: 14.27rem;
 }
+
 .storeFilterCheckboxCustom {
     border-radius: 100%;
 }
+
 .serverStoreContent {
     display: flex;
     width: 100%;
@@ -2877,14 +3173,17 @@ html {
     position: relative;
     overflow: hidden;
 }
+
 .serverInventorySettings {
     gap: 1.71rem;
     z-index: 3;
     position: relative;
 }
+
 .serverStoreImgWrapper {
     width: 100%;
 }
+
 .serverStoreBackBtn {
     display: flex;
     height: 3.59589rem;
@@ -2894,16 +3193,19 @@ html {
     gap: 0.85616rem;
     background: $frameBg-third;
     border-radius: 10.2px;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
 }
+
 .serverStoreBackIcon {
     width: 2.05479rem;
     height: 2.05479rem;
     aspect-ratio: 1/1;
     transform: scaleX(-1);
 }
+
 .serverStoreHeader {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -2911,13 +3213,16 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .serverStoreSortBtn {
     background: $frameBg-secondary;
 }
+
 .serverStoreSortBtnActive {
     background: #0c0808;
     border: $strokeDiv-light;
 }
+
 .storeItems {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -2929,10 +3234,12 @@ html {
     z-index: 2;
     padding-bottom: 1.71rem;
 }
+
 .storeItems::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .storeItem {
     position: relative;
     display: flex;
@@ -2946,17 +3253,20 @@ html {
     cursor: pointer;
     border-radius: 8.2px;
     background: $frameBg-third;
+
     &:hover {
         .storeItemImg {
             scale: 1.1;
         }
     }
 }
+
 .storeItemImg {
     width: 9.93rem;
     height: 9.93rem;
     transition: 0.3s;
 }
+
 .inventoryItemInfo {
     display: flex;
     flex-direction: column;
@@ -2964,6 +3274,7 @@ html {
     gap: 0.17123rem;
     align-self: stretch;
 }
+
 .storeItemName {
     text-overflow: ellipsis;
     font-size: $txt-1;
@@ -2971,6 +3282,7 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .storeItemPrice {
     color: $txt-secondary;
     font-size: $txt-1;
@@ -2978,6 +3290,7 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .storeItemPriceContainer {
     display: flex;
     justify-content: center;
@@ -2985,11 +3298,13 @@ html {
     gap: 0.59932rem;
     align-self: stretch;
 }
+
 .storeItemPriceIconContainer {
     position: relative;
     width: 1.36986rem;
     height: 1.36986rem;
 }
+
 .storeItemPriceIcon {
     position: absolute;
     inset: 0;
@@ -2998,6 +3313,7 @@ html {
     z-index: 2;
     filter: brightness(2);
 }
+
 .storeItemPriceIconBack {
     position: absolute;
     inset: 0;
@@ -3006,6 +3322,7 @@ html {
     filter: blur(7px);
     z-index: 1;
 }
+
 .storeRanks {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -3017,19 +3334,23 @@ html {
     z-index: 2;
     padding-bottom: 1.71rem;
 }
+
 .storeRanks::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .storeRank {
     min-width: 35.10274rem;
     height: 29.64rem;
     padding: 1.37rem;
 }
+
 .storeRankImg {
     width: auto;
     height: 21.25rem;
 }
+
 .storeRankName {
     font-family: "Buyan";
     text-overflow: ellipsis;
@@ -3038,6 +3359,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .storeRankBack {
     position: absolute;
     z-index: 1;
@@ -3054,10 +3376,12 @@ html {
     width: 100%;
     height: 100vh;
 }
+
 .profile {
     display: flex;
     gap: 1.71rem;
 }
+
 .profileNav {
     display: flex;
     width: 35.53082rem;
@@ -3071,6 +3395,7 @@ html {
     border-radius: 10.2px;
     position: relative;
 }
+
 .profileNavInfoContainer {
     display: flex;
     padding: 0 2.99658rem;
@@ -3080,23 +3405,27 @@ html {
     align-self: stretch;
     position: relative;
 }
+
 .profileNavInfo {
     display: flex;
     align-items: center;
     gap: 1.28425rem;
     align-self: stretch;
 }
+
 .profileImgContainer {
     width: 6.84932rem;
     height: 6.84932rem;
     border-radius: 100%;
     border: 1px solid #303030;
 }
+
 .profileImg {
     width: 100%;
     height: 100%;
     border-radius: 100%;
 }
+
 .profileNavContentContainer {
     display: flex;
     flex-direction: column;
@@ -3104,6 +3433,7 @@ html {
     align-items: flex-start;
     gap: 0.42808rem;
 }
+
 .profileNavContentName {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -3115,11 +3445,13 @@ html {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+
 .profileNavContent {
     display: flex;
     align-items: center;
     gap: 1.28425rem;
 }
+
 .profileId {
     color: $txt-secondary;
     font-size: $txt-2;
@@ -3127,6 +3459,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .profileNavInfoBorder {
     position: absolute;
     height: 1px;
@@ -3135,9 +3468,11 @@ html {
     bottom: 0;
     left: 3rem;
 }
+
 .profileDownBtnsBorder {
     top: 0;
 }
+
 .profileNavList {
     display: flex;
     flex-direction: column;
@@ -3145,6 +3480,7 @@ html {
     gap: 0.42808rem;
     align-self: stretch;
 }
+
 .profileNavListItem {
     display: flex;
     height: 4.62329rem;
@@ -3154,18 +3490,22 @@ html {
     align-self: stretch;
     color: $txt-secondary;
     transition: 0.3s;
+
     &:hover {
         color: white;
+
         & path {
             fill: white;
             transition: 0.3s;
         }
     }
 }
+
 .profileNavListItemActive {
     position: relative;
     background: linear-gradient(to right, rgba(237, 51, 92, 0.2), rgba(237, 51, 92, 0));
     color: white;
+
     &::after {
         content: "";
         position: absolute;
@@ -3178,9 +3518,11 @@ html {
         border-bottom-right-radius: 10px;
     }
 }
+
 .profileNavListItemActive path {
     fill: white;
 }
+
 .profileDownBtnsContainer {
     display: flex;
     padding: 0 2.99658rem;
@@ -3190,6 +3532,7 @@ html {
     align-self: stretch;
     position: relative;
 }
+
 .profileDownBtns {
     display: flex;
     flex-direction: column;
@@ -3198,6 +3541,7 @@ html {
     gap: 0.94178rem;
     align-self: stretch;
 }
+
 .profileDownVerificationBtn {
     display: flex;
     padding: 1.19863rem 1.28425rem;
@@ -3207,13 +3551,16 @@ html {
     align-self: stretch;
     border-radius: 10.2px;
     background: $frameBg-third;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
 }
+
 .profileDownLogOutBtn {
     background: transparent;
     color: #eb0e11;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
@@ -3232,6 +3579,7 @@ html {
     background: $frameBg-secondary;
     border-radius: 16.4px;
 }
+
 .profileHeader {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -3239,15 +3587,18 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .tradeLinkInfo {
     display: flex;
     align-items: flex-end;
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .resultsSearch.focusedTrade path {
     fill: white;
 }
+
 .tradeShowLinkBtn {
     display: flex;
     width: 26.88356rem;
@@ -3262,14 +3613,17 @@ html {
     font-style: normal;
     font-weight: 600;
     line-height: normal;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
 }
+
 .tradeLinkImgContainer {
     width: 54.45205rem;
     height: 27.91096rem;
 }
+
 .tradeLinkImg {
     width: 100%;
     height: 100%;
@@ -3290,10 +3644,12 @@ html {
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .notificationContainer::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .notifications {
     display: flex;
     flex-direction: column;
@@ -3301,6 +3657,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .notificationsType {
     display: flex;
     align-items: center;
@@ -3311,14 +3668,17 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .notificationsTypeUnreadLine {
     flex: 1 1 0;
     height: 1px;
     background: $icons-accent;
 }
+
 .typeOldLine {
     background: #312121;
 }
+
 .notificationMessageUnreadContainer {
     display: flex;
     padding: 2.56849rem;
@@ -3327,14 +3687,13 @@ html {
     align-self: stretch;
     position: relative;
     background:
-        linear-gradient(
-            270deg,
+        linear-gradient(270deg,
             var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
-            rgba(237, 51, 92, 0) 33.26%
-        ),
+            rgba(237, 51, 92, 0) 33.26%),
         $frameBg-third;
     border-radius: 10.2px;
 }
+
 .notificationMessageUnreadContainer::before {
     content: "";
     position: absolute;
@@ -3354,13 +3713,16 @@ html {
     pointer-events: none;
     z-index: 0;
 }
+
 .notificationMessageOldContainer {
     background: $frameBg-third;
 }
+
 .notificationMessageOldContainer::before {
     background: transparent;
     padding: 0px;
 }
+
 .notificationMessageContainer {
     display: flex;
     flex-direction: column;
@@ -3368,6 +3730,7 @@ html {
     gap: 0.85616rem;
     flex: 1 1 0;
 }
+
 .notificationMessageMiniContainer {
     display: flex;
     align-items: center;
@@ -3379,6 +3742,7 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .notificationMessageHeader {
     color: $txt-primary;
     font-size: $system-H4;
@@ -3387,6 +3751,7 @@ html {
     line-height: normal;
     flex: 1 1 0;
 }
+
 .notificationMessageText {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -3417,10 +3782,12 @@ html {
     scrollbar-width: none;
     margin-bottom: 20px;
 }
+
 .transactionContainer::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .transactionInfo {
     display: flex;
     padding: 0 1.71233rem;
@@ -3428,22 +3795,27 @@ html {
     gap: 1.71233rem;
     align-self: stretch;
 }
+
 .profileHeaderTransaction {
     flex: 1 1 0;
 }
+
 .transactionNavWrapper {
     height: 100%;
 }
+
 .transactionItem {
     background: linear-gradient(90deg, rgba(255, 120, 105, 0.2) 0%, rgba(255, 120, 105, 0) 23.52%);
     border-radius: 8.2px;
 }
+
 .transactionItemContainer {
     display: flex;
     align-items: center;
     gap: 1.28425rem;
     flex: 1 1 0;
 }
+
 .transactionItemContainer2 {
     font-size: $txt-2;
     color: $txt-secondary;
@@ -3451,6 +3823,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .transactionItemText {
     font-size: $txt-1;
     font-style: normal;
@@ -3458,11 +3831,13 @@ html {
     line-height: normal;
     flex: 1 1 0;
 }
+
 .transactionItemImgContainer {
     width: 3.308219rem;
     height: 3.08219rem;
     position: relative;
 }
+
 .transactionItemImg {
     position: absolute;
     width: 100%;
@@ -3470,6 +3845,7 @@ html {
     z-index: 2;
     filter: brightness(2);
 }
+
 .transactionItemImgBack {
     position: absolute;
     width: 100%;
@@ -3484,20 +3860,25 @@ html {
     width: 3.08219rem;
     height: 3.08219rem;
 }
+
 .purchaseItem {
     background: linear-gradient(90deg, rgba(255, 44, 94, 0.2) 0%, rgba(255, 44, 94, 0) 23.52%);
     border-radius: 8.2px;
 }
+
 .purchaseResultsStat {
     flex: 0 0 18.83562rem;
 }
+
 .purchaseGemImgContainer {
     width: 1.36986rem;
     height: 1.36986rem;
 }
+
 .purchaseItemContainer {
     gap: 0.85616rem;
 }
+
 .purchaseItemImg {
     filter: brightness(1);
 }
@@ -3516,6 +3897,7 @@ html {
     border-radius: 16.4px;
     overflow-y: auto;
 }
+
 .currentSession {
     padding-left: 3.68rem;
     font-size: $txt-1;
@@ -3523,31 +3905,30 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .sessionItem {
     border-bottom: 0;
     border-radius: 10.2px;
 }
+
 .sessionItemCurrent {
     position: relative;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 0.1) 0%,
-        rgba(237, 51, 92, 0.1) 50%,
-        rgba(255, 121, 151, 0.1) 100%
-    );
+    background: linear-gradient(90deg,
+            rgba(85, 21, 212, 0.1) 0%,
+            rgba(237, 51, 92, 0.1) 50%,
+            rgba(255, 121, 151, 0.1) 100%);
 }
+
 .sessionItemCurrent::before {
     content: "";
     position: absolute;
     inset: 0;
     padding: 1px;
     border-radius: 10px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
+    background: linear-gradient(90deg,
+            rgba(85, 21, 212, 1) 0%,
+            rgba(237, 51, 92, 1) 50%,
+            rgba(255, 121, 151, 1) 100%);
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -3560,6 +3941,7 @@ html {
     pointer-events: none;
     z-index: 0;
 }
+
 .sessionTerminateAllBtn {
     display: flex;
     padding: 1.19863rem 1.28425rem;
@@ -3574,10 +3956,12 @@ html {
     font-style: normal;
     font-weight: 600;
     line-height: normal;
+
     &:hover {
         background: mix(white, $frameBg-secondary, 13%);
     }
 }
+
 .sessionTerminateBtn {
     display: flex;
     padding: 1.19863rem 1.28425rem;
@@ -3586,10 +3970,12 @@ html {
     gap: 0.85616rem;
     border-radius: 10.2px;
     background: $frameBg-third;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
 }
+
 .sessionTerminateBtnEmpty {
     display: flex;
     padding: 1.19863rem 1.28425rem;
@@ -3599,9 +3985,11 @@ html {
     opacity: 0;
     pointer-events: none;
 }
+
 .sessionsResultsStatsNames {
     padding-right: 7rem;
 }
+
 .sessionItemContentDevice {
     display: flex;
     flex-direction: column;
@@ -3610,12 +3998,14 @@ html {
     gap: 0.42808rem;
     flex: 1 1 0;
 }
+
 .sessionItemDevice {
     font-size: $txt-1;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
 }
+
 .sessionItemIp {
     font-size: $txt-2;
     font-style: normal;
@@ -3623,6 +4013,7 @@ html {
     line-height: normal;
     color: $txt-secondary;
 }
+
 .sessionItemImgDevice {
     width: 2.05479rem;
     height: 2.05479rem;
@@ -3644,11 +4035,13 @@ html {
     background: $frameBg-secondary;
     border-radius: 16.4px;
 }
+
 .myBases {
     grid-template-columns: repeat(3, 1fr);
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .myBases::-webkit-scrollbar {
     width: 0px;
     background: transparent;
@@ -3665,19 +4058,24 @@ html {
     align-items: flex-start;
     gap: 1.28425rem;
 }
+
 .submissionStatusRejected {
     color: #eb0e11;
 }
+
 .submissionBtns {
     padding-left: 1.71233rem;
 }
+
 .submissionLink {
     pointer-events: all;
     opacity: 1;
+
     &:hover path {
         fill: $icons-accent;
     }
 }
+
 .submissionLinkHide {
     pointer-events: none;
     opacity: 0;
@@ -3694,25 +4092,22 @@ html {
     gap: 2.56849rem;
     position: relative;
     margin-bottom: 0.86rem;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 0.1) 0%,
-        rgba(237, 51, 92, 0.1) 50%,
-        rgba(255, 121, 151, 0.1) 100%
-    );
+    background: linear-gradient(90deg,
+            rgba(85, 21, 212, 0.1) 0%,
+            rgba(237, 51, 92, 0.1) 50%,
+            rgba(255, 121, 151, 0.1) 100%);
 }
+
 .subscriptionContainer::before {
     content: "";
     position: absolute;
     inset: 0;
     padding: 1px;
     border-radius: 10px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
+    background: linear-gradient(90deg,
+            rgba(85, 21, 212, 1) 0%,
+            rgba(237, 51, 92, 1) 50%,
+            rgba(255, 121, 151, 1) 100%);
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -3725,6 +4120,7 @@ html {
     pointer-events: none;
     z-index: 0;
 }
+
 .subscriptionMainContainer {
     display: flex;
     flex-direction: column;
@@ -3732,6 +4128,7 @@ html {
     gap: 1.28425rem;
     align-self: stretch;
 }
+
 .subscriptionMainHeaderContainer {
     display: flex;
     justify-content: center;
@@ -3739,6 +4136,7 @@ html {
     gap: 1.71233rem;
     align-self: stretch;
 }
+
 .subscriptionMainHeader {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -3750,6 +4148,7 @@ html {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
 .subscriptionMainText {
     width: 58.47603rem;
     font-size: $txt-1;
@@ -3758,6 +4157,7 @@ html {
     line-height: normal;
     text-align: center;
 }
+
 .subscriptionAdvantagesContainer {
     display: flex;
     padding-top: 5.13699rem;
@@ -3765,6 +4165,7 @@ html {
     gap: 1.28425rem;
     align-self: stretch;
 }
+
 .subscriptionAdvantageContainer {
     display: flex;
     padding: 2.05479rem;
@@ -3772,14 +4173,13 @@ html {
     align-items: flex-start;
     gap: 0.85616rem;
     flex: 1 1 0;
-    background: linear-gradient(
-        0deg,
-        rgba(237, 51, 92, 0) 0%,
-        var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%
-    );
+    background: linear-gradient(0deg,
+            rgba(237, 51, 92, 0) 0%,
+            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%);
     border-radius: 0 0 4.1px 4.1px;
     position: relative;
     height: 100%;
+
     &::after {
         content: "";
         position: absolute;
@@ -3792,6 +4192,7 @@ html {
         border-bottom-right-radius: 10px;
     }
 }
+
 .subscriptionAdvantage {
     display: flex;
     flex-direction: column;
@@ -3799,6 +4200,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .subscriptionAdvantageHeader {
     font-family: "Buyan";
     font-size: $system-H3;
@@ -3806,6 +4208,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .subscriptionAdvantageText {
     overflow: hidden;
     text-align: center;
@@ -3815,6 +4218,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .subscriptionIconShadow {
     width: 3.76712rem;
     height: 0.5137rem;
@@ -3826,6 +4230,7 @@ html {
     background: rgba(0, 0, 0, 0.4);
     border-radius: 100%;
 }
+
 .subscriptionAdvantageIcon {
     width: 5.65068rem;
     height: 5.65068rem;
@@ -3835,6 +4240,7 @@ html {
     top: -4.36644rem;
     z-index: 4;
 }
+
 .subscriptionConditionsContainer {
     display: flex;
     flex-direction: column;
@@ -3842,6 +4248,7 @@ html {
     gap: 1.71233rem;
     align-self: stretch;
 }
+
 .subscriptionConditionsHeader {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -3849,6 +4256,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .subscriptionConditionsMiniContainer {
     display: flex;
     flex-direction: column;
@@ -3856,12 +4264,14 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .subscriptionConditions {
     display: flex;
     align-items: flex-start;
     gap: 3.42466rem;
     align-self: stretch;
 }
+
 .subscriptionConditionContainer {
     display: flex;
     align-items: center;
@@ -3869,6 +4279,7 @@ html {
     flex: 1 1 0;
     height: 100%;
 }
+
 .subscriptionConditionNumber {
     width: 2.05479rem;
     font-family: "Buyan";
@@ -3878,6 +4289,7 @@ html {
     line-height: normal;
     color: $txt-secondary;
 }
+
 .subscriptionCondition {
     display: flex;
     padding: 1.36986rem;
@@ -3888,16 +4300,19 @@ html {
     border-radius: 16.4px;
     background: rgba(255, 255, 255, 0.1);
 }
+
 .subscriptionConditionDone {
     border-radius: 16.4px;
     border: 1px solid #35ff69;
     background: rgba(53, 255, 105, 0.1);
 }
+
 .subscriptionConditionIcon {
     width: 3.08219rem;
     height: 3.08219rem;
     aspect-ratio: 1/1;
 }
+
 .subscriptionConditionContent {
     display: flex;
     flex-direction: column;
@@ -3906,6 +4321,7 @@ html {
     gap: 0.17123rem;
     flex: 1 1 0;
 }
+
 .subscriptionConditionContentHeader {
     font-family: "Buyan";
     font-size: $system-H3;
@@ -3913,6 +4329,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .subscriptionConditionContentText {
     color: $txt-secondary;
     font-size: $txt-2;
@@ -3920,14 +4337,17 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .subscriptionConditionRightIcon {
     width: 2.05479rem;
     height: 2.05479rem;
     aspect-ratio: 1/1;
+
     &:hover path {
         fill: $icons-accent;
     }
 }
+
 .subscriptionConditionOneItem {
     width: calc(50% - 1.8rem);
     align-self: center;
@@ -3946,15 +4366,18 @@ html {
     border-radius: 16.4px 5.1px 5.1px 16.4px;
     background: $frameBg-secondary;
 }
+
 .creditsShopPage {
     padding: 0 8.56rem;
     padding-top: 6.85rem;
     width: 100%;
     height: 100vh;
 }
+
 .creditsHead {
     width: 100%;
 }
+
 .creditsContainer {
     display: flex;
     align-items: flex-start;
@@ -3962,6 +4385,7 @@ html {
     gap: 0.68493rem;
     flex-wrap: wrap;
 }
+
 .creditsItem {
     display: flex;
     min-width: 35.10274rem;
@@ -3972,12 +4396,14 @@ html {
     flex: 1 1 0;
     position: relative;
 }
+
 .creditsItemInfo {
     display: flex;
     flex-direction: column;
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .creditsItemMore {
     position: absolute;
     top: 1.54rem;
@@ -3989,6 +4415,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .creditsItemPrice {
     color: white;
 }
@@ -4008,12 +4435,14 @@ html {
     opacity: 0;
     pointer-events: none;
 }
+
 .popupContainerActive {
     transform: translateY(0px);
     transition: 0.3s;
     opacity: 1;
     pointer-events: all;
 }
+
 .publishPopup {
     display: flex;
     width: 47.94521rem;
@@ -4030,6 +4459,7 @@ html {
     z-index: 12;
     border-radius: 12.2px;
 }
+
 .publishAddImg {
     display: flex;
     padding: 3.42466rem 1.36986rem;
@@ -4043,10 +4473,12 @@ html {
     border-radius: 8.2px;
     cursor: pointer;
     transition: 0.3s;
+
     &:hover {
         border: 1px dashed #523b3b;
     }
 }
+
 .publishAddImgContent {
     display: flex;
     flex-direction: column;
@@ -4054,12 +4486,14 @@ html {
     gap: 0.42808rem;
     align-self: stretch;
 }
+
 .publishAddImgContentHeader {
     font-size: $system-H4;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
 }
+
 .publishAddImgContentText {
     color: #646464;
     font-size: $txt-2;
@@ -4067,11 +4501,13 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .publishPopupClose {
     position: absolute;
     right: 1.71233rem;
     top: 1.71233rem;
 }
+
 .publishInputContainer {
     display: flex;
     flex-direction: column;
@@ -4083,9 +4519,11 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .publishInput {
     width: 100%;
 }
+
 .publishInput2 {
     width: 100%;
     height: 7.02rem;
@@ -4093,10 +4531,12 @@ html {
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .publishInput2::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .publishSelectTags {
     display: flex;
     flex-direction: column;
@@ -4108,9 +4548,11 @@ html {
     line-height: normal;
     align-self: stretch;
 }
+
 .publishTags {
     gap: 0.59932rem;
 }
+
 .publishTag {
     display: flex;
     padding: 0.34247rem 0.42808rem;
@@ -4124,17 +4566,21 @@ html {
     color: $txt-secondary;
     transition: 0.3s;
     cursor: pointer;
+
     &:hover {
         background: mix(white, $frameBg-third, 13%);
     }
 }
+
 .publishTagActive {
     background: $icons-accent;
     color: white;
+
     &:hover {
         background: $icons-accent;
     }
 }
+
 .publishBtn {
     display: flex;
     width: 19.17808rem;
@@ -4143,11 +4589,13 @@ html {
     align-items: center;
     gap: 0.85616rem;
 }
+
 .publishPreviewImg {
     width: 100px;
     height: 100px;
     object-fit: cover;
 }
+
 ///////////////////////
 
 .confirmPopup {
@@ -4171,12 +4619,14 @@ html {
     left: 50%;
     z-index: 12;
 }
+
 .confirmPopupBtns {
     display: flex;
     align-items: flex-start;
     gap: 1.0274rem;
     align-self: stretch;
 }
+
 .confirmPopupBtn {
     display: flex;
     font-family: "Funnel Display";
@@ -4192,19 +4642,23 @@ html {
     line-height: normal;
     color: #eb0e11;
     background: $frameBg-secondary;
+
     &:hover {
         &:hover {
             background: mix(white, $frameBg-secondary, 13%);
         }
     }
 }
+
 .confirmPopupBtnIcon {
     width: 2rem;
     height: 2rem;
 }
+
 .confirmPopupBtnIcon path {
     fill: #989795;
 }
+
 .confirmPopupBtnText {
     color: $txt-secondary;
 }
@@ -4241,6 +4695,7 @@ html {
     left: 50%;
     z-index: 12;
 }
+
 .verifiedPopupContainer {
     display: flex;
     flex-direction: column;
@@ -4248,6 +4703,7 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .verifiedConditionContainer {
     width: 100%;
 }
@@ -4274,10 +4730,12 @@ html {
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .applicationPopup::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .applicationPopupInfo {
     display: flex;
     flex-direction: column;
@@ -4285,6 +4743,7 @@ html {
     gap: 0.42808rem;
     align-self: stretch;
 }
+
 .applicationPopupInfoHeader {
     font-family: "Buyan";
     font-size: $system-H1;
@@ -4292,6 +4751,7 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .applicationPopupInfoText {
     color: #eb0e11;
     font-size: $txt-2;
@@ -4299,6 +4759,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .applicationPopupContent {
     display: flex;
     flex-direction: column;
@@ -4306,12 +4767,14 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .applicationPopupContentHeader {
     font-size: $system-H4;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
 }
+
 .applicationPopupContentText {
     color: $txt-secondary;
     font-size: $txt-2;
@@ -4319,6 +4782,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .applicationPopupBtn {
     @include gradientHover($mainGradient, $mainGradient-hover);
 
@@ -4353,6 +4817,7 @@ html {
     left: 50%;
     z-index: 12;
 }
+
 .jobApplicationPopupInfoText {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -4367,9 +4832,11 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .jobApplicationPopupSelect {
     width: 100%;
 }
+
 .jobApplicationPopupSelectText {
     flex: 1 1 0;
     text-align: start;
@@ -4397,21 +4864,25 @@ html {
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .staffApplicationPopup::-webkit-scrollbar {
     width: 0px;
     background: transparent;
 }
+
 .staffApplicationPopupContent {
     display: flex;
     align-items: flex-end;
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .staffApplicationPopupSelect {
     height: 11rem;
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .staffApplicationPopupSelect::-webkit-scrollbar {
     width: 0px;
     background: transparent;
@@ -4438,6 +4909,7 @@ html {
     overflow-y: auto;
     scrollbar-width: none;
 }
+
 .buyPopupInfoContainer {
     display: flex;
     flex-direction: column;
@@ -4445,12 +4917,14 @@ html {
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .buyPopupInfoContainerHeader {
     font-size: $system-H4;
     font-style: normal;
     font-weight: 500;
     line-height: normal;
 }
+
 .buyPopupInfoContainerText {
     color: $txt-secondary;
     font-size: $txt-2;
@@ -4458,6 +4932,7 @@ html {
     font-weight: 400;
     line-height: normal;
 }
+
 .buyPopupInfo {
     display: flex;
     flex-direction: column;
@@ -4465,6 +4940,7 @@ html {
     gap: 0.42808rem;
     align-self: stretch;
 }
+
 .buyPopupServer {
     height: 8.73288rem;
     align-self: stretch;
@@ -4475,13 +4951,16 @@ html {
     position: relative;
     overflow: hidden;
 }
+
 .buyPopupServerImgWrapper {
     width: 100%;
     height: 100%;
 }
+
 .buyPopupGradient {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
 }
+
 .buyPopupServerText {
     font-family: "Buyan";
     font-size: $system-H2;
@@ -4491,6 +4970,7 @@ html {
     z-index: 2;
     position: relative;
 }
+
 .buyPopupSelect {
     display: flex;
     padding: 1.36986rem;
@@ -4503,9 +4983,11 @@ html {
     cursor: pointer;
     width: 100%;
 }
+
 .buyPopupCheckbox {
     height: auto;
 }
+
 .buyPopupBtn {
     @include gradientHover($mainGradient, $mainGradient-hover);
 
@@ -4532,25 +5014,22 @@ html {
     border-radius: 6.4px;
     position: relative;
     color: $txt-secondary;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 0.1) 0%,
-        rgba(237, 51, 92, 0.1) 50%,
-        rgba(255, 121, 151, 0.1) 100%
-    );
+    background: linear-gradient(90deg,
+            rgba(85, 21, 212, 0.1) 0%,
+            rgba(237, 51, 92, 0.1) 50%,
+            rgba(255, 121, 151, 0.1) 100%);
 }
+
 .profilePrime::before {
     content: "";
     position: absolute;
     inset: 0;
     padding: 1px;
     border-radius: 6.4px;
-    background: linear-gradient(
-        90deg,
-        rgba(85, 21, 212, 1) 0%,
-        rgba(237, 51, 92, 1) 50%,
-        rgba(255, 121, 151, 1) 100%
-    );
+    background: linear-gradient(90deg,
+            rgba(85, 21, 212, 1) 0%,
+            rgba(237, 51, 92, 1) 50%,
+            rgba(255, 121, 151, 1) 100%);
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -4563,17 +5042,20 @@ html {
     pointer-events: none;
     z-index: 0;
 }
+
 .profileDropdown {
     right: -2.5rem;
     left: auto;
     width: 19.7774rem;
     transform: translateX(0%);
 }
+
 .profileDropdownContainer {
     width: 3.76rem;
     height: 3.76rem;
     color: white;
 }
+
 .profileDropdownBtnLogout {
     display: flex;
     align-items: center;
@@ -4586,6 +5068,7 @@ html {
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+
     &:hover {
         background: $frameBg-third;
         border-bottom: $strokeDiv-light;
@@ -4600,22 +5083,27 @@ html {
     transition: 0.3s;
     transform-origin: 50% 50%;
 }
+
 .iconSize20x20 {
     width: 1.667rem;
     height: 1.667rem;
 }
+
 .logoRustRiseSize {
     width: 12.5rem;
     height: 2.75rem;
 }
+
 .primeLogoHeader {
     width: 0.67rem;
     height: 0.83rem;
 }
+
 .publishAddImgIcon {
     width: 4rem;
     height: 4rem;
 }
+
 .publishAddImgMobileIcon {
     width: 48px;
     height: 48px;
@@ -4626,29 +5114,36 @@ html {
 .headerContentLeftMobile {
     display: none;
 }
+
 .settingsBtnMobile {
     display: none;
 }
+
 .iconSize21x21 {
     width: 1.75rem;
     height: 1.75rem;
 }
+
 .tradeFilterContainerMobile {
     display: none;
 }
+
 .iconSize10x8 {
     width: 0.833rem;
     height: 0.667rem;
 }
+
 .tradeFiltersContainer {
     display: flex;
     align-items: center;
     gap: 0.85616rem;
     align-self: stretch;
 }
+
 .tradeTagsActiveCategoriesPc {
     height: 16rem;
 }
+
 .transactionItemContainerSlice {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -4658,10 +5153,12 @@ html {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
 .iconSize28x34 {
     width: 2.333rem;
     height: 2.833rem;
 }
+
 .subscriptionConditionIcon {
     width: 3rem;
     height: 3rem;
@@ -4677,10 +5174,12 @@ html {
     cursor: pointer;
     background: transparent;
 }
+
 .baseCopyIconContainer {
     width: 1.71233rem;
     height: 1.71233rem;
 }
+
 .baseCopyIcon {
     position: absolute;
     transition: 0.5s;
@@ -4692,52 +5191,64 @@ html {
     background: #202020;
     border-radius: 10.2px;
 }
+
 .tradeItemSkeleton {
     border-radius: 6px;
     height: 13.78rem;
     padding: 1.11301rem;
     border-radius: 8.2px;
 }
+
 .tradeImgSkeleton {
     height: 3.76rem;
     width: 3.76rem;
 }
+
 .resultBaseSkeleton {
     min-width: 25.68493rem;
     height: 28rem;
 }
+
 .sliderBaseSkeleton {
     width: 72.7rem;
     height: 9.67466rem;
 }
+
 .baseReviewSkeleton {
     width: 100%;
     height: 8rem;
 }
+
 .baseInfoContainerSkeleton {
     height: 65.6rem;
     width: 100%;
 }
+
 .baseSimilarSkeleton {
     height: 28rem;
     flex: 1 1 0;
 }
+
 .notificationsSkeleton {
     width: 100%;
     height: 26.5rem;
 }
+
 .transactionSkeleton {
     width: 100%;
     height: 4.74rem;
 }
+
 .transactionMobileSkeleton {
     width: 100%;
     height: 221px;
 }
+
 .headerCreditsSkeleton {
     width: 2.4rem;
     height: 1.5rem;
 }
+
 .creditsItemSkeleton {
     flex: 1 1 35.10274rem;
     min-width: 35.10274rem;
@@ -4755,6 +5266,7 @@ html {
     z-index: 11;
     transform: translateY(120vh);
 }
+
 .footer {
     width: 100%;
     height: 25rem;
@@ -4763,12 +5275,14 @@ html {
     border-top-right-radius: 16px;
     position: relative;
 }
+
 .footerContent {
     height: 100%;
     display: flex;
     gap: 7rem;
     padding: 3.42rem 5.833rem;
 }
+
 .subtractLeftFooter {
     position: absolute;
     transform: translateX(-100%) scaleY(-1);
@@ -4789,10 +5303,12 @@ html {
     flex-direction: column;
     gap: 1.83rem;
 }
+
 .logoFooter {
     width: 38.18rem;
     height: 8.44rem;
 }
+
 .footerInfo {
     display: flex;
     align-items: center;
@@ -4801,16 +5317,19 @@ html {
     font-weight: 500;
     line-height: normal;
 }
+
 .footerInfoText {
     color: $txt-secondary;
     font-size: $txt-1;
     font-weight: 500;
     line-height: normal;
 }
+
 .footerLinksContainer {
     display: flex;
     gap: 1.71rem;
 }
+
 .footerLinksHeader {
     color: white;
     font-family: "Buyan";
@@ -4819,15 +5338,18 @@ html {
     font-weight: 700;
     line-height: normal;
 }
+
 .footerLinksHeaderHide {
     opacity: 0;
 }
+
 .footerLinks {
     display: flex;
     flex-direction: column;
     gap: 1.28rem;
     width: 19rem;
 }
+
 .footerLink {
     color: $txt-secondary;
     font-size: $txt-1;
@@ -4836,78 +5358,98 @@ html {
     line-height: normal;
     transition: 0.3s;
     text-align: start;
+
     &:hover {
         color: white;
     }
 }
 
 @keyframes pulse {
+
     0%,
     100% {
         opacity: 1;
     }
+
     50% {
         opacity: 0.5;
     }
 }
+
 .animatePulse {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
 @media (min-width: 2559px) {
     .mainBack-tower {
         left: -40vw;
         top: -32vh;
     }
+
     .mainCards {
         left: 13.7vw;
     }
+
     .landingServersContainer {
         max-width: 1920px;
         left: 50%;
         transform: translateX(-50%);
     }
+
     .landingServersImg {
         right: -7.5vw;
         z-index: 2;
         top: 0vh;
         transform: scale(1.1);
     }
+
     .landingServersBackImg1 {
         left: -115vw;
     }
+
     .landingServersBackImg2 {
         right: -115vw;
     }
+
     .pteMainContainer {
         left: -3vw;
     }
+
     .pteWordsContainer {
         left: -10vw;
     }
+
     .landingReviewsContainer {
         max-width: 1920px;
         left: 320px;
     }
+
     .mainDownBackDoor {
         left: 6vw;
     }
+
     .mainDownBackMan {
         left: 16vw;
     }
+
     .mainDownBackLogoImg {
         top: 85%;
     }
+
     .mainDownContent {
         right: 320px;
     }
+
     .mainBack-smoke-1 {
         left: 40%;
         top: -40vh;
     }
+
     .mainBack-smoke-2 {
         top: -10vh;
         left: 75%;
     }
+
     .mainBack-rocket-1 {
         left: 0vw;
     }
@@ -4917,114 +5459,144 @@ html {
     .resultsBaseContainer {
         grid-template-columns: repeat(3, 1fr);
     }
+
     .headerContent {
         padding: 0 1.78rem;
     }
+
     .footerContent {
         padding: 3.42rem 1.78rem;
     }
+
     .headerContentLeft {
         gap: 24px;
     }
+
     .nav {
         padding-right: 4px;
     }
+
     .navBtn {
         padding: 0 1rem;
     }
+
     .baseBrowserContainer {
         padding: 4.28rem;
     }
+
     .resultsBrowserContainer {
         top: 3.3rem;
     }
+
     .basePage {
         padding: 4.28rem;
         padding-top: 7.71rem;
     }
-    .basesSimilarContainer > :nth-child(5) {
+
+    .basesSimilarContainer> :nth-child(5) {
         display: none;
     }
+
     .baseName {
         font-size: $system-H2;
     }
+
     .storePage {
         padding: 0 4.28rem;
         padding-top: 8.56rem;
     }
+
     .storeItems {
         grid-template-columns: repeat(5, 1fr);
     }
+
     .storeRanks {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .serverStoreHeader {
         font-size: $system-H2;
     }
+
     .serverStorePage {
         padding: 0 4.28rem;
         padding-top: 6.85rem;
     }
+
     .profilePage {
         padding: 0 4.28rem;
         padding-top: 6.85rem;
     }
+
     .tradePage {
         padding: 0 4.28rem;
         padding-top: 6.85rem;
     }
+
     .inventoryItems {
         grid-template-columns: repeat(4, 1fr);
     }
+
     .tradeInventoryInfoHeader {
         font-size: $system-H3;
     }
+
     .creditsShopPage {
         padding: 0 4.28rem;
         padding-top: 6.85rem;
     }
+
     .mainSlogan {
         font-size: 31rem;
     }
+
     .pteMainContainer {
         transform: scale(0.9) translateY(25%);
         left: -30vw;
         top: -50vh;
     }
+
     .pteWordsContainer {
         top: 30vh;
         left: -47vw;
         transform: scale(0.9);
     }
+
     .mainDownBackDoor {
         transform: scale(0.9) translateY(50%) translateX(5vw);
         left: -11vw;
         bottom: -45vh;
     }
+
     .mainDownBackMan {
         transform: rotate(-2.982deg) scale(0.9) translateY(60%) translateX(10vw);
         left: 2vw;
         bottom: -42.5vh;
     }
+
     .mainDownContent {
         right: 10rem;
     }
+
     .landingServersImg {
         right: -20vw;
         z-index: 2;
         top: -22.5vh;
         transform: scale(1);
     }
+
     .mainCardTradeChoices {
         height: 29.75rem !important;
         overflow: hidden;
     }
 }
+
 @media (max-width: 1700px) {
     .mainBack-tower {
         left: -115vw;
     }
 }
+
 @media (max-width: 850px) {
     .header {
         display: flex;
@@ -5033,27 +5605,34 @@ html {
         justify-content: space-between;
         align-items: center;
     }
+
     .headerContainer {
         padding: 0;
     }
+
     .headerContent {
         justify-content: space-between;
         width: 100%;
         padding: 0;
     }
+
     .headerContentLeft {
         position: relative;
     }
+
     .logo {
         display: none;
     }
+
     .logoMobileIcon {
         width: 28px;
         height: 33.358px;
     }
+
     .subtractLeft {
         display: none;
     }
+
     .nav {
         position: absolute;
         flex-direction: column;
@@ -5067,6 +5646,7 @@ html {
         border-bottom-left-radius: 16px;
         border-bottom-right-radius: 16px;
     }
+
     .navBtn {
         width: 100%;
         display: flex;
@@ -5081,12 +5661,11 @@ html {
 
     .navBtnActiveHeader {
         position: relative;
-        background: linear-gradient(
-            270deg,
-            rgba(237, 51, 92, 0) 0%,
-            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%
-        );
+        background: linear-gradient(270deg,
+                rgba(237, 51, 92, 0) 0%,
+                var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%);
         color: white;
+
         &::after {
             content: "";
             position: absolute;
@@ -5100,21 +5679,26 @@ html {
             z-index: 1;
         }
     }
+
     .headerBr {
         border-radius: 0px;
     }
+
     .navWrapperHeader {
         width: 100%;
         display: flex;
         height: 54px;
     }
+
     .navBtnContentMobile {
         display: flex;
         gap: 10px;
     }
+
     .navBtnSpace {
         justify-content: space-between;
     }
+
     .navDropDownMobile {
         display: flex;
         width: 100%;
@@ -5124,6 +5708,7 @@ html {
         gap: 15px;
         overflow-y: auto;
     }
+
     .navDropdownBtnMobile {
         color: $txt-secondary;
         font-size: $txt-2-px;
@@ -5132,6 +5717,7 @@ html {
         line-height: normal;
         align-self: stretch;
         text-align: start;
+
         &:hover {
             color: white;
         }
@@ -5140,18 +5726,22 @@ html {
     .subtractRight {
         display: none;
     }
+
     .logoMobileIcon {
         display: block;
     }
+
     .baseIconSize {
         width: 24px;
         height: 24px;
     }
+
     .headerContentLeftMobile {
         display: flex;
         align-items: center;
         gap: 12px;
     }
+
     .logIn {
         display: flex;
         width: 144px;
@@ -5162,53 +5752,66 @@ html {
         gap: 10px;
         margin: 0;
     }
+
     .logInText {
         font-size: $system-btn-px;
     }
+
     .profileInfoContainer {
         gap: 18px;
     }
+
     .profileInfo {
         gap: 6px;
         font-size: $system-btn-px;
     }
+
     .profileInfoImgContainer {
         width: 44px;
         height: 44px;
     }
+
     .profileDropdownContainer {
         width: 44px;
         height: 44px;
     }
+
     .profileInfo2 {
         gap: 13px;
     }
+
     .primeLogoHeader {
         width: 8px;
         height: 10px;
     }
+
     .profileInfoCreditImgContainer {
         width: 20px;
         height: 20px;
     }
+
     .profileInfoCreditImg {
         width: 20px;
         height: 20px;
     }
+
     .profileInfoCreditImgBack {
         width: 20px;
         height: 20px;
     }
+
     .profileDropdown {
         width: 231px;
         right: -16px;
     }
+
     .profileDropdownBtn {
         width: 231px;
         padding: 12px 15px;
         gap: 12px;
         font-size: $txt-2-px;
     }
+
     .profileDropdownBtnLogout {
         width: 231px;
         padding: 12px 15px;
@@ -5222,18 +5825,22 @@ html {
         padding: 84px 16px 0px;
         position: fixed;
     }
+
     .mainHeader {
         font-size: $system-H1-mobile-px;
     }
+
     .mainText {
         font-size: $system-H3-px;
         margin-top: 20px;
     }
+
     .mainLinks {
         gap: 10px;
         margin-top: 50px;
         height: 62px;
     }
+
     .mainLinksBtn {
         height: 100%;
         width: 100%;
@@ -5241,27 +5848,32 @@ html {
         justify-content: center;
         gap: 10px;
     }
+
     .mainLink {
         padding: 0 20px;
     }
+
     .mainBack-tower {
         width: 2667px;
         height: 2741.68px;
         top: -19vh;
         left: -80vw;
     }
+
     .mainBack-rocket-1 {
         height: 350px;
         width: 400px;
         top: 5vh;
         left: -31vw;
     }
+
     .mainBack-rocket-2 {
         height: 677px;
         width: 677px;
         top: 35vh;
         right: -45vw;
     }
+
     .mainBack-rocket-3 {
         height: 125px;
         width: 125px;
@@ -5269,55 +5881,65 @@ html {
         right: -17vw;
         z-index: 4;
     }
+
     .mainBack-bird-1 {
         height: 43.59px;
         width: 85.72px;
         top: 9vh;
         left: -20vw;
     }
+
     .mainBack-bird-2 {
         height: 167.21px;
         width: 162.02px;
         bottom: 40vh;
         left: -15vw;
     }
+
     .mainBack-bird-3 {
         height: 85.67px;
         width: 102.57px;
         top: 10vh;
         right: -7vw;
     }
+
     .mainBack-fire {
         width: 938px;
         height: 212px;
     }
+
     .mainBack-smoke-1 {
         width: 1175.52px;
         height: 594.23px;
         top: -30vh;
         left: -70vw;
     }
+
     .mainBack-smoke-2 {
         width: 1213px;
         height: 444px;
         top: -10vh;
         left: -50vw;
     }
+
     .mainCards {
         gap: 12px;
         height: 520px;
         width: 384vw;
         padding: 0 16px;
     }
+
     .mainCardCredit {
         width: 128.21px;
         height: 101.86px;
         left: 110vw;
         top: 27vh;
     }
+
     .landingServersContainer {
         top: 130%;
     }
+
     .landingServersImg {
         width: 812px;
         height: 812px;
@@ -5325,6 +5947,7 @@ html {
         z-index: 2;
         top: -50vh;
     }
+
     .landingServersText {
         gap: 8px;
         position: absolute;
@@ -5336,16 +5959,18 @@ html {
         flex-wrap: wrap;
     }
 
-    .landingServersText > span {
+    .landingServersText>span {
         white-space: nowrap;
     }
 
-    .landingServersText > span:nth-child(3) {
+    .landingServersText>span:nth-child(3) {
         flex-basis: 100%;
     }
+
     .landingServersBigCardName {
         font-size: $system-H4-px;
     }
+
     .landingServersBigCard {
         padding: 0 16px;
         width: 100%;
@@ -5353,6 +5978,7 @@ html {
         bottom: auto;
         top: 84px;
     }
+
     .landingServersBigCard2 {
         padding: 0 16px;
         width: 100%;
@@ -5360,19 +5986,24 @@ html {
         bottom: auto;
         top: 84px;
     }
+
     .landingServersBigCardContentText {
         font-size: $txt-1-px;
     }
+
     .landingServersBigCardContent {
         padding: 24px;
     }
+
     .landingServersBigCardContentImgContainer {
         padding: 65px 0;
     }
+
     .landingServersBigCardContentImg {
         width: 70px;
         height: 70px;
     }
+
     .landingServersSmallCardContainer {
         padding: 0 16px;
         width: 100%;
@@ -5382,6 +6013,7 @@ html {
         z-index: 4;
         position: relative;
     }
+
     .landingServersSmallCardContainer2 {
         padding: 0 16px;
         width: 100%;
@@ -5391,116 +6023,139 @@ html {
         z-index: 4;
         position: relative;
     }
+
     .landingServersSmallCard {
         width: 100%;
         z-index: 4;
         position: relative;
         gap: 16px;
     }
+
     .landingServersSmallCard1 {
         left: 0;
         top: 30vh;
     }
+
     .landingServersSmallCard2 {
         right: 0;
         top: 50vh;
     }
+
     .landingServersSmallCard3 {
         left: 0;
         top: 50vh;
     }
+
     .landingServersSmallCard4 {
         right: 0;
         top: 30vh;
     }
+
     .landingServersSmallCardName {
         font-size: $txt-2-px;
     }
+
     .landingServersBackImg1 {
         width: 100vw;
         height: 292.9px;
         bottom: 150vh;
     }
+
     .landingServersBackImg2 {
         width: 100vw;
         height: 292.9px;
         top: -150vh;
     }
+
     .pteContainer {
         transform: translateY(150%);
     }
+
     .pteMainCredit1Img {
         width: 92.44px;
         height: 73.44px;
         left: 57.5%;
         bottom: -25%;
     }
+
     .pteMainCredit2Img {
         width: 95.77px;
         height: 98.07px;
         left: 55%;
         top: 79.5%;
     }
+
     .pteMainCredit3Img {
         width: 52.62px;
         height: 41.81px;
         left: 82.5%;
         bottom: -30%;
     }
+
     .pteMainCredit4Img {
         width: 52.62px;
         height: 41.81px;
         right: -27%;
         bottom: -28%;
     }
+
     .pteMainCredit5Img {
         width: 52.62px;
         height: 41.81px;
         right: -28%;
         top: 64%;
     }
+
     .pteMainCredit6Img {
         width: 88.19px;
         height: 81.95px;
         right: -47.5%;
         bottom: -35%;
     }
+
     .pteMainDollar1Img {
         width: 72.79px;
         height: 73.8px;
         left: 75%;
         bottom: -42.5%;
     }
+
     .pteMainDollar2Img {
         width: 51.08px;
         height: 61.11px;
         left: 90%;
         top: 90%;
     }
+
     .pteMainDollar3Img {
         width: 65.52px;
         height: 68.99px;
         right: -40%;
         top: 65%;
     }
+
     .pteMainImg {
         width: 762px;
         height: 810px;
     }
+
     .pteWordsImg {
         width: 3715px;
         height: 186px;
     }
+
     .pteWordsContainer {
         top: -2vh;
         left: 50%;
         transform: scale(1) translateX(-50%);
     }
+
     .pteMainContainer {
         left: 0vw;
         top: -70vh;
         transform: scale(1) translateY(25%);
     }
+
     .pteMainDollar1Img,
     .pteMainDollar2Img,
     .pteMainDollar3Img,
@@ -5512,11 +6167,13 @@ html {
     .pteMainCredit6Img {
         display: none;
     }
+
     .pteWords {
         font-size: $system-H4-2-px;
         width: 90vw;
         margin-top: 8px;
     }
+
     .pteLogIn {
         width: 221px;
         height: 52px;
@@ -5524,9 +6181,11 @@ html {
         font-size: $txt-3-px;
         transition: 0s !important;
     }
+
     .pteDollar1Img {
         display: none;
     }
+
     .pteDollar2Img {
         display: none;
     }
@@ -5534,55 +6193,70 @@ html {
     .landingReviewsColumn1 {
         display: none;
     }
+
     .landingReviewsColumn2 {
         padding-top: 221px;
         gap: 10px;
     }
+
     .landingReviewsColumn3 {
         display: none;
     }
+
     .landingReviewsInteractText {
         font-size: $system-H3-px;
     }
+
     .landingReviewsInteractRate {
         font-size: $system-H1-mobile-px;
     }
+
     .landingReviewsInteract {
         width: 100%;
         gap: 20px;
         margin: 0;
     }
+
     .landingReviewsInteractBtn {
         width: 221px;
         height: 52px;
     }
+
     .landingReviewsInteractBtnText {
         font-size: $txt-3-px;
     }
+
     .landingReviewUp {
         gap: 10px;
     }
+
     .landingReview {
         padding: 16px;
         height: auto;
         gap: 50px;
     }
+
     .landingReviewStars {
         gap: 5px;
     }
+
     .landingReviewName {
         font-size: $system-H1-2-px;
     }
+
     .landingReviewBack {
         width: 80%;
         height: 60%;
     }
+
     .landingReviewDate {
         font-size: 12px;
     }
+
     .landingBaseReview {
         gap: 20px !important;
     }
+
     .landingReviewsContainer {
         padding: 0 16px !important;
         transform: translateY(50%);
@@ -5592,6 +6266,7 @@ html {
         top: 94px;
         left: 16px;
     }
+
     .mainDownBackMan {
         width: 388.55px;
         height: 521.03px;
@@ -5599,6 +6274,7 @@ html {
         left: 2vw;
         bottom: -40vh;
     }
+
     .mainDownBackDoor {
         width: 370px !important;
         height: 501.02px !important;
@@ -5606,6 +6282,7 @@ html {
         left: -25vw;
         bottom: -40vh;
     }
+
     .mainDownBackSmoke1 {
         width: 1070px !important;
         height: 655px !important;
@@ -5613,12 +6290,14 @@ html {
         bottom: -60vh !important;
         left: -95% !important;
     }
+
     .mainDownBackSmoke2 {
         width: 180.12px;
         height: 319.59px;
         bottom: -5vh;
         left: 10vw;
     }
+
     .mainDownBackSmoke3 {
         width: 180.12px;
         height: 319.59px;
@@ -5626,6 +6305,7 @@ html {
         right: -5vw;
         transform: rotate(90deg) !important;
     }
+
     .mainDownBackLogoImg {
         width: 972px;
         height: 972px;
@@ -5633,9 +6313,11 @@ html {
         top: 102%;
         transform: translateX(-50%) translateY(0);
     }
+
     .mainDown {
         transform: translateY(30vh);
     }
+
     .mainDownBackground {
         bottom: 20vh;
     }
@@ -5643,55 +6325,69 @@ html {
     .footerContainer {
         padding: 0;
     }
+
     .footer {
         height: 690px;
         width: 100%;
     }
+
     .footerContent {
         padding: 20px 16px;
         gap: 33px;
         width: 100%;
         flex-direction: column;
     }
+
     .subtractLeftFooter {
         display: none;
     }
+
     .subtractRightFooter {
         display: none;
     }
+
     .logoFooter {
         width: 100%;
         height: auto;
     }
+
     .footerInfoContainer {
         gap: 20px;
     }
+
     .footerInfo {
         justify-content: space-between;
         font-size: $system-H4-2-px;
     }
+
     .footerInfoText {
         font-size: $txt-2-px;
     }
+
     .footerLinksContainer {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: clamp(16px, 4vw, 40px);
         row-gap: 40px;
     }
+
     .footerLinks {
         width: 100%;
         gap: 15px;
     }
+
     .footerLinksHeader {
         font-size: $system-H3-2-px;
     }
+
     .footerLink {
         font-size: $txt-2-px;
     }
+
     .gsapSpace {
         height: 4500px;
     }
+
     .headerContainer {
         z-index: 12;
     }
@@ -5701,16 +6397,20 @@ html {
     .baseBrowserContainer {
         padding: 84px 0px 0px;
     }
+
     .filterBrowserContainer {
         display: none;
     }
+
     .resultsBrowserContainer {
         margin-left: 0;
     }
+
     .resultsBrowserHeader {
         font-size: $system-H1-2-px;
         padding: 0 16px;
     }
+
     .resultsSettings {
         display: flex;
         flex-direction: column;
@@ -5718,6 +6418,7 @@ html {
         gap: 10px;
         align-self: stretch;
     }
+
     .resultPublish {
         display: flex;
         height: 46px;
@@ -5728,6 +6429,7 @@ html {
         gap: 10px;
         font-size: $system-btn-px;
     }
+
     .resultsSearch {
         display: flex;
         padding: 12px;
@@ -5736,16 +6438,20 @@ html {
         align-self: stretch;
         width: 100%;
     }
+
     .resultsSearchInput {
         font-size: $txt-3-px;
     }
+
     .resultSearchClear {
         width: 20px;
         height: 20px;
     }
+
     .resultsInteract {
         width: 100%;
     }
+
     .resultsSettingsTypeBtn {
         display: flex;
         height: 46px;
@@ -5755,28 +6461,34 @@ html {
         font-size: $txt-3-px;
         flex-shrink: 0;
     }
+
     .favoriteIcon {
         width: 24px;
         height: 24px;
     }
+
     .resultsSettingsFavorite {
         height: 46px;
         padding: 14px 15px;
         gap: 10px;
     }
+
     .settingsBtnMobile {
         display: flex;
     }
+
     .resultsPick {
         display: flex;
         align-items: center;
         gap: 5px;
         align-self: stretch;
     }
+
     .leaderboardDropdown {
         height: 100%;
         width: 100%;
     }
+
     .scheduleGamemodes {
         font-size: $txt-3-px;
         height: 48px;
@@ -5784,94 +6496,119 @@ html {
         justify-content: space-between;
         padding: 12px;
     }
+
     .scheduleDropdown {
         width: 100%;
     }
+
     .navDropdownBtn {
         font-size: $txt-2-px;
         padding: 12px;
     }
+
     .resultsInteract {
         gap: 10px;
     }
+
     .profileDropdown {
         right: -16px;
         width: 231px;
     }
+
     .resultsSettings {
         padding: 20px;
     }
+
     .resultsBrowser {
         padding: 0;
     }
+
     .resultsBaseContainer {
         grid-template-columns: repeat(1, 1fr);
         margin-top: 0;
         padding: 0px 20px 20px;
     }
+
     .baseContainer {
         gap: 10px;
     }
+
     .baseUp {
         width: 100%;
         height: 220px;
         flex-shrink: 0;
     }
+
     .baseMaterial {
         padding: 4px 5px;
         gap: 5px;
         font-size: $txt-3-px;
     }
+
     .baseMaterialImg {
         width: 24px;
         height: 24px;
     }
+
     .baseDown {
         padding: 0 10px;
         gap: 10px;
     }
+
     .baseTags {
         gap: 10px;
     }
+
     .baseTag {
         padding: 4px 5px;
         gap: 5px;
         font-size: $txt-3-px;
     }
+
     .baseType {
         font-size: $system-H4-px;
     }
+
     .baseUserPhoto {
         width: 24px;
         height: 24px;
     }
+
     .baseUser {
         gap: 10px;
         font-size: $txt-3-px;
     }
+
     .baseTime {
         font-size: $txt-3-px;
     }
+
     .resultsBaseContainer {
         gap: 25px;
         padding-bottom: 30px;
     }
+
     .basePageContainer {
         flex-direction: column;
         gap: 20px;
     }
+
     .baseImgAndReviews {
         width: 100%;
     }
+
     .basePage {
         padding: 84px 0px 0px;
     }
+
     .baseMainImgContainer {
         height: 218px;
     }
+
     .baseImgContainer {
         gap: 10px;
     }
+
     .baseInfoContainer {
         position: relative;
         width: 100%;
@@ -5879,6 +6616,7 @@ html {
         padding: 20px;
         gap: 20px;
     }
+
     .baseFirstInfoMini {
         display: flex;
         flex-direction: column;
@@ -5886,22 +6624,27 @@ html {
         align-items: flex-start;
         gap: 5px;
     }
+
     .baseName {
         font-size: $system-H1-2-px;
     }
+
     .baseEntities {
         font-size: $txt-3-px;
     }
+
     .baseInteractMobile {
         display: flex;
         align-items: flex-start;
         gap: 10px;
     }
+
     .baseFirstInfo {
         flex-direction: column;
         align-items: start;
         gap: 15px;
     }
+
     .baseCopy {
         display: flex;
         padding: 12px;
@@ -5909,219 +6652,275 @@ html {
         gap: 9px;
         font-size: $txt-3-px;
     }
+
     .iconSize20x20 {
         width: 20px;
         height: 20px;
     }
+
     .baseInfo {
         gap: 15px;
     }
+
     .baseDes {
         font-size: $txt-3-px;
         width: 100%;
     }
+
     .baseInfoMaterials {
         gap: 20px;
     }
+
     .resultsSettingsType {
         padding: 5px;
         gap: 5px;
     }
+
     .resultsSettingsTypeBtn {
         display: flex;
         padding: 9px;
         align-items: center;
         gap: 9px;
     }
+
     .baseMaterialsContainer {
         flex-direction: column;
         gap: 10px;
     }
+
     .baseMaterialContent {
         padding-bottom: 12px;
         gap: 10px;
     }
+
     .filterMaterial {
         width: 32px;
         height: 32px;
     }
+
     .filterImg {
         width: 32px;
         height: 32px;
     }
+
     .filterName {
         font-size: $system-btn-px;
     }
+
     .baseMaterialsContainerMini {
         gap: 10px;
     }
+
     .baseMaterialContentLeft {
         gap: 10px;
     }
+
     .baseReviewsContainer {
         padding: 20px 16px;
         gap: 25px;
     }
+
     .baseReviewsHeader {
         font-size: $system-H3-px;
     }
+
     .baseReviews {
         height: 486px;
     }
+
     .baseReviewText {
         font-size: $txt-3-px;
     }
+
     .baseReviews {
         gap: 30px;
     }
+
     .baseReview {
         gap: 10px;
     }
+
     .baseReviewsInput {
         gap: 15px;
         height: 52px;
     }
+
     .baseReviewsSend {
         padding: 14px;
     }
+
     .baseReviewStars {
         gap: 7px;
     }
+
     .baseSimilar {
         padding: 40px 16px 30px;
         gap: 20px;
     }
+
     .baseSimilarHeader {
         font-size: $system-H1-2-px;
     }
+
     .basesSimilarContainer {
         flex-direction: column;
         gap: 30px;
     }
+
     .baseContainer {
         width: 100%;
     }
+
     .resultBaseSkeleton {
         width: 100%;
         height: 323px;
     }
+
     .slide-container {
         width: 95% !important;
         height: 67px !important;
     }
+
     .baseSlider {
         height: 83px;
     }
+
     .sliderShadow {
         width: 85px;
         height: 100%;
     }
+
     .sliderShadowRight {
         width: 85px;
         height: 100%;
     }
+
     .sliderBtn {
         width: 24px;
         height: 24px;
         right: 20px;
     }
+
     .sliderBtnLeft {
         left: 20px;
     }
+
     .iconSize21x21 {
         width: 21px;
         height: 21px;
         flex-shrink: 0;
     }
+
     .serverImgWrapper {
         height: 253px;
     }
+
     .storePage {
         padding: 84px 0px 0px;
     }
+
     .selectServerSuperContainer {
         align-items: start;
         gap: 10px;
     }
+
     .selectServerHeader {
         font-size: $system-H1-2-px;
         padding: 0px 16px;
     }
+
     .selectServerContainer {
         grid-template-columns: repeat(1, 1fr);
         width: 100%;
         padding: 0 6px 30px;
         gap: 6px;
     }
+
     .selectServer {
         width: 100%;
         height: 332px;
         padding: 20px;
     }
+
     .selectServerShadow {
         width: 100%;
         height: 143px;
         flex-shrink: 0;
     }
+
     .selectServerContent {
         width: 100%;
         gap: 10px;
     }
+
     .selectServerContentHeader {
         font-size: $system-H2-2-px;
     }
+
     .selectServerContentText {
         font-size: $txt-3-px;
     }
+
     .selectServerIconContainer {
         width: 140px;
         height: 167.771px;
         flex-shrink: 0;
         top: 31.5px;
     }
+
     .selectServerIcon {
         width: 100%;
         height: 100%;
     }
+
     .serverStorePage {
         padding: 77px 0px 0px;
     }
+
     .serverStoreContent {
         width: 100%;
         height: auto;
         padding: 20px 16px;
         gap: 20px;
     }
+
     .serverStoreImgWrapper {
         width: 100%;
         height: 253px;
     }
+
     .serverStoreNavWrapper {
         display: none;
     }
+
     .serverInventorySettings {
         flex-direction: column;
         height: auto;
         align-items: start;
         gap: 10px;
     }
+
     .serverStoreHeader {
         font-size: $system-H2-2-px;
     }
+
     .serverStoreBackBtn {
         width: 54px;
         height: 42px;
         padding: 14px 15px;
         gap: 10px;
     }
+
     .serverStoreBackIcon {
         width: 15.833px;
         height: 18.425px;
         flex-shrink: 0;
     }
+
     .tradeInventoryInfo {
         gap: 12px;
     }
+
     .serverStoreSettings {
         height: 48px;
         width: 100%;
@@ -6129,35 +6928,44 @@ html {
         gap: 10px;
         align-items: center;
     }
+
     .storeItems {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
+
     .storeItem {
         padding: 13px;
         gap: 2px;
         height: 100%;
     }
+
     .storeItemName {
         font-size: $txt-2-px;
     }
+
     .storeItemPrice {
         font-size: $txt-2-px;
     }
+
     .storeItemPriceIconContainer {
         width: 16px;
         height: 16px;
     }
+
     .storeItemPriceContainer {
         gap: 7px;
     }
+
     .inventoryItemInfo {
         gap: 2px;
     }
+
     .storeItemImg {
         width: 82px;
         height: 82px;
     }
+
     .serverStoreFilter {
         position: fixed;
         top: 76px;
@@ -6174,116 +6982,148 @@ html {
         border-radius: 16px 5px 5px 16px;
         background: $frameBg-secondary;
     }
+
     .serverStoreFilterInventoryInfo {
         display: flex;
         align-items: center;
         gap: 12px;
     }
+
     .tradeFilterContainerMobile {
         display: flex;
         width: 100%;
     }
+
     .filterName {
         font-size: $txt-2-px;
     }
+
     .filterTags {
         height: 44px;
     }
+
     .storeTagsActive {
         height: 165px;
         padding-bottom: 0;
     }
+
     .tradeFilterCheckboxContainer {
         gap: 7px;
     }
+
     .tradeFilterCheckboxText {
         font-size: $txt-3-px;
     }
+
     .tradeFilterCheckbox {
         height: 100%;
     }
+
     .tradeMaterialContentContainer {
         height: 24px;
     }
+
     .tradeFilterCheckbox {
         gap: 10px;
     }
+
     .storeFilterCheckboxCustom {
         width: 20px;
         height: 20px;
     }
+
     .filterInputContainerActive {
         margin-top: 10px;
     }
+
     .iconSize10x8 {
         width: 10px;
         height: 8px;
     }
+
     .storeTagsActiveSortBy {
         height: 110px;
     }
+
     .tradeFilterContainerMobile {
         margin-right: 0;
         gap: 20px;
     }
+
     .storeRanks {
         grid-template-columns: repeat(1, 1fr);
         gap: 8px;
     }
+
     .storeRankName {
         font-size: $system-H2-2-px;
     }
+
     .storeRank {
         padding: 16px;
     }
+
     .storeRankImg {
         width: 182px;
         height: 182px;
     }
+
     .storeRankBack {
         height: 100%;
     }
+
     .creditsShopPage {
         padding: 77px 0px 0px;
     }
+
     .creditsShopContainer {
         padding: 20px 16px;
         gap: 20px;
     }
+
     .creditsContainer {
         flex-direction: column;
         width: 100%;
     }
+
     .creditsItem {
         width: 100%;
     }
+
     .storeCreditsRankImg {
         width: 100%;
         max-width: 350px;
     }
+
     .creditsContainer {
         gap: 8px;
     }
+
     .creditsItemMore {
         top: 18px;
         font-size: $system-H3-2-px;
     }
+
     .creditsItemSkeleton {
         min-height: 268.5px;
         width: 100%;
         flex: 0;
         min-width: 100%;
     }
+
     .leaderboardSearch {
         height: 48px;
     }
+
     .leaderboardResultsNum {
         font-size: $txt-3-px;
         width: 28px;
     }
+
     .leaderboardResultsStatsContainer {
         gap: 10px;
     }
+
     .leaderboardResultsPrimeCard {
         padding: 2px 4px;
         gap: 3px;
@@ -6291,27 +7131,34 @@ html {
         height: 17px;
         font-size: 12px;
     }
+
     .leaderboardResults {
         gap: 10px;
     }
+
     .tradeFilterContainer {
         display: none;
     }
+
     .tradeFilterContainerMobile {
         display: flex;
     }
+
     .tradeChoices {
         display: none;
     }
+
     .tradePage {
         padding: 77px 0px 0px;
     }
+
     .tradeContainerMobile {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
     }
+
     .tradeOfferContainerMobile {
         display: flex;
         padding: 3px;
@@ -6324,10 +7171,12 @@ html {
         margin: 0 16px;
         height: 71px;
     }
+
     .tradeContainer {
         flex-direction: column;
         gap: 10px;
     }
+
     .tradeOfferMobile {
         display: flex;
         padding: 8px;
@@ -6336,21 +7185,26 @@ html {
         align-items: center;
         flex: 1 0 0;
     }
+
     .tradeOfferInfoHeader {
         font-size: $system-H2-2-px;
         color: $txt-secondary;
     }
+
     .tradeOfferInfoMiniPrice {
         font-size: $txt-3-px;
         color: $txt-secondary;
     }
+
     .tradeOfferInfoMiniCount {
         font-size: 12px;
         color: $txt-secondary;
     }
+
     .tradeOfferMobileWhiteColor {
         color: white;
     }
+
     .tradeOfferMobileGradientColor {
         @include gradientHover($mainGradient, $mainGradient-hover);
         color: white;
@@ -6361,9 +7215,11 @@ html {
         align-items: center;
         gap: 6px;
     }
+
     .tradeIconMobile path {
         fill: white;
     }
+
     .tradePickContainerMobile {
         display: flex;
         padding: 8px 16px;
@@ -6374,20 +7230,24 @@ html {
         border-radius: 5px 16px 16px 5px;
         background: $frameBg-secondary;
     }
+
     .tradePickBtnsMobileContainer {
         padding: 0;
         width: 100%;
     }
+
     .tradePickBtnsMobile {
         width: 100%;
         background: #0c0808;
     }
+
     .tradePickBtnMobile {
         flex: 1;
         width: auto;
         background: #0c0808;
         justify-content: center;
     }
+
     .tradePickItemsMobile {
         display: flex;
         align-items: flex-start;
@@ -6395,15 +7255,19 @@ html {
         align-self: stretch;
         height: 122px;
     }
+
     .tradeChoiceContent {
         width: 100%;
     }
+
     .tradeChoiceContentHeader {
         font-size: $system-H2-2-px;
     }
+
     .tradeChoiceContentText {
         font-size: 12px;
     }
+
     .tradeOfferItems {
         height: 100%;
         display: flex;
@@ -6411,6 +7275,7 @@ html {
         overflow-x: auto;
         padding: 0;
     }
+
     .inventoryItem {
         display: flex;
         justify-content: center;
@@ -6420,35 +7285,43 @@ html {
         gap: 2px;
         flex-shrink: 0;
     }
+
     .tradeItemSkeleton {
         height: 144.5px;
         padding: 13px;
     }
+
     .selected {
         min-width: 120px;
     }
+
     .itemsSelectedIcon {
         width: 20px;
         height: 20px;
         right: 14px;
         top: 10px;
     }
+
     .itemsSelectedEffects {
         width: 120px;
         height: 76px;
         left: -5px;
     }
+
     .inventoryItemImg {
         width: 82px;
         height: 82px;
     }
+
     .tradeInventoryItemMobile {
         height: 60px;
         width: 60px;
     }
+
     .inventoryItemPrice {
         font-size: $txt-3-px;
     }
+
     .inventoryItemName {
         font-size: 12px;
         display: -webkit-box;
@@ -6460,98 +7333,124 @@ html {
         max-width: 90px;
         text-align: center;
     }
+
     .tradeInventories {
         display: none;
     }
+
     .sortPriceBtn {
         display: none;
     }
+
     .tradeInventorySettings {
         flex-direction: column;
         align-items: start;
         gap: 10px;
         height: 100%;
     }
+
     .tradeFiltersContainer {
         gap: 10px;
     }
+
     .resultsSearch {
         height: 48px;
     }
+
     .inventoryUpdateBtn {
         height: 47px;
         padding: 14px 15px;
         gap: 10px;
     }
+
     .tradeInventoryInfoHeader {
         font-size: $system-H2-2-px;
     }
+
     .tradeInventoryContainer {
         padding: 20px 16px;
         gap: 20px;
         height: auto;
     }
+
     .tradeInventoryInfoImgContainer {
         width: 36px;
         height: 36px;
     }
+
     .logoInventory {
         width: 28px;
         height: 36px;
     }
+
     .tradeInventoryContainerRise {
         background: $frameBg-secondary;
         border: 0px;
     }
+
     .inventoryItems {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
+
     .serverInventorySettings {
         height: auto;
     }
+
     .tradeTagsActiveCategories {
         height: 190px;
     }
+
     .profilePage {
         padding: 77px 0px 0px;
     }
+
     .profile {
         flex-direction: column;
         gap: 10px;
     }
+
     .profileNav {
         width: 100%;
         padding: 20px 0;
         gap: 25px;
     }
+
     .profileNavContentName {
         font-size: $system-H2-2-px;
         width: auto;
     }
+
     .profileImgContainer {
         width: 60px;
         height: 60px;
     }
+
     .profileNavInfo {
         gap: 15px;
     }
+
     .profileId {
         font-size: $txt-3-px;
     }
+
     .profileNavContentContainer {
         gap: 5px;
     }
+
     .profileNavContent {
         gap: 15px;
     }
+
     .profileNavInfoBorder {
         width: calc(100% - 32px);
         left: 16px;
     }
+
     .profileNavInfoContainer {
         padding: 0px 16px 25px;
     }
+
     .profileNavList {
         flex-direction: row;
         overflow-x: auto;
@@ -6560,10 +7459,12 @@ html {
         scrollbar-width: none;
         height: 60px;
     }
+
     .profileNavList::-webkit-scrollbar {
         width: 0px;
         background: transparent;
     }
+
     .profileNavListItem {
         height: 100%;
         font-size: $txt-2-px;
@@ -6571,14 +7472,14 @@ html {
         padding: 0 16px;
         gap: 10px;
     }
+
     .profileNavListItemActive {
         position: relative;
-        background: linear-gradient(
-            180deg,
-            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
-            rgba(237, 51, 92, 0) 100%
-        );
+        background: linear-gradient(180deg,
+                var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
+                rgba(237, 51, 92, 0) 100%);
         color: white;
+
         &::after {
             content: "";
             position: absolute;
@@ -6591,81 +7492,102 @@ html {
             border-bottom-right-radius: 100px;
         }
     }
+
     .notificationContainer {
         width: 100%;
         height: 100%;
         padding: 20px 16px;
         gap: 20px;
     }
+
     .profileHeader {
         font-size: $system-H2-2-px;
     }
+
     .notificationsType {
         font-size: $txt-3-px;
         gap: 20px;
     }
+
     .notifications {
         gap: 10px;
     }
+
     .notificationMessageUnreadContainer {
         padding: 16px;
         gap: 30px;
     }
+
     .notificationMessageContainer {
         gap: 10px;
     }
+
     .notificationMessageMiniContainer {
         font-size: 12px;
         gap: 10px;
     }
+
     .notificationMessageHeader {
         font-size: $system-H4-2-px;
         flex: 0 1;
         white-space: nowrap;
     }
+
     .notificationMessageText {
         font-size: $txt-3-px;
     }
+
     .transactionContainer {
         width: 100%;
         height: 100%;
         padding: 20px 10px;
         gap: 20px;
     }
+
     .transactionsMobileContainer {
         height: 44px;
     }
+
     .transactionsMobileMiniContainer {
         height: 100%;
         padding: 10px;
         gap: 15px;
     }
+
     .transactionMobile {
         height: 56px;
     }
+
     .transactionStatMobile {
         font-size: $system-H3-2-px;
     }
+
     .transactionItemImgContainer {
         width: 24px;
         height: 24px;
     }
+
     .transactionItemText {
         font-size: $txt-2-px;
         white-space: nowrap;
     }
+
     .transactionItemContainer {
         gap: 10px;
     }
+
     .transactionItemContainer2 {
         font-size: $txt-3-px;
     }
+
     .transactionItemContainerMobile1 {
         flex: 0 0 70px;
     }
+
     .transactionItemContainerMobile2 {
         flex: 0 0 80px;
     }
+
     .purchaseContainerMobile {
         display: flex;
         padding: 10px;
@@ -6678,16 +7600,19 @@ html {
         border-bottom: 1px solid var(--Stroke-Div, #312121);
         background: linear-gradient(90deg, rgba(255, 44, 94, 0.2) 0%, rgba(255, 44, 94, 0) 23.52%);
     }
+
     .purchaseMobileItem {
         display: flex;
         width: 220px;
         align-items: center;
         gap: 15px;
     }
+
     .purchaseItemImgContainer {
         width: 36px;
         height: 36px;
     }
+
     .purchaseMobileItemInfoContainer {
         display: flex;
         align-items: flex-start;
@@ -6695,6 +7620,7 @@ html {
         align-self: stretch;
         width: 100%;
     }
+
     .purchaseMobileItemInfo {
         display: flex;
         flex-direction: column;
@@ -6702,6 +7628,7 @@ html {
         gap: 5px;
         flex: 1 0 0;
     }
+
     .purchaseMobileItemInfoHeader {
         color: $txt-secondary;
         font-size: 12px;
@@ -6709,6 +7636,7 @@ html {
         font-weight: 500;
         line-height: normal;
     }
+
     .purchaseMobileItemInfoText {
         color: white;
         font-size: $txt-3-px;
@@ -6719,6 +7647,7 @@ html {
         gap: 10px;
         align-items: center;
     }
+
     .purchaseMobileItemInfoTextSlice {
         display: -webkit-box;
         -webkit-box-orient: vertical;
@@ -6729,82 +7658,103 @@ html {
         text-overflow: ellipsis;
         max-width: 130px;
     }
+
     .purchaseGemImgContainerMobile {
         width: 16px;
         height: 16px;
     }
+
     .purchaseUserMobile {
         color: white;
     }
+
     .submissionBtns {
         width: 100%;
     }
+
     .submissionBtnMobile {
         flex: 1 1;
         width: auto;
         display: flex;
         justify-content: center;
     }
+
     .transactionInfo {
         padding: 0 6px;
     }
+
     .transactionInfo2 {
         gap: 30px;
         padding: 0 6px;
     }
+
     .submissionContainer {
         gap: 10px;
     }
+
     .submissionContainerMobile {
         background: transparent;
         position: relative;
     }
+
     .submissionStatusRejected {
         color: #eb0e11;
     }
+
     .submissionLinkMobile {
         position: absolute;
         top: 18px;
         right: 10px;
     }
+
     .myBasesContainer {
         width: 100%;
         height: 100%;
         padding: 20px 10px;
         gap: 10px;
     }
+
     .profileHeaderPd {
         padding: 0px 6px;
     }
+
     .myBases {
         padding: 0;
         gap: 20px;
     }
+
     .baseMaterials {
         gap: 5px;
     }
+
     .baseUp {
         padding: 10px;
     }
+
     .sessionContainer {
         width: 100%;
         height: 100%;
     }
+
     .sessionMobile {
         display: none;
     }
+
     .currentSession {
         font-size: $txt-2-px;
     }
+
     .sessionContainer {
         padding: 20px 10px;
         gap: 10px;
     }
+
     .sessionTerminateAllBtn {
         font-size: $txt-2-px;
         gap: 10px;
         padding: 14px 15px;
     }
+
     .sessionItem {
         padding: 10px 16px;
         flex-direction: column;
@@ -6814,24 +7764,30 @@ html {
         border: $strokeDiv;
         position: relative;
     }
+
     .transactionItemContainer {
         gap: 15px;
     }
+
     .sessionItemContentDevice {
         gap: 5px;
     }
+
     .sessionItemDevice {
         font-size: $txt-2-px;
     }
+
     .sessionItemIp {
         font-size: $txt-3-px;
     }
+
     .sessionTerminateBtn {
         position: absolute;
         top: 10px;
         right: 16px;
         padding: 14px 15px;
     }
+
     .subscriptionContainer {
         width: 100%;
         height: 100%;
@@ -6839,52 +7795,65 @@ html {
         gap: 30px;
         margin-bottom: 0;
     }
+
     .subscriptionMainHeader {
         font-size: $system-H1-2-px;
     }
+
     .iconSize28x34 {
         width: 28px;
         height: 34px;
     }
+
     .subscriptionMainHeaderContainer {
         gap: 20px;
     }
+
     .subscriptionMainText {
         font-size: $txt-2-px;
         width: 100%;
     }
+
     .subscriptionMainContainer {
         gap: 30px;
     }
+
     .subscriptionAdvantagesContainer {
         padding-top: 60px;
         flex-direction: column;
     }
+
     .subscriptionAdvantageContainer {
         height: 100%;
         width: 100%;
         padding: 24px;
         gap: 10px;
     }
+
     .subscriptionAdvantageIcon {
         width: 66px;
         height: 66px;
         top: -51px;
     }
+
     .subscriptionIconShadow {
         width: 44px;
         height: 6px;
         top: 8px;
     }
+
     .subscriptionAdvantageHeader {
         font-size: $system-H3-2-px;
     }
+
     .subscriptionAdvantageText {
         font-size: $txt-3-px;
     }
+
     .subscriptionAdvantage {
         gap: 10px;
     }
+
     .subscriptionAdvantageContainer::after {
         content: "";
         position: absolute;
@@ -6893,60 +7862,76 @@ html {
         width: calc(100% + 4px);
         height: 7px;
     }
+
     .subscriptionAdvantagesContainer {
         gap: 45px;
     }
+
     .subscriptionConditionsHeader {
         font-size: $system-H1-2-px;
     }
+
     .subscriptionConditionsContainer {
         gap: 20px;
     }
+
     .subscriptionConditions {
         flex-direction: column;
         gap: 10px;
     }
+
     .subscriptionCondition {
         padding: 16px;
         gap: 15px;
     }
+
     .subscriptionConditionContainer {
         width: 100%;
         gap: 10px;
     }
+
     .subscriptionConditionsMiniContainer {
         gap: 10px;
     }
+
     .subscriptionConditionOneItem {
         width: 100%;
     }
+
     .subscriptionConditionRightIcon {
         width: 24px;
         height: 24px;
         flex-shrink: 0;
     }
+
     .subscriptionConditionIcon {
         width: 36px;
         height: 36px;
     }
+
     .subscriptionConditionNumber {
         width: 24px;
         font-size: $system-H3-2-px;
     }
+
     .subscriptionConditionContentHeader {
         font-size: $system-H3-2-px;
     }
+
     .subscriptionConditionContentText {
         font-size: $txt-3-px;
     }
+
     .subscriptionConditionContent {
         gap: 2px;
     }
+
     .tradeLinkContainer {
         width: 100%;
         padding: 20px 16px;
         gap: 20px;
     }
+
     .tradeLinkInfo {
         display: flex;
         flex-direction: column;
@@ -6955,6 +7940,7 @@ html {
         gap: 10px;
         align-self: stretch;
     }
+
     .tradeShowLinkBtn {
         height: 48px;
         width: 100%;
@@ -6962,54 +7948,67 @@ html {
         gap: 10px;
         font-size: $txt-3-px;
     }
+
     .tradeLinkImgContainer {
         width: 100%;
         height: auto;
     }
+
     .publishPopup {
         width: 343px;
         padding: 20px 16px;
         gap: 20px;
     }
+
     .publishAddImg {
         padding: 40px 16px;
         gap: 10px;
     }
+
     .publishPopupClose {
         right: 20px;
         top: 20px;
     }
+
     .publishAddImgContent {
         gap: 5px;
     }
+
     .publishAddImgContentHeader {
         font-size: $system-H4-2-px;
     }
+
     .publishAddImgContentText {
         font-size: $txt-3-px;
     }
+
     .publishInputContainer {
         gap: 10px;
         font-size: $system-H4-2-px;
     }
+
     .publishInput2 {
         height: 84px;
         align-items: start;
     }
+
     .publishSelectTags {
         font-size: $system-H4-2-px;
         gap: 10px;
     }
+
     .publishTag {
         padding: 4px 5px;
         gap: 5px;
         font-size: $txt-3-px;
     }
+
     .publishBtn {
         width: 224px;
         padding: 14px 15px;
         gap: 10px;
     }
+
     .buyPopup {
         width: 343px;
         padding: 20px 16px;
@@ -7017,6 +8016,7 @@ html {
         height: 90%;
         overflow-y: scroll;
     }
+
     .confirmPopupClose {
         width: 24px;
         height: 24px;
@@ -7024,43 +8024,54 @@ html {
         right: 20px;
         z-index: 2;
     }
+
     .storeRankImg {
         flex-shrink: 0;
     }
+
     .storeRank {
         width: 100%;
         flex-shrink: 0;
         max-height: 270px;
     }
+
     .buyPopupInfo {
         gap: 5px;
     }
+
     .buyPopupInfoContainer {
         gap: 10px;
     }
+
     .buyPopupInfoContainerHeader {
         font-size: $system-H4-2-px;
     }
+
     .buyPopupInfoContainerText {
         font-size: $txt-3-px;
     }
+
     .buyPopupServer {
         height: 102px;
         padding: 20px;
     }
+
     .buyPopupServerText {
         font-size: $system-H2-2-px;
     }
+
     .buyPopupGradient {
         width: 311px;
         height: 102px;
         flex-shrink: 0;
     }
+
     .buyPopupSelect {
         padding: 16px;
         gap: 15px;
         flex: 1 0 0;
     }
+
     .buyPopupBtn {
         height: 51px;
         width: 100%;
@@ -7068,6 +8079,7 @@ html {
         gap: 10px;
         font-size: $txt-3-px;
     }
+
     .jobApplicationPopup {
         display: flex;
         width: 343px;
@@ -7078,18 +8090,23 @@ html {
         overflow-y: scroll;
         height: auto;
     }
+
     .applicationPopupInfoHeader {
         font-size: $system-H1-2-px;
     }
+
     .jobApplicationPopupInfoText {
         font-size: $txt-3-px;
     }
+
     .applicationPopupContent {
         gap: 10px;
     }
+
     .applicationPopupContentHeader {
         font-size: $system-H4-2-px;
     }
+
     .applicationPopupBtn {
         height: 46px;
         width: 164px;
@@ -7097,6 +8114,7 @@ html {
         gap: 10px;
         font-size: $txt-3-px;
     }
+
     .staffApplicationPopup {
         display: flex;
         width: 343px;
@@ -7107,77 +8125,97 @@ html {
         gap: 30px;
         overflow-y: scroll;
     }
+
     .staffApplicationPopupContent {
         gap: 10px;
     }
+
     .staffApplicationPopupSelect {
         height: 135px;
     }
+
     .applicationPopupInfo {
         gap: 5px;
     }
+
     .confirmPopup {
         width: 343px;
         padding: 40px 32px;
         gap: 20px;
         font-size: $system-H2-px;
     }
+
     .confirmPopupBtn {
         padding: 14px 15px;
         gap: 10px;
         flex: 1 0 0;
         font-size: $txt-1-px;
     }
+
     .confirmPopupBtnIcon {
         width: 24px;
         height: 24px;
     }
+
     .confirmPopupBtnText {
         font-size: $txt-1-px;
     }
+
     .applicationPopup {
         width: 343px;
         height: 90%;
         padding: 20px 16px;
         gap: 30px;
     }
+
     .applicationPopupInfoText {
         font-size: $txt-3-px;
     }
+
     .applicationPopupContentText {
         font-size: $txt-3-px;
     }
+
     .baseReviewsHeader {
         gap: 4px;
     }
+
     .baseCopyIconContainer {
         width: 20px;
         height: 20px;
     }
+
     .sliderBaseSkeleton {
         width: 100%;
         height: 83px;
     }
+
     .baseInfoContainerSkeleton {
         height: 1110px;
         width: 100%;
     }
+
     .baseSimilarSkeleton {
         width: 100%;
         min-height: 323px;
     }
+
     .baseReviewSkeleton {
         height: 124px;
     }
+
     .notificationsSkeleton {
         height: 276px;
     }
+
     .transactionSkeleton {
         height: 56px;
     }
+
     .Toastify__toast {
         font-size: 16px;
     }
+
     .profilePrime {
         width: 52px;
         height: 24px;
@@ -7185,6 +8223,7 @@ html {
         gap: 3px;
         font-size: 12px;
     }
+
     .mainCardTradeChoices {
         display: flex;
         height: 417.61px !important;
@@ -7198,100 +8237,122 @@ html {
         max-height: 25vh;
         overflow-y: auto;
     }
+
     .jobApplicationPopup {
         height: 90%;
         overflow-y: scroll;
     }
 }
+
 @media (max-width: 700px) {
     .mainBack-tower {
         left: -100vw;
     }
+
     .pteMainContainer {
         left: -5vw;
     }
 }
+
 @media (max-width: 600px) {
     .mainBack-tower {
         left: -120vw;
     }
+
     .landingServersImg {
         right: -43vw;
     }
+
     .pteMainContainer {
         left: -15vw;
     }
 }
+
 @media (max-width: 500px) {
     .mainBack-tower {
         left: -170vw;
     }
+
     .landingServersImg {
         right: -53vw;
     }
+
     .pteMainContainer {
         left: -27vw;
     }
 }
+
 @media (max-width: 450px) {
     .mainBack-tower {
         left: -195vw;
     }
+
     .landingServersImg {
         right: -73vw;
     }
+
     .pteMainContainer {
         left: -39vw;
     }
+
     .pteMainDollar1Img {
         left: 65%;
         bottom: -22.5%;
     }
+
     .pteMainDollar2Img {
         left: 80%;
         top: 80%;
     }
+
     .pteMainDollar3Img {
         right: -20%;
         top: 60%;
         z-index: 3;
     }
+
     .pteMainCredit1Img {
         width: 92.44px;
         height: 73.44px;
         left: 51%;
         bottom: -15%;
     }
+
     .pteMainCredit2Img {
         width: 95.77px;
         height: 98.07px;
         left: 51%;
         top: 72%;
     }
+
     .pteMainCredit3Img {
         width: 52.62px;
         height: 41.81px;
         left: 72.5%;
         bottom: -15%;
     }
+
     .pteMainCredit4Img {
         width: 52.62px;
         height: 41.81px;
         right: -14%;
         bottom: -13%;
     }
+
     .pteMainCredit5Img {
         width: 52.62px;
         height: 41.81px;
         right: -15%;
         top: 64%;
     }
+
     .pteMainCredit6Img {
         width: 88.19px;
         height: 81.95px;
         right: -32.5%;
         bottom: -25%;
     }
+
     .pteMainDollar1Img,
     .pteMainDollar2Img,
     .pteMainDollar3Img,
@@ -7304,63 +8365,78 @@ html {
         display: block;
     }
 }
+
 @media (max-width: 420px) {
     .mainBack-tower {
         left: -207vw;
     }
+
     .pteMainContainer {
         left: -43vw;
     }
 }
+
 @media (max-width: 400px) {
     .mainBack-tower {
         left: -220vw;
     }
+
     .pteMainContainer {
         left: -52vw;
     }
+
     .pteMainCredit1Img {
         left: 57.5%;
         bottom: -25%;
     }
+
     .pteMainCredit2Img {
         left: 55%;
         top: 79.5%;
     }
+
     .pteMainCredit3Img {
         left: 82.5%;
         bottom: -30%;
     }
+
     .pteMainCredit4Img {
         right: -27%;
         bottom: -28%;
     }
+
     .pteMainCredit5Img {
         right: -28%;
         top: 64%;
     }
+
     .pteMainCredit6Img {
         right: -47.5%;
         bottom: -35%;
     }
+
     .pteMainDollar1Img {
         left: 75%;
         bottom: -42.5%;
     }
+
     .pteMainDollar2Img {
         left: 90%;
         top: 90%;
     }
+
     .pteMainDollar3Img {
         right: -40%;
         top: 65%;
     }
 }
+
 @media (max-width: 380px) {
     .mainBack-tower {
         left: -250vw;
         top: -16vh;
     }
+
     .landingServersImg {
         right: -83vw;
     }
