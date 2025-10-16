@@ -4857,21 +4857,61 @@ html {
 }
 @media (min-width: 2559px) {
     .mainBack-tower {
-        left: -45vw;
+        left: -40vw;
         top: -32vh;
     }
     .mainCards {
         left: 13.7vw;
     }
-}
-@media (max-width: 1700px) {
-    .mainBack-tower {
-        left: -110vw;
+    .landingServersContainer {
+        max-width: 1920px;
+        left: 50%;
+        transform: translateX(-50%);
     }
-}
-@media (max-width: 1700px) {
-    .mainBack-tower {
+    .landingServersImg {
+        right: -7.5vw;
+        z-index: 2;
+        top: 0vh;
+        transform: scale(1.1);
+    }
+    .landingServersBackImg1 {
         left: -115vw;
+    }
+    .landingServersBackImg2 {
+        right: -115vw;
+    }
+    .pteMainContainer {
+        left: -3vw;
+    }
+    .pteWordsContainer {
+        left: -10vw;
+    }
+    .landingReviewsContainer {
+        max-width: 1920px;
+        left: 320px;
+    }
+    .mainDownBackDoor {
+        left: 6vw;
+    }
+    .mainDownBackMan {
+        left: 16vw;
+    }
+    .mainDownBackLogoImg {
+        top: 85%;
+    }
+    .mainDownContent {
+        right: 320px;
+    }
+    .mainBack-smoke-1 {
+        left: 40%;
+        top: -40vh;
+    }
+    .mainBack-smoke-2 {
+        top: -10vh;
+        left: 75%;
+    }
+    .mainBack-rocket-1 {
+        left: 0vw;
     }
 }
 
@@ -4980,6 +5020,11 @@ html {
     .mainCardTradeChoices {
         height: 29.75rem !important;
         overflow: hidden;
+    }
+}
+@media (max-width: 1700px) {
+    .mainBack-tower {
+        left: -115vw;
     }
 }
 @media (max-width: 850px) {
