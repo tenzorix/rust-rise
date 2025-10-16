@@ -125,7 +125,6 @@ span {
 }
 
 @media only screen and (max-width: 850px) {
-
     input,
     textarea {
         font-size: 13px;
@@ -2552,11 +2551,11 @@ html {
     display: none;
 }
 
-.tradeFilterCheckboxInput:checked+.tradeFilterCheckboxCustom svg {
+.tradeFilterCheckboxInput:checked + .tradeFilterCheckboxCustom svg {
     display: block;
 }
 
-.tradeFilterCheckboxInput:checked+.tradeFilterCheckboxCustom {
+.tradeFilterCheckboxInput:checked + .tradeFilterCheckboxCustom {
     background-color: $icons-accent;
     border-color: $icons-accent;
 }
@@ -3687,9 +3686,11 @@ html {
     align-self: stretch;
     position: relative;
     background:
-        linear-gradient(270deg,
+        linear-gradient(
+            270deg,
             var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
-            rgba(237, 51, 92, 0) 33.26%),
+            rgba(237, 51, 92, 0) 33.26%
+        ),
         $frameBg-third;
     border-radius: 10.2px;
 }
@@ -3913,10 +3914,12 @@ html {
 
 .sessionItemCurrent {
     position: relative;
-    background: linear-gradient(90deg,
-            rgba(85, 21, 212, 0.1) 0%,
-            rgba(237, 51, 92, 0.1) 50%,
-            rgba(255, 121, 151, 0.1) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 0.1) 0%,
+        rgba(237, 51, 92, 0.1) 50%,
+        rgba(255, 121, 151, 0.1) 100%
+    );
 }
 
 .sessionItemCurrent::before {
@@ -3925,10 +3928,12 @@ html {
     inset: 0;
     padding: 1px;
     border-radius: 10px;
-    background: linear-gradient(90deg,
-            rgba(85, 21, 212, 1) 0%,
-            rgba(237, 51, 92, 1) 50%,
-            rgba(255, 121, 151, 1) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -4092,10 +4097,12 @@ html {
     gap: 2.56849rem;
     position: relative;
     margin-bottom: 0.86rem;
-    background: linear-gradient(90deg,
-            rgba(85, 21, 212, 0.1) 0%,
-            rgba(237, 51, 92, 0.1) 50%,
-            rgba(255, 121, 151, 0.1) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 0.1) 0%,
+        rgba(237, 51, 92, 0.1) 50%,
+        rgba(255, 121, 151, 0.1) 100%
+    );
 }
 
 .subscriptionContainer::before {
@@ -4104,10 +4111,12 @@ html {
     inset: 0;
     padding: 1px;
     border-radius: 10px;
-    background: linear-gradient(90deg,
-            rgba(85, 21, 212, 1) 0%,
-            rgba(237, 51, 92, 1) 50%,
-            rgba(255, 121, 151, 1) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -4173,9 +4182,11 @@ html {
     align-items: flex-start;
     gap: 0.85616rem;
     flex: 1 1 0;
-    background: linear-gradient(0deg,
-            rgba(237, 51, 92, 0) 0%,
-            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%);
+    background: linear-gradient(
+        0deg,
+        rgba(237, 51, 92, 0) 0%,
+        var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%
+    );
     border-radius: 0 0 4.1px 4.1px;
     position: relative;
     height: 100%;
@@ -5014,10 +5025,12 @@ html {
     border-radius: 6.4px;
     position: relative;
     color: $txt-secondary;
-    background: linear-gradient(90deg,
-            rgba(85, 21, 212, 0.1) 0%,
-            rgba(237, 51, 92, 0.1) 50%,
-            rgba(255, 121, 151, 0.1) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 0.1) 0%,
+        rgba(237, 51, 92, 0.1) 50%,
+        rgba(255, 121, 151, 0.1) 100%
+    );
 }
 
 .profilePrime::before {
@@ -5026,10 +5039,12 @@ html {
     inset: 0;
     padding: 1px;
     border-radius: 6.4px;
-    background: linear-gradient(90deg,
-            rgba(85, 21, 212, 1) 0%,
-            rgba(237, 51, 92, 1) 50%,
-            rgba(255, 121, 151, 1) 100%);
+    background: linear-gradient(
+        90deg,
+        rgba(85, 21, 212, 1) 0%,
+        rgba(237, 51, 92, 1) 50%,
+        rgba(255, 121, 151, 1) 100%
+    );
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -5365,7 +5380,6 @@ html {
 }
 
 @keyframes pulse {
-
     0%,
     100% {
         opacity: 1;
@@ -5493,7 +5507,7 @@ html {
         padding-top: 7.71rem;
     }
 
-    .basesSimilarContainer> :nth-child(5) {
+    .basesSimilarContainer > :nth-child(5) {
         display: none;
     }
 
@@ -5661,9 +5675,11 @@ html {
 
     .navBtnActiveHeader {
         position: relative;
-        background: linear-gradient(270deg,
-                rgba(237, 51, 92, 0) 0%,
-                var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%);
+        background: linear-gradient(
+            270deg,
+            rgba(237, 51, 92, 0) 0%,
+            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 100%
+        );
         color: white;
 
         &::after {
@@ -5959,11 +5975,11 @@ html {
         flex-wrap: wrap;
     }
 
-    .landingServersText>span {
+    .landingServersText > span {
         white-space: nowrap;
     }
 
-    .landingServersText>span:nth-child(3) {
+    .landingServersText > span:nth-child(3) {
         flex-basis: 100%;
     }
 
@@ -7475,9 +7491,11 @@ html {
 
     .profileNavListItemActive {
         position: relative;
-        background: linear-gradient(180deg,
-                var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
-                rgba(237, 51, 92, 0) 100%);
+        background: linear-gradient(
+            180deg,
+            var(--Frame-bg-Accent, rgba(237, 51, 92, 0.2)) 0%,
+            rgba(237, 51, 92, 0) 100%
+        );
         color: white;
 
         &::after {

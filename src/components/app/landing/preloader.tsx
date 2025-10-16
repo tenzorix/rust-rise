@@ -184,17 +184,12 @@ export default function Preloader() {
 
                 clearInterval(readyCheckInterval);
             } else {
-                console.log("setPercent", Math.min(percent + 1, 99));
                 setPercent((prev) => Math.min(prev + 1, 99));
             }
         }, 50);
 
         return () => clearInterval(readyCheckInterval);
     }, []);
-
-    useEffect(() => {
-        console.log(percent);
-    }, [percent]);
 
     return (
         <div className="preloader">
