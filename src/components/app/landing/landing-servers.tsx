@@ -20,7 +20,7 @@ export default function LandingServers() {
                 <span>SERVERS</span>
             </span>
             <Image
-                src={"/assets/img/hammer.svg"}
+                src={"/assets/img/hammer.png"}
                 alt="hammer"
                 width={2000}
                 height={2000}

@@ -6,7 +6,11 @@ import { gsap } from "gsap";
 
 import { usePreloader } from "@/store/use-preloader";
 
-export default function Preloader() {
+export default function Preloader({
+    applyScrollLock,
+}: {
+    applyScrollLock: (isPreloaderReady?: boolean) => void;
+}) {
     const preloaderTimeline = useMemo(() => gsap.timeline({}), []);
 
     const [percent, setPercent] = useState(0);
@@ -43,6 +47,10 @@ export default function Preloader() {
                             delay: 0.3,
                             force3D: true,
                             ease: "power2.inOut",
+                            onComplete: () => {
+                                console.log("applyScrollLock");
+                                applyScrollLock(true);
+                            },
                         },
                         0,
                     )

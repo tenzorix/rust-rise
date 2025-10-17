@@ -29,16 +29,22 @@ export default function Home() {
     const firstSecondOverRef = useRef(false);
     const isLoaded = usePreloader((s) => s.isLoaded);
 
-    const applyScrollLock = useCallback(() => {
-        const shouldLock = !isLoaded || !introDoneRef.current || !firstSecondOverRef.current;
-        const html = document.documentElement;
-        html.classList.toggle("no-scroll", shouldLock);
-        if (shouldLock) lenisRef.current?.stop();
-        else {
-            lenisRef.current?.start();
-            ScrollTrigger.refresh();
-        }
-    }, [isLoaded]);
+    const applyScrollLock = useCallback(
+        (isPreloaderReady?: boolean) => {
+            const shouldLock =
+                isPreloaderReady !== undefined && isPreloaderReady
+                    ? false
+                    : !isLoaded || !introDoneRef.current || !firstSecondOverRef.current;
+            const html = document.documentElement;
+            html.classList.toggle("no-scroll", shouldLock);
+            if (shouldLock) lenisRef.current?.stop();
+            else {
+                lenisRef.current?.start();
+                ScrollTrigger.refresh();
+            }
+        },
+        [isLoaded],
+    );
 
     const { windowWidth, windowHeight } = useResize();
 
@@ -669,10 +675,10 @@ export default function Home() {
         lenis.stop();
         document.documentElement.classList.add("no-scroll");
 
-        const t = setTimeout(() => {
-            firstSecondOverRef.current = true;
-            applyScrollLock();
-        }, 1000);
+        // const t = setTimeout(() => {
+        //     firstSecondOverRef.current = true;
+        //     applyScrollLock();
+        // }, 1000);
 
         const onScroll = () => ScrollTrigger.update();
         lenis.on("scroll", onScroll);
@@ -684,7 +690,7 @@ export default function Home() {
         requestAnimationFrame(raf);
 
         return () => {
-            clearTimeout(t);
+            // clearTimeout(t);
             lenis.off("scroll", onScroll);
             lenis.destroy();
             lenisRef.current = null;
@@ -694,7 +700,7 @@ export default function Home() {
 
     return (
         <>
-            <Preloader />
+            <Preloader applyScrollLock={applyScrollLock} />
             <div className="animation-block">
                 <Main />
                 <LandingServers />
