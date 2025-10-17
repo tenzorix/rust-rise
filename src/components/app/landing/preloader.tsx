@@ -33,7 +33,7 @@ export default function Preloader() {
                         },
                         "<",
                     )
-                    .to("html", { overflowY: "visible", duration: 0 }, "<")
+                    .to("html", { overflowY: "visible", delay: 2.8, duration: 0 }, "<")
                     .fromTo(
                         ".mainBack-tower",
                         { y: "130vh" },
@@ -171,7 +171,9 @@ export default function Preloader() {
                     )
                     .fromTo(
                         ".mainBack-fire",
-                        { y: "-110vh" },
+                        {
+                            y: "-110vh",
+                        },
                         {
                             y: "0vh",
                             duration: 2.5,

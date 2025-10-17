@@ -5338,6 +5338,10 @@ html {
     font-size: $txt-1;
     font-weight: 500;
     line-height: normal;
+    transition: 0.3s;
+    &:hover {
+        color: white;
+    }
 }
 
 .footerLinksContainer {
@@ -5394,7 +5398,7 @@ html {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@media (min-width: 2559px) {
+@media (min-width: 2460px) {
     .mainBack-tower {
         left: -40vw;
         top: -32vh;
@@ -6276,6 +6280,7 @@ html {
     .landingReviewsContainer {
         padding: 0 16px !important;
         transform: translateY(50%);
+        top: 5vh;
     }
 
     .mainDownContent {
@@ -6331,7 +6336,7 @@ html {
     }
 
     .mainDown {
-        transform: translateY(30vh);
+        transform: translateY(40vh);
     }
 
     .mainDownBackground {
